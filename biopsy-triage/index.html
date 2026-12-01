@@ -25,17 +25,17 @@
   .bt ul, .bt ol { padding-left: 1.4rem; }
   .bt img { display: block; max-width: 100%; height: auto; border: 1px solid #e0e7ee; border-radius: 6px; }
   .bt figcaption { font-size: 12px; color: #5d6c7f; margin-top: .5rem; }
-  .bt .eyebrow { color: #6a4c93; }
+  .bt .eyebrow { color: #C2185B; }
   .bt .meta { font-size: 12px; color: #5d6c7f; }
-  .bt .button { background: #6a4c93; }
-  .bt .button:hover { background: #523a75; }
-  .bt .button.light { background: #fff; color: #3b2a55; border-color: #cbbfdc; }
-  .bt .text-link { color: #6a4c93; }
+  .bt .button { background: #C2185B; }
+  .bt .button:hover { background: #9C1449; }
+  .bt .button.light { background: #fff; color: #7A1240; border-color: #F2C2D6; }
+  .bt .text-link { color: #C2185B; }
   .bt .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-  .bt .kpi { border: 1px solid #e0e7ee; border-top: 4px solid #6a4c93; border-radius: 6px; padding: 16px; }
+  .bt .kpi { border: 1px solid #e0e7ee; border-top: 4px solid #C2185B; border-radius: 6px; padding: 16px; }
   .bt .kpi strong { display: block; font-size: 1.9rem; line-height: 1.1; color: #102237; }
   .bt .kpi span { font-size: 12px; color: #5d6c7f; }
-  .bt .bottom-line { padding: 16px 18px; background: #f0f4f8; border-left: 4px solid #6a4c93; border-radius: 6px; }
+  .bt .bottom-line { padding: 16px 18px; background: #f0f4f8; border-left: 4px solid #C2185B; border-radius: 6px; }
   .bt .notice { padding: 12px 14px; background: #fff4dc; border-left: 3px solid #b96c00; border-radius: 3px; color: #614300; font-size: 13px; }
   .bt .table-wrap { overflow-x: auto; }
   .bt table { border-collapse: collapse; width: 100%; font-size: 13px; }
@@ -47,7 +47,7 @@
   .bt .two > div { border: 1px solid #e0e7ee; border-radius: 6px; padding: 14px 16px; }
   .bt .two h3 { margin-top: 0; font-size: 15px; }
   .bt .checks li { margin-bottom: .5rem; }
-  .bt .credit { padding: 16px 18px; border: 1px solid #cbbfdc; border-radius: 6px; background: #faf8fd; }
+  .bt .credit { padding: 16px 18px; border: 1px solid #F2C2D6; border-radius: 6px; background: #FDF2F7; }
   .bt pre { background: #102237; color: #e6edf5; padding: 14px 16px; border-radius: 6px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
   .bt code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .bt p code, .bt td code, .bt li code { background: #eef3f9; padding: 1px 5px; border-radius: 3px; font-size: 12.5px; }
@@ -69,31 +69,31 @@
   </div>
 
   <div class="kpis" aria-label="Key results on the held-out test set">
-    <div class="kpi"><strong>63 of 64</strong><span>cancers placed in the priority queue (98.4% recall)</span></div>
+    <div class="kpi"><strong>63 of 64</strong><span>cancers placed in the priority queue (98.4% sensitivity)</span></div>
     <div class="kpi"><strong>1</strong><span>cancer left in the standard queue, still read by a pathologist</span></div>
     <div class="kpi"><strong>7 of 107</strong><span>benign cases flagged as false alarms (93.5% specificity)</span></div>
     <div class="kpi"><strong>40.9%</strong><span>of all cases sent to priority review</span></div>
   </div>
 
-  <p class="bottom-line"><strong>Bottom line:</strong> on this public dataset, a logistic regression model with a deliberately low threshold of 0.09 put 63 of 64 cancers at the front of the review queue. I recommend the donor <strong>fund a 12-month pilot with conditions</strong>: local re-validation first, a pathologist signs off every case, and an independent review at month six. The model reorders the queue. It never replaces a diagnosis.</p>
+  <p class="bottom-line"><strong>Bottom line:</strong> on this public dataset, a logistic regression model with a deliberately low threshold of 0.09 put 63 of 64 cancers at the front of the review queue. I recommend the foundation <strong>fund a 12-month pilot with conditions</strong>: re-validation on Canadian samples first, a pathologist signs off every case, and an independent review at month six. The model reorders the queue. It never replaces a diagnosis.</p>
 
   <figure>
-    <img src="pipeline_workflow.png" alt="Ten-step workflow in four phases: Understand (scenario, problem), Build (data check, model), Decide (decision, impact), Govern and Deliver (governance, SQL, dashboard, share)." width="2752" height="1179" loading="lazy">
-    <figcaption>Pipeline workflow: the case study follows these ten steps.</figcaption>
+    <img src="biopsy_infrastructure.png" alt="Case study overview: UCI Wisconsin biopsy records (569 cases) flow into a Python modelling pipeline in Google Colab (label check, logistic regression vs k-NN, threshold 0.09 set before testing), then into SQL and Power BI. Held-out result: 63 of 64 cancers to the priority queue, 7 of 107 benign flagged, 98.4% sensitivity and 93.5% specificity. Decision: fund with conditions." width="2400" height="1599" loading="lazy">
+    <figcaption>Case study overview: from biopsy records to a funding decision.</figcaption>
   </figure>
 
   <h2>1. The scenario and the decision</h2>
-  <p>CareBridge Health, a fictional global health NGO, is asking a donor to fund a pilot in hospital pathology labs where specialists are scarce. When there are not enough pathologists, biopsies wait in long queues, and every week of delay matters for a patient with cancer. The proposed tool would rank incoming biopsies so the ones most likely to be malignant are read first.</p>
-  <p><strong>The donor's decision:</strong> fund the pilot, fund it with conditions, or decline.</p>
+  <p>A Canadian hospital network asks CareBridge Health Foundation, a fictional Canadian health foundation, to fund a pilot in pathology labs that are short of pathologists. When there are not enough pathologists, biopsies wait in long queues, and every week of delay matters: in Canada, five-year net survival is 99.8% for breast cancer found at stage 1 and 23.2% at stage 4 (Statistics Canada, women diagnosed 2010 to 2017). The proposed tool would rank incoming biopsies so the ones most likely to be malignant are read first.</p>
+  <p><strong>The foundation's decision:</strong> fund the pilot, fund it with conditions, or decline.</p>
   <p><strong>What ML means here:</strong> a statistical model that learns from past biopsy results and ranks new cases so pathologists review the most likely cancers first. A pathologist makes every final decision.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Stakeholder</th><th>What they need from this decision</th></tr></thead>
     <tbody>
-      <tr><td>Donor</td><td>Evidence of patient impact, clear risks and conditions</td></tr>
-      <tr><td>NGO program lead</td><td>A pilot that is feasible inside real lab workflows</td></tr>
+      <tr><td>Foundation board (funder)</td><td>Evidence of patient impact, clear risks and conditions</td></tr>
+      <tr><td>Hospital lab program lead</td><td>A pilot that is feasible inside real lab workflows</td></tr>
       <tr><td>Pathologists</td><td>Accuracy they can trust, explanations, no flood of false alarms</td></tr>
       <tr><td>Patients</td><td>No missed cancers, faster answers</td></tr>
-      <tr><td>Ministry of health and data protection officer</td><td>Privacy compliance, ethics approval, clear accountability</td></tr>
+      <tr><td>Provincial health ministry and privacy officer</td><td>Privacy compliance, ethics approval, clear accountability</td></tr>
     </tbody>
   </table></div>
 
@@ -103,7 +103,7 @@
     <div><h3>Missed cancer (false negative)</h3><p>A malignant biopsy sits in the slow queue. Diagnosis and treatment are delayed. This is the error that matters most.</p></div>
     <div><h3>False alarm (false positive)</h3><p>A benign biopsy jumps the queue. It costs some specialist time, but the case is still reviewed and correctly diagnosed.</p></div>
   </div>
-  <p>So I judged both models on <strong>malignant recall</strong> (cancers caught), with specificity as the second test. Overall accuracy was not the target: a model can be 95% accurate and still miss too many cancers.</p>
+  <p>So I judged both models on <strong>malignant recall</strong> (also called sensitivity: cancers caught), with specificity as the second test. Overall accuracy was not the target: a model can be 95% accurate and still miss too many cancers.</p>
 
   <h2>3. Data and validation</h2>
   <p>The data is the Breast Cancer Wisconsin (Diagnostic) dataset: 569 biopsies, 30 measurements of cell nuclei taken from digitized images of fine needle aspirates. 212 are malignant (37.3%). There are no missing values.</p>
@@ -145,7 +145,7 @@
   <ul>
     <li><strong>Data and licence:</strong> UCI Machine Learning Repository, CC BY 4.0 (attribution required). Public and de-identified.</li>
     <li><strong>Generalizability:</strong> the biggest risk. Patients, equipment and lab practices differ from a 1990s US clinic. The pilot exists to test this.</li>
-    <li><strong>Privacy:</strong> no personal data is used here. A real pilot would need to comply with host-country law (for example, Nigeria's Data Protection Act 2023) and obtain hospital ethics approval.</li>
+    <li><strong>Privacy:</strong> no personal data is used here. A real pilot would need to comply with provincial health privacy law (for example, Ontario's Personal Health Information Protection Act, PHIPA) and obtain hospital research ethics approval.</li>
     <li><strong>Ethics:</strong> draws on the principles in WHO's 2021 guidance <em>Ethics and governance of artificial intelligence for health</em>: human oversight, transparency and accountability.</li>
     <li><strong>Fairness:</strong> the dataset has no demographic fields, so performance across groups cannot be tested. The pilot must collect what is needed to check it.</li>
     <li><strong>Oversight:</strong> named model owner, monthly review of missed cases, version control, and an audit trail of every prediction (the <code>model_runs</code> and <code>predictions</code> tables).</li>
@@ -165,7 +165,7 @@
 
   <h2>8. Recommendation: fund with conditions</h2>
   <ol>
-    <li><strong>Local re-validation first.</strong> Re-calibrate the threshold on de-identified historical samples from partner clinics, with the sample size set by a statistician, before any patient-facing use.</li>
+    <li><strong>Local re-validation first.</strong> Re-calibrate the threshold on de-identified historical samples from partner Canadian labs, with the sample size set by a statistician, before any patient-facing use.</li>
     <li><strong>A pathologist signs off 100% of cases.</strong> The model orders the queue; it does not diagnose.</li>
     <li><strong>Independent review at month six, with a tolerance rule.</strong> No automatic stop on a single miss. Pause for review if the missed-cancer rate in the standard queue exceeds the rate validated locally, and review every miss with the clinical lead.</li>
   </ol>
@@ -185,7 +185,7 @@
     <li>Small sample: 569 biopsies, 171 in the test set. One case moves recall by about 1.6 points.</li>
     <li>One US clinic, early 1990s; image-derived features only.</li>
     <li>No demographic fields, so fairness cannot be tested.</li>
-    <li>Not clinically validated. Not for diagnosis.</li>
+    <li>Not clinically validated. Not for diagnosis. This case study is for learning purposes and is not a one-size-fits-all solution.</li>
   </ul>
 
   <h2>11. Files and tools</h2>
@@ -207,7 +207,7 @@
     <p>The scenario, funding framing, threshold and queue analysis, governance design, SQL layer and Power BI build are my own extension of that coursework onto a real-world question.</p>
   </div>
   <p class="meta">Data: Wolberg, W., Mangasarian, O., Street, N., &amp; Street, W. (1993). Breast Cancer Wisconsin (Diagnostic) [Dataset]. UCI Machine Learning Repository. <a class="text-link" href="https://doi.org/10.24432/C5DW2B">https://doi.org/10.24432/C5DW2B</a>. Licensed CC BY 4.0. CareBridge Health is a fictional organization used to frame the decision.</p>
-  <p class="meta">See also my companion case study: <a class="text-link" href="../breast-cancer-pca/">Breast biopsy PCA, with Canadian context</a>.</p>
+  <p class="meta">See also my companion case study: <a class="text-link" href="../breast-cancer-pca/">Canadian Breast Cancer Outcomes &amp; Equity Analysis</a>.</p>
 </main>
 </body>
 </html>

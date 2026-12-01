@@ -1,5 +1,5 @@
 -- ML-Assisted Biopsy Triage: database schema (SQLite)
--- Author: Mercy Mamkon Oyeleke
+-- Author: Mamkon Mercy Oyeleke
 -- Built by the notebook (Section 13). Data: UCI Breast Cancer Wisconsin (Diagnostic), CC BY 4.0.
 
 -- One row per biopsy (all 569), with the 30 image-derived features
