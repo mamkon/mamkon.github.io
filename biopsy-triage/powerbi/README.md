@@ -1,4 +1,4 @@
-# Power BI Build Guide: ML-Assisted Biopsy Triage
+# Power BI Build Guide: Breast Biopsy Triage
 
 This folder is the build kit for the Power BI report: the data model, the DAX measures and the page layout. The report is built in Power BI Desktop from the CSV files in [`../data`](../data).
 

@@ -1,4 +1,4 @@
-# Should We Fund It? ML-Assisted Biopsy Triage
+# Should We Fund It? Breast Biopsy Triage
 
 **Mamkon Mercy Oyeleke** · Data Analytics & Business Intelligence Consultant
 
