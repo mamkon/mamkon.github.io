@@ -2,15 +2,15 @@
 
 **Mamkon Mercy Oyeleke** · Data Analytics & Business Intelligence Consultant
 
-A funding case study: should a donor fund a global health NGO to pilot a model that reorders biopsy review queues, so likely cancers are read first in labs where pathologists are scarce?
+A funding case study: should a Canadian health foundation fund a pilot of a model that reorders biopsy review queues, so likely cancers are read first in labs that are short of pathologists?
 
 **[Read the case study](https://mamkon.github.io/biopsy-triage/)** · **[Explore the dashboard](https://mamkon.github.io/biopsy-triage/dashboard/)** · **[Open the notebook](notebook/ml_assisted_biopsy_triage.ipynb)**
 
-![Pipeline workflow](pipeline_workflow.png)
+![Case study overview: from biopsy records to a funding decision](biopsy_infrastructure.png)
 
 ## The decision
 
-CareBridge Health (a fictional NGO) is asking a donor to fund a 12-month pilot. The donor can fund it, fund it with conditions, or decline. Every biopsy is still read by a pathologist: the model only changes the order.
+A Canadian hospital network asks CareBridge Health Foundation (a fictional Canadian health foundation) to fund a 12-month pilot. The foundation can fund it, fund it with conditions, or decline. Every biopsy is still read by a pathologist: the model only changes the order.
 
 **Recommendation: fund with conditions.**
 
@@ -47,7 +47,7 @@ Per 1,000 biopsies, using the recommended rule (illustrative: 20 reviews per day
 
 - **Data:** UCI Breast Cancer Wisconsin (Diagnostic), CC BY 4.0. Public and de-identified.
 - **Main risk:** generalizability. The data comes from one US clinic in the early 1990s.
-- **Privacy:** a real pilot would need to comply with host-country law (for example, Nigeria's Data Protection Act 2023) and obtain ethics approval.
+- **Privacy:** a real pilot would need to comply with provincial health privacy law (for example, Ontario's Personal Health Information Protection Act, PHIPA) and obtain research ethics approval.
 - **Ethics:** draws on WHO's 2021 guidance *Ethics and governance of artificial intelligence for health* (human oversight, transparency, accountability).
 - **Fairness:** no demographic fields, so subgroup performance cannot be tested.
 
@@ -80,4 +80,4 @@ This case study applies what I learned in the **Certificate in Data Analytics, B
 
 The scenario, funding framing, threshold and queue analysis, governance design, SQL layer and Power BI build are my own extension of that coursework onto a real-world question.
 
-**Data:** Wolberg, W., Mangasarian, O., Street, N., & Street, W. (1993). Breast Cancer Wisconsin (Diagnostic) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5DW2B. Licensed CC BY 4.0. CareBridge Health is fictional.
+**Data:** Wolberg, W., Mangasarian, O., Street, N., & Street, W. (1993). Breast Cancer Wisconsin (Diagnostic) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5DW2B. Licensed CC BY 4.0. CareBridge Health Foundation is fictional. This case study is for learning purposes and is not a one-size-fits-all solution.

@@ -1,4 +1,6 @@
-# Breast Biopsy PCA, with Canadian Context
+# Canadian Breast Cancer Outcomes & Equity Analysis
+
+*Breast biopsy PCA, with Canadian context*
 
 ![Python](https://img.shields.io/badge/Python-3.12-c2185b?style=flat-square)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-PCA%20%26%20CV-c2185b?style=flat-square)

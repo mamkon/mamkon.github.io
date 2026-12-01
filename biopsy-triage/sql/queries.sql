@@ -1,5 +1,5 @@
 -- ML-Assisted Biopsy Triage: operational queries (SQLite)
--- Author: Mercy Mamkon Oyeleke
+-- Author: Mamkon Mercy Oyeleke
 -- Run against triage.db (built by the notebook) or load the CSVs in /data.
 
 -- Q1. Confusion matrix counts per model at the tuned threshold

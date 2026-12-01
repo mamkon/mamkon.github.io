@@ -10,21 +10,21 @@
   body { background: #f4f6fa; }
   .db { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
   .db h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .4rem 0 .6rem; }
-  .db .eyebrow { color: #6a4c93; }
+  .db .eyebrow { color: #C2185B; }
   .db .meta { font-size: 12px; color: #5d6c7f; margin: 0; }
-  .db .text-link { color: #6a4c93; }
+  .db .text-link { color: #C2185B; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 14px; }
-  .tabs button { border: 1px solid #cbbfdc; background: #fff; color: #3b2a55; padding: 8px 14px; border-radius: 5px; font-size: 12px; font-weight: 700; }
-  .tabs button[aria-selected="true"] { background: #6a4c93; color: #fff; border-color: #6a4c93; }
+  .tabs button { border: 1px solid #F2C2D6; background: #fff; color: #7A1240; padding: 8px 14px; border-radius: 5px; font-size: 12px; font-weight: 700; }
+  .tabs button[aria-selected="true"] { background: #C2185B; color: #fff; border-color: #C2185B; }
   .panel { background: #fff; border: 1px solid #e0e7ee; border-radius: 8px; padding: 18px; }
   .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
   .control { background: #f7f5fb; border: 1px solid #e6def1; border-radius: 6px; padding: 10px 12px; }
   .control label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #2d1f42; }
-  .control input[type=range] { width: 100%; accent-color: #6a4c93; }
-  .control select { width: 100%; padding: 6px; border: 1px solid #cbbfdc; border-radius: 4px; font: inherit; margin-top: 4px; }
+  .control input[type=range] { width: 100%; accent-color: #C2185B; }
+  .control select { width: 100%; padding: 6px; border: 1px solid #F2C2D6; border-radius: 4px; font: inherit; margin-top: 4px; }
   .control small { font-size: 11px; color: #5d6c7f; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }
-  .kpi { border: 1px solid #e0e7ee; border-top: 4px solid #6a4c93; border-radius: 6px; padding: 12px 14px; background: #fff; }
+  .kpi { border: 1px solid #e0e7ee; border-top: 4px solid #C2185B; border-radius: 6px; padding: 12px 14px; background: #fff; }
   .kpi.alert { border-top-color: #9c1049; }
   .kpi.calm { border-top-color: #4a6a8a; }
   .kpi strong { display: block; font-size: 1.7rem; line-height: 1.1; color: #102237; }
@@ -38,7 +38,7 @@
   .cm .good { background: #eef3f9; }
   .cm .bad { background: #fbe9f0; color: #7a0d39; }
   .note { font-size: 12px; color: #5d6c7f; margin-top: 10px; }
-  .callout { padding: 12px 14px; background: #f0f4f8; border-left: 4px solid #6a4c93; border-radius: 4px; font-size: 13px; margin-top: 14px; }
+  .callout { padding: 12px 14px; background: #f0f4f8; border-left: 4px solid #C2185B; border-radius: 4px; font-size: 13px; margin-top: 14px; }
   table.simple { border-collapse: collapse; width: 100%; font-size: 13px; }
   table.simple th, table.simple td { border-bottom: 1px solid #e0e7ee; padding: 8px; text-align: left; }
   table.simple th { font-size: 11px; text-transform: uppercase; color: #5d6c7f; }
@@ -65,7 +65,7 @@
       <div class="kpi"><strong>63 / 64</strong><span>cancers in the priority queue</span></div>
       <div class="kpi alert"><strong>1</strong><span>cancer in the standard queue</span></div>
       <div class="kpi calm"><strong>7</strong><span>false alarms (of 107 benign)</span></div>
-      <div class="kpi"><strong>98.4%</strong><span>malignant recall</span></div>
+      <div class="kpi"><strong>98.4%</strong><span>sensitivity (malignant recall)</span></div>
       <div class="kpi calm"><strong>93.5%</strong><span>specificity</span></div>
       <div class="kpi"><strong>40.9%</strong><span>of cases sent to priority</span></div>
     </div>
@@ -74,7 +74,7 @@
         <h3 style="margin-top:0">Recommendation: fund with conditions</h3>
         <p style="font-size:13px">Logistic regression with a threshold of 0.09. The model reorders the queue so likely cancers are read first; a pathologist reads and signs off every case.</p>
         <ol style="font-size:13px;padding-left:1.2rem">
-          <li>Re-validate on local de-identified samples before any patient-facing use.</li>
+          <li>Re-validate on de-identified Canadian samples before any patient-facing use.</li>
           <li>Pathologist sign-off on 100% of cases.</li>
           <li>Independent review at month six; pause if the standard-queue miss rate exceeds the locally validated rate.</li>
         </ol>
@@ -157,12 +157,12 @@
     </div>
   </section>
 
-  <p class="note">Data: Wolberg, Mangasarian, Street &amp; Street (1993), Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository, <a class="text-link" href="https://doi.org/10.24432/C5DW2B">doi.org/10.24432/C5DW2B</a>, CC BY 4.0. Predictions exported from the case study notebook. CareBridge Health is fictional.</p>
+  <p class="note">Data: Wolberg, Mangasarian, Street &amp; Street (1993), Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository, <a class="text-link" href="https://doi.org/10.24432/C5DW2B">doi.org/10.24432/C5DW2B</a>, CC BY 4.0. Predictions exported from the case study notebook. CareBridge Health Foundation is fictional. For learning purposes only; not a one-size-fits-all solution.</p>
 </main>
 <script src="chart.umd.js"></script>
 <script>
 (function () {
-  const PURPLE = '#6a4c93', MAGENTA = '#9c1049', SLATE = '#4a6a8a';
+  const PURPLE = '#C2185B', MAGENTA = '#9c1049', SLATE = '#4a6a8a';
   const pct = v => (v * 100).toFixed(1) + '%';
   let D, curveChart, queueChart;
 
