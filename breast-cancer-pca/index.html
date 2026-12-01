@@ -80,11 +80,20 @@
 <main class="pca">
   <nav aria-label="Portfolio"><a class="text-link" href="../#projects">← Back to featured projects</a></nav>
   <p class="eyebrow"><svg class="bc-ribbon" viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="Pink ribbon, the breast cancer awareness symbol" style="vertical-align:-4px;margin-right:6px"><path d="M17.5 22.5 C9.5 13 6.6 5.5 12 2 C17.4 5.5 14.5 13 6.5 22.5" fill="none" stroke="#C2185B" stroke-width="3.2" stroke-linecap="butt"/><path d="M6.5 22.5 C10 18.3 11.3 16.5 12 15.3" fill="none" stroke="#8E1245" stroke-width="3.2"/></svg>Canadian Breast Cancer Outcomes &amp; Equity Analysis · Health analytics proof of concept</p>
-  <h1>Compressing 30 biopsy measurements into 7 signals for breast cancer triage</h1>
-  <p class="meta"><strong>Clinical domain:</strong> breast cytopathology, fine needle aspirate review · <strong>Method:</strong> principal component analysis (PCA) · <strong>Tools:</strong> Python, scikit-learn, pandas, NumPy, SQL (SQLite), Matplotlib, Chart.js · <strong>Data:</strong> Wisconsin Diagnostic Breast Cancer dataset; Statistics Canada for Canadian context</p>
+  <h1>Where should breast cancer funding reach first?</h1>
+  <p>Year in, year out, foundations and donors raise money for breast cancer research. The causes that succeed understand why people give: they want proof that every dollar reaches the women who need it most, and shortens the wait between a suspicious result and treatment.</p>
+  <p>The need is real in Canada. About 1 in 8 women will be diagnosed with breast cancer in their lifetime, and 32,400 women are expected to be diagnosed in 2026 (Canadian Cancer Society). Timing changes outcomes: five-year survival is 99.8% at stage 1 and 23.2% at stage 4 (Statistics Canada). And the burden is not shared equally: women of colour are often diagnosed younger, and a Black woman in her 40s faces a breast cancer death rate about 40% higher than a White woman the same age (Wilkinson and colleagues, 2024).</p>
+  <div class="bottom-line" style="margin-top:1rem"><p style="margin:0 0 8px"><strong>The scenario.</strong> CareBridge Health Foundation, a fictional Canadian health foundation, is deciding where its next breast cancer grant should go. Before it commits, its board, lab partners and screening planners ask:</p>
+  <ul style="margin:0">
+    <li>Can a lab triage model use fewer, more stable inputs without missing more cancers?</li>
+    <li>Where in Canada is breast cancer most common, and how much does stage at diagnosis change survival?</li>
+    <li>Which women are diagnosed younger or die at higher rates, and would screening that starts at 50 miss them?</li>
+    <li>What must be true before any of this is used with real patients?</li>
+  </ul></div>
+  <p class="meta"><strong>How it was built.</strong> <strong>Clinical domain:</strong> breast cytopathology, fine needle aspirate review · <strong>Method:</strong> principal component analysis (PCA) · <strong>Tools:</strong> Python, scikit-learn, pandas, NumPy, SQL (SQLite), Matplotlib, Chart.js · <strong>Data:</strong> Wisconsin Diagnostic Breast Cancer dataset; Statistics Canada for Canadian context</p>
   <p class="notice"><strong>Not clinically validated.</strong> This study uses a public research dataset from one institution. It is not a diagnostic tool and has had no regulatory review.</p>
 
-  <p class="bottom-line"><strong>Bottom line:</strong> thirty overlapping nuclear measurements carry far fewer than thirty independent signals. Seven components preserve 91% of the information, and in a cross-validated check they detected malignancy as well as all thirty features did. The value is a simpler, more stable input for triage. It is not a diagnostic.</p>
+  <div class="bottom-line"><p style="margin:0 0 8px"><strong>Bottom line:</strong></p><ul style="margin:0"><li><strong>For the lab:</strong> thirty overlapping measurements carry far fewer independent signals. Seven components keep 91% of the information and, in a cross-validated check, detected malignancy as well as all thirty features. That is a simpler, more stable input for triage, not a diagnostic.</li><li><strong>For screening planners:</strong> in 2023, age-standardized rates were highest in Quebec, Saskatchewan and Newfoundland and Labrador. Survival falls sharply with later stage, and women of colour are diagnosed younger, so screening that starts at 50 misses more of them.</li><li><strong>For the foundation:</strong> the evidence supports funding validation work on Canadian samples and outreach that reaches younger women at higher risk. It does not yet support patient-facing use.</li></ul></div>
 
   <figure class="report-hero">
     <a href="powerbi/page-1-executive-overview.png"><img src="powerbi/page-1-executive-overview.png" width="1600" height="900" alt="Power BI Executive Overview page: cards showing 569 biopsy cases, 7 components needed for 90%, 91.0% variance kept and 6 of 212 cancers missed; charts of cases by diagnosis, cancers missed by model, and recall in each test fold." fetchpriority="high"></a>
@@ -94,7 +103,7 @@
   <p><a class="button" href="dashboard/">Explore the interactive dashboard ↗</a></p>
   <p><a class="text-link" href="#power-bi-report">See all six Power BI report pages</a> <span class="meta">(screenshots, plus the Power BI project to download)</span></p>
 
-  <p><strong>Who this is for.</strong> Built for pathology operations teams and clinical data leads evaluating interpretable triage workflows.</p>
+  <p><strong>Who this is for.</strong> Health foundations and donors deciding where to invest, pathology operations teams and clinical data leads evaluating interpretable triage workflows, and screening planners.</p>
 
   <div class="kpis">
     <div class="kpi"><strong>569</strong><span>biopsy cases, zero missing values</span></div>
