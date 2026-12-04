@@ -9,6 +9,11 @@
 <meta property="og:description" content="How checking denominators changed a fictional banking team's recommendation. SAS, KPI reconciliation and independent Python validation.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mamkon.github.io/card-offer-clarity/">
+<meta property="og:image" content="https://mamkon.github.io/card-offer-clarity/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Card Offer Clarity Power BI overview: correct-choice rate by video and tagline, with the control group marked">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mamkon.github.io/card-offer-clarity/">
 <link rel="stylesheet" href="../styles.css">
 <style>
@@ -20,7 +25,7 @@ body{font-size:16px}.case{max-width:1080px;margin:auto;padding:28px 24px 64px}.c
 <main class="case" id="main">
 <nav aria-label="Portfolio"><a href="../#projects">Back to featured projects</a></nav>
 <header>
-<p class="eyebrow">SAS · KPI reporting · Data validation</p>
+<p class="eyebrow">SAS · A/B test KPI reporting · Data validation · Power BI</p>
 <h1>Card Offer Clarity</h1>
 <p style="font-size:21px">A denominator check changed the recommendation.</p>
 <p class="meta">Mamkon Mercy Oyeleke · Data Analytics &amp; Business Intelligence Consultant</p>
@@ -32,7 +37,7 @@ body{font-size:16px}.case{max-width:1080px;margin:auto;padding:28px 24px 64px}.c
 </div>
 <p class="notice"><strong>Fictional banking scenario.</strong> A regional bank's card team is reviewing its offer pages. The evidence comes from an online experiment, not that bank's customers. No real bank or commercial impact is claimed.</p>
 <div class="actions"><a class="button" href="https://github.com/mamkon/card-offer-clarity-sas">Explore the SAS case study repository</a><a class="button light" href="https://github.com/mamkon/card-offer-clarity-sas/blob/main/docs/discrepancy_review.md">Read the discrepancy review</a></div>
-<nav class="jump" aria-label="Case study sections"><a href="#results">Results</a><a href="#review">What changed</a><a href="#workflow">How I validated it</a><a href="#scale">5M-row test</a><a href="#limits">Limitations</a></nav>
+<nav class="jump" aria-label="Case study sections"><a href="#results">Results</a><a href="#powerbi">Power BI report</a><a href="#review">What changed</a><a href="#workflow">How I validated it</a><a href="#scale">5M-row test</a><a href="#limits">Limitations</a></nav>
 <div class="metrics"><div class="metric"><strong>1,603</strong><span>respondents with unique IDs</span></div><div class="metric"><strong>48.8%</strong><span>chose the best card: 783 of 1,603</span></div><div class="metric"><strong>4</strong><span>error categories verified against original code and notes</span></div></div>
 </header>
 <section id="results" aria-labelledby="results-title">
@@ -48,6 +53,13 @@ body{font-size:16px}.case{max-width:1080px;margin:auto;padding:28px 24px 64px}.c
 <p class="meta">The overall p-value is Pearson; the plain-video p-value is a logistic Wald test. The interaction p-value is approximately 0.101, so a difference in tagline effects between video groups was not established.</p>
 <div class="two"><div class="panel"><h3>Income: no evidence for targeting</h3><p>Correct-choice rates ranged from 47.4% to 51.1% across income groups. Pearson p = 0.9697. The earlier recommendation to target lower-income customers was unsupported by this analysis.</p></div><div class="panel"><h3>Card holding: an association</h3><p>Cardholders chose correctly 46.4% of the time (554/1193), compared with 55.9% for nonholders (229/410); Pearson p = 0.0010. This does not show that card holding causes lower accuracy.</p><p class="mini">A clearer comparison for switchers is a hypothesis to test. Switching status and that mechanism were not measured.</p></div></div>
 </section>
+<section id="powerbi" aria-labelledby="powerbi-title"><p class="eyebrow">The dashboard</p><h2 id="powerbi-title">A five-page Power BI report for the card team.</h2>
+<p>The validated KPIs feed a Power BI Desktop report saved as a Power BI project (PBIP), with its DAX measures recomputing the same KPIs as SAS. One colour rule runs through it: <strong>teal</strong> means above the overall rate, <strong>red</strong> means below, and <strong>grey</strong> means within two points. A dashed line marks the comparison point: the control group on the overview and the overall rate on the segment page.</p>
+<figure><img src="power-bi-preview/page-1.jpg" width="1427" height="803" loading="lazy" alt="Overview page: 48.8% overall correct choices, 65.0% best treatment, +22.5 points lift. Bars show 42.5% and 36.8% for the plain video and 65.0% and 51.1% for the recap video, with a dashed line at the 42.5% control." style="width:100%;height:auto;border:1px solid #e0e7ee;border-radius:6px"><figcaption class="meta">Page 1. The recap video without taglines is 22.5 points above the control.</figcaption></figure>
+<div class="two" style="margin-top:20px"><figure style="margin:0"><img src="power-bi-preview/page-4.jpg" width="1427" height="803" loading="lazy" alt="Segment page: cardholders 46.4% (red, below the 48.8% overall line) and non-holders 55.9% (teal); sex and income near the overall rate in grey." style="width:100%;height:auto;border:1px solid #e0e7ee;border-radius:6px"><figcaption class="meta">Page 4. Segments coloured against the overall 48.8%. Associations only.</figcaption></figure><figure style="margin:0"><img src="power-bi-preview/page-3.jpg" width="1427" height="803" loading="lazy" alt="What-if page: with 10,000 applicants, a $50,000 video and $50 per right-fit customer, 2,248 extra right-fit customers, break-even at $22.24 and net impact of $62,406." style="width:100%;height:auto;border:1px solid #e0e7ee;border-radius:6px"><figcaption class="meta">Page 3. A what-if page with planning assumptions the team can change. Not a result.</figcaption></figure></div>
+<p class="links" style="margin-top:16px"><a href="power-bi-preview/card-offer-clarity-report.pdf">Open the full five-page report (PDF)</a></p>
+<p class="meta">Pages: overview, why people chose wrong, business impact (what-if), who chooses well, and data quality and validation. Built and tested locally in Power BI Desktop; it is not published to the Power BI service.</p>
+</section>
 <section id="review" aria-labelledby="review-title"><p class="eyebrow">Reporting quality</p><h2 id="review-title">Four errors, traced to their causes.</h2>
 <p>I checked the original 2024 SAS code and analysis notes against independently recomputed results. The review distinguishes incorrect commentary from code that was already appropriate.</p>
 <div class="table-wrap"><table><caption>What changed and why it matters</caption><thead><tr><th scope="col">Area</th><th scope="col">What the review found</th><th scope="col">Correct interpretation</th></tr></thead><tbody>
@@ -61,7 +73,7 @@ body{font-size:16px}.case{max-width:1080px;margin:auto;padding:28px 24px 64px}.c
 <section id="workflow" aria-labelledby="workflow-title"><p class="eyebrow">The work</p><h2 id="workflow-title">Validate the logic before reporting the KPI.</h2>
 <ol class="steps"><li><strong>Define:</strong> one respondent per row; correct choices divided by all respondents in each group.</li><li><strong>Check:</strong> 1,603 unique IDs and 68 source variables. Flag three missing ages and one age of 200; retain every respondent.</li><li><strong>Reconcile:</strong> a reusable PROC SQL macro produces five grouped KPI tables. Exact-count checks stop processing if totals differ from 783 best choices among 1,603 respondents.</li><li><strong>Test:</strong> Pearson chi-square tests and logistic regression with a video-by-tagline interaction, checked independently in Python.</li><li><strong>Deliver:</strong> four survey fractions, 15 aggregate CSV exports, reviewed SAS logs, and a documented discrepancy review.</li></ol>
 <p>Survey checks: 128/1603 = 8.0%; 128/419 = 30.5%; 128/140 = 91.4%; 23/226 = 10.2%. Overall card holding was 1193/1603 = 74.4%.</p>
-<p class="notice"><strong>Power BI status:</strong> measures and a page plan are available. A Power BI dashboard has not yet been built or tested for this case study.</p>
+<p class="notice"><strong>Power BI:</strong> a five-page Power BI Desktop report recomputes the same KPIs with DAX and shows a PASS reconciliation check (783 of 1,603) on its data quality page. <a href="#powerbi">See the report</a>.</p>
 <div class="links"><a href="https://github.com/mamkon/card-offer-clarity-sas/tree/main/sas">SAS programs</a><a href="https://github.com/mamkon/card-offer-clarity-sas/blob/main/python/verify_kpis.py">Python verification</a><a href="https://github.com/mamkon/card-offer-clarity-sas/tree/main/outputs">Aggregate outputs and SAS evidence</a></div>
 </section>
 <section id="scale" aria-labelledby="scale-title"><p class="eyebrow">Processing at scale</p><h2 id="scale-title">5,000,000 rows. A performance test.</h2>
@@ -78,7 +90,7 @@ body{font-size:16px}.case{max-width:1080px;margin:auto;padding:28px 24px 64px}.c
 <li>Self-reported survey items. Card holding, sex, and income were not randomized; associations do not establish causes.</li>
 <li>No significant income association does not prove equivalence or rule out every subgroup interaction.</li>
 <li>Original code and analysis notes were reviewed; a historical rendered report was not inspected.</li>
-<li>Synthetic resampling adds no evidence. No commercial return, production deployment, or Power BI implementation is claimed.</li>
+<li>Synthetic resampling adds no evidence. No commercial return or production deployment is claimed. The Power BI report runs locally in Power BI Desktop and is not published to the Power BI service; its dollar figures are planning assumptions.</li>
 </ul></section>
 <footer><p><strong>Source:</strong> Carlin, Jiang, and Spiller (2017), <em>Millennial-Style Learning: Search Intensity, Decision Making, and Information Sharing</em>, Management Science. <a href="https://doi.org/10.1287/mnsc.2016.2689">Read the reference</a>.</p><p class="meta">Workbook supplied through a George Brown College course. Raw data and the original course code remain private and are excluded from Git.</p><div class="links"><a href="../#projects">Back to the portfolio</a><a href="https://github.com/mamkon/card-offer-clarity-sas">View the complete repository</a></div></footer>
 </main>
