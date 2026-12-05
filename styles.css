@@ -36,3 +36,21 @@
 .footer-data-note{max-width:640px;font-size:10px;line-height:1.5;color:#9fb0c7;margin-top:10px}
 .experience-roles{grid-column:1/-1;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}.experience-roles .roles-heading{margin:0 0 18px;color:var(--navy)}.experience-roles ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.experience-roles ol>li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:16px 18px}.experience-roles .role-title{font-weight:700;color:var(--ink);margin:0;font-size:.9rem}.experience-roles .role-meta{color:var(--muted);font-size:.78rem;margin:4px 0 10px}.experience-roles ul{margin:0;padding-left:18px;color:var(--muted);font-size:.8rem;line-height:1.55}.experience-roles ul li{margin:4px 0}
 #oncology-feature{border-top-color:#C2185B}#oncology-feature .eyebrow{color:#C2185B}#oncology-feature .button{background:#C2185B}#oncology-feature .button:hover{background:#9C1449}#oncology-feature .text-link{color:#C2185B}
+/* Featured projects: one showcase with named tabs (no autoplay) */
+.spot-bar{display:flex;gap:12px;align-items:stretch;justify-content:space-between;margin:0 0 14px;flex-wrap:wrap}
+.spot-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1;min-width:280px}
+.spot-tab{text-align:left;border:1px solid #dce3ed;background:#fff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;color:#102237;transition:border-color .2s,background .2s}
+.spot-tab strong{font-size:12.5px}.spot-tab span{font-size:10.5px;color:#5d6c7f}
+.spot-tab:hover{border-color:#693a77}
+.spot-tab[aria-selected="true"]{background:#693a77;border-color:#693a77;color:#fff}.spot-tab[aria-selected="true"] span{color:#e8dcef}
+.spot-nav{display:flex;align-items:center;gap:6px}
+.spot-nav button{width:36px;height:36px;border-radius:50%;border:1px solid #dce3ed;background:#fff;font-size:20px;line-height:1;color:#102237}
+.spot-nav button:hover{border-color:#693a77;color:#693a77}
+.spot-count{font-size:11px;color:#5d6c7f;min-width:42px;text-align:center}
+.js-spot .spot-stack>.ontario-spotlight{display:none;margin-bottom:0}
+.js-spot .spot-stack>.ontario-spotlight.is-active{display:grid;animation:spotIn .25s ease}
+.spotlight-carousel:not(.js-spot) .spot-nav{display:none}
+@keyframes spotIn{from{opacity:.4}to{opacity:1}}
+.spotlight-carousel{margin-bottom:30px}
+@media(max-width:850px){.spot-tabs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.js-spot .spot-stack>.ontario-spotlight.is-active{animation:none}}
