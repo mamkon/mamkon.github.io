@@ -1,0 +1,1011 @@
+{
+ "source": "Carlin, Jiang & Spiller (2017) randomized credit card choice experiment; aggregates only",
+ "groups": {
+  "All respondents": {
+   "n": 1603,
+   "best": 783,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 407,
+     "best": 173,
+     "mix": {
+      "Best card": 173,
+      "APR can change": 114,
+      "High APR, variable limit": 88,
+      "High activation fee": 32
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 394,
+     "best": 145,
+     "mix": {
+      "Best card": 145,
+      "APR can change": 118,
+      "High APR, variable limit": 79,
+      "High activation fee": 52
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 397,
+     "best": 258,
+     "mix": {
+      "Best card": 258,
+      "APR can change": 74,
+      "High APR, variable limit": 36,
+      "High activation fee": 29
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 405,
+     "best": 207,
+     "mix": {
+      "Best card": 207,
+      "APR can change": 91,
+      "High APR, variable limit": 59,
+      "High activation fee": 48
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.28,
+    "wrong": 4.56
+   }
+  },
+  "No card": {
+   "n": 410,
+   "best": 229,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 96,
+     "best": 47,
+     "mix": {
+      "Best card": 47,
+      "APR can change": 19,
+      "High APR, variable limit": 16,
+      "High activation fee": 14
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 90,
+     "best": 37,
+     "mix": {
+      "Best card": 37,
+      "APR can change": 26,
+      "High APR, variable limit": 17,
+      "High activation fee": 10
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 122,
+     "best": 86,
+     "mix": {
+      "Best card": 86,
+      "APR can change": 17,
+      "High APR, variable limit": 7,
+      "High activation fee": 12
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 102,
+     "best": 59,
+     "mix": {
+      "Best card": 59,
+      "APR can change": 16,
+      "High APR, variable limit": 14,
+      "High activation fee": 13
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.21,
+    "wrong": 4.09
+   }
+  },
+  "Has a card": {
+   "n": 1193,
+   "best": 554,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 311,
+     "best": 126,
+     "mix": {
+      "Best card": 126,
+      "APR can change": 95,
+      "High APR, variable limit": 72,
+      "High activation fee": 18
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 304,
+     "best": 108,
+     "mix": {
+      "Best card": 108,
+      "APR can change": 92,
+      "High APR, variable limit": 62,
+      "High activation fee": 42
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 275,
+     "best": 172,
+     "mix": {
+      "Best card": 172,
+      "APR can change": 57,
+      "High APR, variable limit": 29,
+      "High activation fee": 17
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 303,
+     "best": 148,
+     "mix": {
+      "Best card": 148,
+      "APR can change": 75,
+      "High APR, variable limit": 45,
+      "High activation fee": 35
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.31,
+    "wrong": 4.7
+   }
+  },
+  "Female": {
+   "n": 753,
+   "best": 380,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 195,
+     "best": 78,
+     "mix": {
+      "Best card": 78,
+      "APR can change": 63,
+      "High APR, variable limit": 39,
+      "High activation fee": 15
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 176,
+     "best": 72,
+     "mix": {
+      "Best card": 72,
+      "APR can change": 52,
+      "High APR, variable limit": 33,
+      "High activation fee": 19
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 192,
+     "best": 129,
+     "mix": {
+      "Best card": 129,
+      "APR can change": 37,
+      "High APR, variable limit": 15,
+      "High activation fee": 11
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 190,
+     "best": 101,
+     "mix": {
+      "Best card": 101,
+      "APR can change": 40,
+      "High APR, variable limit": 26,
+      "High activation fee": 23
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.18,
+    "wrong": 4.5
+   }
+  },
+  "Male": {
+   "n": 850,
+   "best": 403,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 212,
+     "best": 95,
+     "mix": {
+      "Best card": 95,
+      "APR can change": 51,
+      "High APR, variable limit": 49,
+      "High activation fee": 17
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 218,
+     "best": 73,
+     "mix": {
+      "Best card": 73,
+      "APR can change": 66,
+      "High APR, variable limit": 46,
+      "High activation fee": 33
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 205,
+     "best": 129,
+     "mix": {
+      "Best card": 129,
+      "APR can change": 37,
+      "High APR, variable limit": 21,
+      "High activation fee": 18
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 215,
+     "best": 106,
+     "mix": {
+      "Best card": 106,
+      "APR can change": 51,
+      "High APR, variable limit": 33,
+      "High activation fee": 25
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.37,
+    "wrong": 4.61
+   }
+  },
+  "25-34": {
+   "n": 696,
+   "best": 349,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 175,
+     "best": 73,
+     "mix": {
+      "Best card": 73,
+      "APR can change": 50,
+      "High APR, variable limit": 36,
+      "High activation fee": 16
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 171,
+     "best": 69,
+     "mix": {
+      "Best card": 69,
+      "APR can change": 41,
+      "High APR, variable limit": 33,
+      "High activation fee": 28
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 167,
+     "best": 107,
+     "mix": {
+      "Best card": 107,
+      "APR can change": 28,
+      "High APR, variable limit": 15,
+      "High activation fee": 17
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 183,
+     "best": 100,
+     "mix": {
+      "Best card": 100,
+      "APR can change": 37,
+      "High APR, variable limit": 27,
+      "High activation fee": 19
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.3,
+    "wrong": 4.7
+   }
+  },
+  "45-54": {
+   "n": 154,
+   "best": 80,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 35,
+     "best": 17,
+     "mix": {
+      "Best card": 17,
+      "APR can change": 11,
+      "High APR, variable limit": 7,
+      "High activation fee": 0
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 42,
+     "best": 17,
+     "mix": {
+      "Best card": 17,
+      "APR can change": 16,
+      "High APR, variable limit": 7,
+      "High activation fee": 2
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 46,
+     "best": 32,
+     "mix": {
+      "Best card": 32,
+      "APR can change": 10,
+      "High APR, variable limit": 3,
+      "High activation fee": 1
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 31,
+     "best": 14,
+     "mix": {
+      "Best card": 14,
+      "APR can change": 10,
+      "High APR, variable limit": 4,
+      "High activation fee": 3
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.5,
+    "wrong": 4.73
+   }
+  },
+  "Under 25": {
+   "n": 363,
+   "best": 159,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 85,
+     "best": 32,
+     "mix": {
+      "Best card": 32,
+      "APR can change": 22,
+      "High APR, variable limit": 23,
+      "High activation fee": 8
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 90,
+     "best": 23,
+     "mix": {
+      "Best card": 23,
+      "APR can change": 40,
+      "High APR, variable limit": 18,
+      "High activation fee": 9
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 89,
+     "best": 55,
+     "mix": {
+      "Best card": 55,
+      "APR can change": 18,
+      "High APR, variable limit": 11,
+      "High activation fee": 5
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 99,
+     "best": 49,
+     "mix": {
+      "Best card": 49,
+      "APR can change": 21,
+      "High APR, variable limit": 15,
+      "High activation fee": 14
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.3,
+    "wrong": 4.47
+   }
+  },
+  "35-44": {
+   "n": 273,
+   "best": 147,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 78,
+     "best": 39,
+     "mix": {
+      "Best card": 39,
+      "APR can change": 22,
+      "High APR, variable limit": 11,
+      "High activation fee": 6
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 61,
+     "best": 25,
+     "mix": {
+      "Best card": 25,
+      "APR can change": 15,
+      "High APR, variable limit": 13,
+      "High activation fee": 8
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 70,
+     "best": 49,
+     "mix": {
+      "Best card": 49,
+      "APR can change": 13,
+      "High APR, variable limit": 5,
+      "High activation fee": 3
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 64,
+     "best": 34,
+     "mix": {
+      "Best card": 34,
+      "APR can change": 15,
+      "High APR, variable limit": 8,
+      "High activation fee": 7
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.3,
+    "wrong": 4.43
+   }
+  },
+  "55+": {
+   "n": 113,
+   "best": 47,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 33,
+     "best": 11,
+     "mix": {
+      "Best card": 11,
+      "APR can change": 9,
+      "High APR, variable limit": 11,
+      "High activation fee": 2
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 29,
+     "best": 11,
+     "mix": {
+      "Best card": 11,
+      "APR can change": 5,
+      "High APR, variable limit": 8,
+      "High activation fee": 5
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 24,
+     "best": 15,
+     "mix": {
+      "Best card": 15,
+      "APR can change": 5,
+      "High APR, variable limit": 2,
+      "High activation fee": 2
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 27,
+     "best": 10,
+     "mix": {
+      "Best card": 10,
+      "APR can change": 8,
+      "High APR, variable limit": 4,
+      "High activation fee": 5
+     }
+    }
+   ],
+   "confidence": {
+    "right": 4.57,
+    "wrong": 4.27
+   }
+  },
+  "Bachelor": {
+   "n": 550,
+   "best": 263,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 148,
+     "best": 62,
+     "mix": {
+      "Best card": 62,
+      "APR can change": 43,
+      "High APR, variable limit": 33,
+      "High activation fee": 10
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 150,
+     "best": 51,
+     "mix": {
+      "Best card": 51,
+      "APR can change": 51,
+      "High APR, variable limit": 25,
+      "High activation fee": 23
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 127,
+     "best": 83,
+     "mix": {
+      "Best card": 83,
+      "APR can change": 26,
+      "High APR, variable limit": 13,
+      "High activation fee": 5
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 125,
+     "best": 67,
+     "mix": {
+      "Best card": 67,
+      "APR can change": 27,
+      "High APR, variable limit": 16,
+      "High activation fee": 15
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.26,
+    "wrong": 4.48
+   }
+  },
+  "Graduate or professional": {
+   "n": 197,
+   "best": 109,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 59,
+     "best": 29,
+     "mix": {
+      "Best card": 29,
+      "APR can change": 21,
+      "High APR, variable limit": 5,
+      "High activation fee": 4
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 43,
+     "best": 23,
+     "mix": {
+      "Best card": 23,
+      "APR can change": 7,
+      "High APR, variable limit": 8,
+      "High activation fee": 5
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 48,
+     "best": 31,
+     "mix": {
+      "Best card": 31,
+      "APR can change": 11,
+      "High APR, variable limit": 4,
+      "High activation fee": 2
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 47,
+     "best": 26,
+     "mix": {
+      "Best card": 26,
+      "APR can change": 9,
+      "High APR, variable limit": 8,
+      "High activation fee": 4
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.04,
+    "wrong": 4.45
+   }
+  },
+  "Some college or associate": {
+   "n": 675,
+   "best": 328,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 155,
+     "best": 61,
+     "mix": {
+      "Best card": 61,
+      "APR can change": 43,
+      "High APR, variable limit": 39,
+      "High activation fee": 12
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 164,
+     "best": 62,
+     "mix": {
+      "Best card": 62,
+      "APR can change": 50,
+      "High APR, variable limit": 34,
+      "High activation fee": 18
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 171,
+     "best": 110,
+     "mix": {
+      "Best card": 110,
+      "APR can change": 28,
+      "High APR, variable limit": 13,
+      "High activation fee": 20
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 185,
+     "best": 95,
+     "mix": {
+      "Best card": 95,
+      "APR can change": 39,
+      "High APR, variable limit": 28,
+      "High activation fee": 23
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.38,
+    "wrong": 4.67
+   }
+  },
+  "High school": {
+   "n": 181,
+   "best": 83,
+   "treatments": [
+    {
+     "label": "Plain video, no taglines",
+     "n": 45,
+     "best": 21,
+     "mix": {
+      "Best card": 21,
+      "APR can change": 7,
+      "High APR, variable limit": 11,
+      "High activation fee": 6
+     }
+    },
+    {
+     "label": "Plain video, extra taglines",
+     "n": 37,
+     "best": 9,
+     "mix": {
+      "Best card": 9,
+      "APR can change": 10,
+      "High APR, variable limit": 12,
+      "High activation fee": 6
+     }
+    },
+    {
+     "label": "Recap video, no taglines",
+     "n": 51,
+     "best": 34,
+     "mix": {
+      "Best card": 34,
+      "APR can change": 9,
+      "High APR, variable limit": 6,
+      "High activation fee": 2
+     }
+    },
+    {
+     "label": "Recap video, extra taglines",
+     "n": 48,
+     "best": 19,
+     "mix": {
+      "Best card": 19,
+      "APR can change": 16,
+      "High APR, variable limit": 7,
+      "High activation fee": 6
+     }
+    }
+   ],
+   "confidence": {
+    "right": 5.24,
+    "wrong": 4.54
+   }
+  }
+ },
+ "group_menu": [
+  [
+   "All respondents",
+   [
+    "All respondents"
+   ]
+  ],
+  [
+   "Card holding",
+   [
+    "Has a card",
+    "No card"
+   ]
+  ],
+  [
+   "Gender (binary, as recorded)",
+   [
+    "Female",
+    "Male"
+   ]
+  ],
+  [
+   "Age",
+   [
+    "Under 25",
+    "25-34",
+    "35-44",
+    "45-54",
+    "55+"
+   ]
+  ],
+  [
+   "Education",
+   [
+    "High school",
+    "Some college or associate",
+    "Bachelor",
+    "Graduate or professional"
+   ]
+  ]
+ ],
+ "segments": {
+  "Card holding": {
+   "rows": [
+    {
+     "label": "Has a card",
+     "n": 1193,
+     "best": 554,
+     "plain_n": 615,
+     "plain_best": 234,
+     "recap_n": 578,
+     "recap_best": 320
+    },
+    {
+     "label": "No card",
+     "n": 410,
+     "best": 229,
+     "plain_n": 186,
+     "plain_best": 84,
+     "recap_n": 224,
+     "recap_best": 145
+    }
+   ],
+   "p": 0.001
+  },
+  "Gender": {
+   "rows": [
+    {
+     "label": "Female",
+     "n": 753,
+     "best": 380,
+     "plain_n": 371,
+     "plain_best": 150,
+     "recap_n": 382,
+     "recap_best": 230
+    },
+    {
+     "label": "Male",
+     "n": 850,
+     "best": 403,
+     "plain_n": 430,
+     "plain_best": 168,
+     "recap_n": 420,
+     "recap_best": 235
+    }
+   ],
+   "p": 0.2223
+  },
+  "Age": {
+   "rows": [
+    {
+     "label": "Under 25",
+     "n": 363,
+     "best": 159,
+     "plain_n": 175,
+     "plain_best": 55,
+     "recap_n": 188,
+     "recap_best": 104
+    },
+    {
+     "label": "25-34",
+     "n": 696,
+     "best": 349,
+     "plain_n": 346,
+     "plain_best": 142,
+     "recap_n": 350,
+     "recap_best": 207
+    },
+    {
+     "label": "35-44",
+     "n": 273,
+     "best": 147,
+     "plain_n": 139,
+     "plain_best": 64,
+     "recap_n": 134,
+     "recap_best": 83
+    },
+    {
+     "label": "45-54",
+     "n": 154,
+     "best": 80,
+     "plain_n": 77,
+     "plain_best": 34,
+     "recap_n": 77,
+     "recap_best": 46
+    },
+    {
+     "label": "55+",
+     "n": 113,
+     "best": 47,
+     "plain_n": 62,
+     "plain_best": 22,
+     "recap_n": 51,
+     "recap_best": 25
+    }
+   ],
+   "p": 0.0427
+  },
+  "Education": {
+   "rows": [
+    {
+     "label": "High school",
+     "n": 181,
+     "best": 83,
+     "plain_n": 82,
+     "plain_best": 30,
+     "recap_n": 99,
+     "recap_best": 53
+    },
+    {
+     "label": "Some college or associate",
+     "n": 675,
+     "best": 328,
+     "plain_n": 319,
+     "plain_best": 123,
+     "recap_n": 356,
+     "recap_best": 205
+    },
+    {
+     "label": "Bachelor",
+     "n": 550,
+     "best": 263,
+     "plain_n": 298,
+     "plain_best": 113,
+     "recap_n": 252,
+     "recap_best": 150
+    },
+    {
+     "label": "Graduate or professional",
+     "n": 197,
+     "best": 109,
+     "plain_n": 102,
+     "plain_best": 52,
+     "recap_n": 95,
+     "recap_best": 57
+    }
+   ],
+   "p": 0.2395
+  },
+  "Income": {
+   "rows": [
+    {
+     "label": "Under $25k",
+     "n": 375,
+     "best": 181,
+     "plain_n": 177,
+     "plain_best": 69,
+     "recap_n": 198,
+     "recap_best": 112
+    },
+    {
+     "label": "$25k-$49k",
+     "n": 501,
+     "best": 245,
+     "plain_n": 253,
+     "plain_best": 92,
+     "recap_n": 248,
+     "recap_best": 153
+    },
+    {
+     "label": "$50k-$74k",
+     "n": 346,
+     "best": 164,
+     "plain_n": 187,
+     "plain_best": 78,
+     "recap_n": 159,
+     "recap_best": 86
+    },
+    {
+     "label": "$75k-$99k",
+     "n": 197,
+     "best": 100,
+     "plain_n": 92,
+     "plain_best": 36,
+     "recap_n": 105,
+     "recap_best": 64
+    },
+    {
+     "label": "$100k-$149k",
+     "n": 137,
+     "best": 70,
+     "plain_n": 65,
+     "plain_best": 29,
+     "recap_n": 72,
+     "recap_best": 41
+    },
+    {
+     "label": "$150k+",
+     "n": 47,
+     "best": 23,
+     "plain_n": 27,
+     "plain_best": 14,
+     "recap_n": 20,
+     "recap_best": 9
+    }
+   ],
+   "p": 0.9697
+  }
+ },
+ "interaction_p": {
+  "Card holding": 0.75,
+  "Gender": 0.54,
+  "Education": 0.56,
+  "Age": 0.75
+ },
+ "tests": {
+  "tagline_overall_p": 0.0001,
+  "tagline_within_plain_p": 0.099,
+  "video_p": 2.5e-13
+ }
+}
