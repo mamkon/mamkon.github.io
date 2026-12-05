@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Card Offer Clarity Dashboard | How Customers Choose a Credit Card</title>
+<meta name="description" content="Interactive dashboard: how customers choose a credit card, what a recap video changes, who it helps, and what leaders should approve next.">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  :root { --or:#FF5F00; --rd:#EB001B; --tl:#1B7F6B; --gy:#8C8885; --dk:#3D2B1F; --am:#F79E1B; --cream:#FFF5E6; --edge:#F7B267; }
+  body { background:#FAF7F2; color:var(--dk); }
+  .db { max-width:1180px; margin:0 auto; padding:1.5rem 1rem 3rem; }
+  .db h1 { font-size:clamp(1.8rem,4vw,2.5rem); margin:.4rem 0 .5rem; color:var(--dk); }
+  .db .eyebrow { color:var(--or); }
+  .db .meta { font-size:12px; color:#6B5A4E; margin:0; }
+  .db .text-link { color:#B34700; }
+  .topbar { display:flex; flex-wrap:wrap; gap:12px; align-items:end; justify-content:space-between; margin:16px 0 4px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 14px; }
+  .tabs button { border:1px solid var(--edge); background:#fff; color:#8A3A00; padding:8px 13px; border-radius:6px; font-size:12px; font-weight:700; }
+  .tabs button[aria-selected="true"] { background:var(--or); color:#fff; border-color:var(--or); }
+  .panel { background:#fff; border:1px solid var(--edge); border-radius:12px; padding:18px; }
+  .ptitle { background:var(--or); color:#fff; border-radius:10px; padding:10px 16px; font-size:1.15rem; font-weight:800; margin:0 0 12px; }
+  .sub { font-size:12px; color:#6B5A4E; margin:-4px 0 14px; }
+  .control { background:var(--cream); border:1px solid var(--edge); border-radius:8px; padding:10px 12px; min-width:250px; }
+  .control label { display:flex; justify-content:space-between; gap:10px; font-size:12px; font-weight:700; }
+  .control select { width:100%; padding:6px; border:1px solid var(--edge); border-radius:5px; font:inherit; margin-top:4px; background:#fff; }
+  .control input[type=range] { width:100%; accent-color:var(--or); }
+  .control small { font-size:11px; color:#6B5A4E; }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-bottom:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:14px; }
+  .kpi { border:1px solid var(--edge); border-radius:10px; padding:12px 14px; background:#fff; text-align:center; }
+  .kpi span { display:block; font-size:12px; font-weight:700; color:var(--dk); }
+  .kpi strong { display:block; font-size:2rem; line-height:1.15; color:var(--or); margin:4px 0; }
+  .kpi small { font-size:11px; color:#6B5A4E; }
+  .kpi.good strong { color:var(--tl); } .kpi.bad strong { color:var(--rd); } .kpi.amber strong { color:var(--am); }
+  .grid2 { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; }
+  .grid2e { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { border:1px solid var(--edge); border-radius:10px; overflow:hidden; background:#fff; }
+  .card h3 { background:var(--or); color:#fff; margin:0; padding:8px 12px; font-size:13px; text-align:center; }
+  .card .body { padding:10px 12px; }
+  .chart-box { position:relative; height:300px; }
+  .box { background:var(--cream); border:1px solid var(--edge); border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.5; }
+  .box h3 { font-size:15px; margin:0 0 6px; }
+  .box p { margin:0 0 7px; }
+  .rec { margin-top:12px; }
+  .note { font-size:11.5px; color:#6B5A4E; margin-top:8px; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; margin:0 0 6px; }
+  .legend i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+  table.simple { border-collapse:collapse; width:100%; font-size:13px; }
+  table.simple th, table.simple td { border-bottom:1px solid #F0E2CF; padding:8px; text-align:left; vertical-align:top; }
+  table.simple th { font-size:11px; text-transform:uppercase; color:#6B5A4E; }
+  .tag { font-weight:800; font-size:11px; letter-spacing:.5px; }
+  .tag.a { color:var(--tl); } .tag.p { color:var(--gy); } .tag.o { color:var(--rd); }
+  .warn { color:#8A3A00; font-weight:700; }
+  [hidden] { display:none !important; }
+  @media (max-width:860px){ .grid2,.grid2e{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main class="db">
+  <nav aria-label="Portfolio"><a class="text-link" href="../">← Back to the case study</a></nav>
+  <p class="eyebrow" style="margin-top:14px">Interactive dashboard · Credit card choice</p>
+  <h1>Card Offer Clarity: How Customers Choose a Credit Card</h1>
+  <p class="meta">A randomized experiment with 1,603 participants (Carlin, Jiang &amp; Spiller, 2017), analysed for an illustrative bank credit card team. Aggregates only; built from validated SAS results with Python checks. Mamkon Mercy Oyeleke</p>
+
+  <div class="topbar">
+    <div class="tabs" role="tablist" aria-label="Dashboard pages">
+      <button role="tab" aria-selected="true" aria-controls="p1" id="t1">1 · Executive Summary</button>
+      <button role="tab" aria-selected="false" aria-controls="p2" id="t2">2 · Why Customers Pick Wrong</button>
+      <button role="tab" aria-selected="false" aria-controls="p3" id="t3">3 · Business Impact</button>
+      <button role="tab" aria-selected="false" aria-controls="p4" id="t4">4 · Who Chooses Well</button>
+      <button role="tab" aria-selected="false" aria-controls="p5" id="t5">5 · Who the Video Helps</button>
+      <button role="tab" aria-selected="false" aria-controls="p6" id="t6">6 · Decision</button>
+    </div>
+    <div class="control" id="groupCtl">
+      <label for="group">Customer group <span id="groupN"></span></label>
+      <select id="group"></select>
+      <small id="groupNote">Applies to pages 1-3.</small>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <section class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+    <p class="ptitle" id="p1title">Executive Summary</p>
+    <p class="sub">Dashed line = control (plain video, no taglines). Four test groups of about 400 people each.</p>
+    <div class="kpis">
+      <div class="kpi"><span>Customers Who Picked the Best Card</span><strong id="k1"></strong><small id="k1s"></small></div>
+      <div class="kpi"><span>Best Result: Recap Video, No Taglines</span><strong id="k2"></strong><small id="k2s"></small></div>
+      <div class="kpi good"><span>Gain from the Recap Video</span><strong id="k3"></strong><small>Points vs plain video, no taglines</small></div>
+      <div class="kpi bad"><span>Loss from Extra Taglines</span><strong id="k4"></strong><small>Points, recap video</small></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>The Recap Video Lifts Correct Choices; Extra Taglines Pull Them Down</h3>
+        <div class="body"><div class="legend"><span><i style="background:var(--or)"></i>No taglines</span><span><i style="background:var(--rd)"></i>Extra taglines</span></div>
+        <div class="chart-box"><canvas id="c1" aria-label="Correct-choice rate by video and tagline" role="img"></canvas></div></div></div>
+      <div class="box"><h3>Case Analysis: How Customers Choose a Credit Card</h3>
+        <p><strong>The test.</strong> 1,603 people each compared four credit card offers and picked one. Only one card had the best terms.</p>
+        <p><strong>What they did.</strong> <span id="caseDid"></span></p>
+        <p><strong>What distracted them.</strong> Marketing taglines that added no information lowered correct choices in both video groups.</p>
+        <p><strong>What helped.</strong> A short recap video that restated the key terms lifted correct choices to <span id="caseHelp"></span>.</p>
+        <p><strong>The risk.</strong> Customers who chose wrong still felt confident (<span id="caseConf"></span>), so they are unlikely to ask for help.</p>
+      </div>
+    </div>
+    <p class="box rec"><strong>Recommendation:</strong> pilot the recap video, without extra taglines, with real customers before rollout. Across the whole experiment, the tagline drop is unlikely to be chance (p &lt; 0.001); within the plain-video group alone it was not significant (p = 0.099).</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <p class="ptitle">Why Customers Pick the Wrong Credit Card: Rate Rises and Fees Go Unnoticed</p>
+    <p class="sub">Which card each test group picked. Each bar adds up to 100% of its group.</p>
+    <div class="grid2">
+      <div class="card"><h3>Which Card Each Group Picked</h3>
+        <div class="body"><div class="legend"><span><i style="background:var(--or)"></i>Best card</span><span><i style="background:var(--rd)"></i>APR can change</span><span><i style="background:var(--am)"></i>High APR, variable limit</span><span><i style="background:var(--dk)"></i>High activation fee</span></div>
+        <div class="chart-box" style="height:340px"><canvas id="c2" aria-label="Card chosen by test group" role="img"></canvas></div></div></div>
+      <div class="box"><h3>Key Takeaways</h3>
+        <p><strong>The costliest terms are the easiest to miss.</strong> <span id="kt1"></span> The APR is the yearly interest rate charged on unpaid balances.</p>
+        <p><strong>Taglines steered people toward fees.</strong> <span id="kt2"></span> An activation fee is a one-time charge to open the card.</p>
+        <p><strong>Wrong choosers still felt confident.</strong> <span id="kt3"></span></p>
+        <p><strong>What to change:</strong> show rate changes and fees side by side, in plain words, on the offer page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+    <p class="ptitle">Business Impact: What the Recap Video Could Be Worth</p>
+    <p class="sub">Planning scenario. The experiment measured choices, not revenue. Move the sliders to test your own assumptions.</p>
+    <div class="controls">
+      <div class="control"><label for="apps">Applicants <span id="appsV"></span></label><input type="range" id="apps" min="5000" max="100000" step="5000" value="10000"><small>People who see the offer page in a period</small></div>
+      <div class="control"><label for="cost">Video cost <span id="costV"></span></label><input type="range" id="cost" min="10000" max="200000" step="10000" value="50000"><small>Production, compliance review and hosting</small></div>
+      <div class="control"><label for="val">Value per right-fit customer <span id="valV"></span></label><input type="range" id="val" min="5" max="200" step="5" value="50"><small>Agree this figure with finance</small></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Gain Used (Recap vs Plain, No Taglines)</span><strong id="w0"></strong><small id="w0s"></small></div>
+      <div class="kpi"><span>Extra Customers Choosing the Right Card</span><strong id="w1"></strong><small>Applicants × gain</small></div>
+      <div class="kpi amber"><span>Value per Customer Needed to Break Even</span><strong id="w2"></strong><small>Video cost ÷ extra customers</small></div>
+      <div class="kpi" id="w3box"><span>Net Value After the Video Cost</span><strong id="w3"></strong><small>Value created − video cost</small></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Does the Value Created Beat the Video Cost?</h3><div class="body"><div class="chart-box"><canvas id="c3" aria-label="Value created versus video cost" role="img"></canvas></div></div></div>
+      <div class="box"><h3>How to Read It</h3>
+        <p><strong>How the numbers work.</strong> Extra customers choosing the right card = applicants × the recap-video gain for the selected group.</p>
+        <p><strong>When the video pays for itself.</strong> If each correctly matched customer is worth more than the break-even value, the video covers its cost.</p>
+        <p><strong>Why a right match may be worth money.</strong> Banks often expect better-matched customers to complain less, use the card more and stay longer. This experiment did not measure those outcomes, so agree the value with finance before approving.</p>
+        <p class="note"><em>All dollar figures are planning assumptions, not results.</em> <span id="smallNote" class="warn"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+    <p class="ptitle">Who Chooses Well: Current Cardholders Struggle Most</p>
+    <div class="controls"><div class="control"><label for="seg4">Compare by</label><select id="seg4"></select><small>Teal = above overall · red = below · grey = within 2 points of the overall 48.8%</small></div></div>
+    <div class="grid2">
+      <div class="card"><h3 id="c4title"></h3><div class="body"><div class="chart-box"><canvas id="c4" aria-label="Correct-choice rate by customer group" role="img"></canvas></div></div></div>
+      <div class="box"><h3>What It Means</h3><p id="seg4text"></p>
+        <p class="note">Card holding, gender, age, education and income were not randomized, so these are associations, not causes. Gender is binary as recorded in the source survey. Four respondents with missing or invalid ages are excluded from age results only.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+    <p class="ptitle">Who the Recap Video Helps: Every Customer Group Gains, Under-25s Most</p>
+    <p class="sub">Plain vs recap video within each group, both tagline versions combined. Tested in Python (logistic regression with an interaction term).</p>
+    <div class="controls"><div class="control"><label for="seg5">Compare by</label><select id="seg5"></select></div></div>
+    <div class="grid2">
+      <div class="card"><h3 id="c5title"></h3><div class="body"><div class="legend"><span><i style="background:var(--gy)"></i>Plain video</span><span><i style="background:var(--tl)"></i>Recap video</span></div><div class="chart-box"><canvas id="c5" aria-label="Correct-choice rate, plain versus recap video, by group" role="img"></canvas></div></div></div>
+      <div class="box"><h3>Key Takeaways</h3><p id="seg5text"></p>
+        <p><strong>No group gains significantly more.</strong> Video × group interaction tests: card holding p = <span id="ip1"></span>, gender p = <span id="ip2"></span>, education p = <span id="ip3"></span>, age p = <span id="ip4"></span>. One message for all customers is enough.</p>
+        <p><strong>It does not close the cardholder gap.</strong> Both groups rise by similar amounts, so current cardholders still need clearer side-by-side comparisons.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+    <p class="ptitle">Decision and Next Steps: Pilot the Recap Video Before a Full Rollout</p>
+    <div class="grid2e">
+      <div>
+        <div class="box"><h3>The Ask</h3>
+          <p><strong>Approve a 90-day pilot</strong> of the recap video on the online credit card application page.</p>
+          <p><strong>Run it as a live test:</strong> half of applicants see the recap video, half see today's page.</p>
+          <p><strong>Remove taglines that add no information</strong> from the pilot version.</p>
+          <p><strong>Owner:</strong> card product team, with marketing, compliance and finance.</p></div>
+        <div class="box" style="margin-top:12px"><h3>Pilot Scorecard</h3>
+          <p><strong>Right-fit choices:</strong> share of applicants who pick the lowest-cost card for their stated use. Proposed target: up at least 10 points.</p>
+          <p><strong>Applications:</strong> completed applications fall no more than 2 points.</p>
+          <p><strong>Complaints and early closures:</strong> lower than today's page in the first 90 days.</p>
+          <p><strong>Calls about rates and fees:</strong> lower than today's page.</p>
+          <p class="note"><em>Targets are proposals for finance and product to confirm.</em></p></div>
+        <div class="box" style="margin-top:12px"><h3>Risks and Safeguards</h3>
+          <p><strong>Fewer sign-ups:</strong> review weekly; stop early if applications fall past the agreed limit.</p>
+          <p><strong>Results may not transfer:</strong> the experiment used US online participants, not the bank's customers. The pilot tests this directly.</p>
+          <p><strong>Compliance and access:</strong> legal review of the video wording; captions, a transcript and a French version.</p></div>
+      </div>
+      <div class="box"><h3>What Executives Will Ask</h3>
+        <table class="simple"><thead><tr><th>Status</th><th>Question and answer</th></tr></thead><tbody>
+          <tr><td class="tag a">ANSWERED</td><td><strong>Does it work?</strong> Yes, in the experiment: correct choices rose from 42.5% to 65.0%.</td></tr>
+          <tr><td class="tag a">ANSWERED</td><td><strong>Who needs it most?</strong> Current cardholders choose correctly less often (46.4% vs 55.9%).</td></tr>
+          <tr><td class="tag a">ANSWERED</td><td><strong>Does it help every group?</strong> Yes. Gains run from 9.0 to 23.9 points, with no group gaining significantly more.</td></tr>
+          <tr><td class="tag p">PARTLY</td><td><strong>What does it cost, and when does it pay back?</strong> Break-even is $22.24 per right-fit customer at planning values. Finance must confirm.</td></tr>
+          <tr><td class="tag p">PARTLY</td><td><strong>What happens if we do nothing?</strong> Wrong choosers feel confident, which can surface later as complaints, early closures and questions about fair disclosure.</td></tr>
+          <tr><td class="tag o">OPEN</td><td><strong>Will it work for our customers?</strong> Not yet known. The pilot answers this.</td></tr>
+          <tr><td class="tag o">OPEN</td><td><strong>Will clearer offers reduce sign-ups?</strong> Not measured. The pilot tracks applications weekly.</td></tr>
+          <tr><td class="tag o">OPEN</td><td><strong>Does the effect last?</strong> One choice moment only. The pilot tracks 90-day outcomes.</td></tr>
+          <tr><td class="tag o">OPEN</td><td><strong>Is it compliant and accessible?</strong> Needs legal and accessibility review before launch.</td></tr>
+        </tbody></table>
+        <p style="margin-top:12px;font-weight:800"><span style="color:var(--or)">Decision needed:</span> approve the 90-day pilot, its budget, the owner and the stop rule.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="note" style="margin-top:16px">Illustrative scenario: a fictional bank credit card team; no real bank, customer or commercial outcome is claimed. Data: published randomized experiment (Carlin, Jiang &amp; Spiller, 2017), US online participants. Small groups (fewer than 30 people per test group) are flagged because their rates are less stable. <a class="text-link" href="https://github.com/mamkon/card-offer-clarity-sas">SAS, Python and Power BI files on GitHub</a></p>
+</main>
+
+<script src="chart.umd.js"></script>
+<script>
+(async function () {
+  const C = { or:'#FF5F00', rd:'#EB001B', tl:'#1B7F6B', gy:'#8C8885', am:'#F79E1B', dk:'#3D2B1F' };
+  const D = await (await fetch('data.json')).json();
+  const pct = v => (100 * v).toFixed(1) + '%';
+  const rate = (b, n) => n ? b / n : 0;
+  const money = v => (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-CA');
+  const overall = D.groups['All respondents'].best / D.groups['All respondents'].n;
+  Chart.defaults.font.family = 'Inter, Arial, sans-serif';
+  Chart.defaults.color = '#6B5A4E';
+
+  // value labels + reference line plugins
+  const labels = { id:'labels', afterDatasetsDraw(chart, a, opts) {
+    if (!opts || !opts.on) return;
+    const ctx = chart.ctx; ctx.save(); ctx.font = '600 11px Inter, Arial'; ctx.fillStyle = opts.color || '#3D2B1F';
+    chart.data.datasets.forEach((ds, i) => chart.getDatasetMeta(i).data.forEach((el, j) => {
+      const v = ds.data[j]; if (v == null) return;
+      const txt = opts.fmt ? opts.fmt(v, i, j) : v;
+      if (opts.inside) { const p = el.getProps(['x','y','base','height'], true); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (Math.abs(p.base - p.y) > 14) ctx.fillText(txt, p.x, (p.y + p.base) / 2); }
+      else if (chart.options.indexAxis === 'y') { ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, el.x + 5, el.y); }
+      else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.strokeText(txt, el.x, el.y - 3); ctx.fillText(txt, el.x, el.y - 3); }
+    }));
+    ctx.restore(); } };
+  const refline = { id:'refline', afterDatasetsDraw(chart, a, o) {
+    if (!o || o.value == null) return;
+    const ctx = chart.ctx, ca = chart.chartArea, horiz = chart.options.indexAxis === 'y';
+    const sc = horiz ? chart.scales.x : chart.scales.y, p = sc.getPixelForValue(o.value);
+    ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = '#3D2B1F'; ctx.lineWidth = 1.5; ctx.beginPath();
+    if (horiz) { ctx.moveTo(p, ca.top); ctx.lineTo(p, ca.bottom); } else { ctx.moveTo(ca.left, p); ctx.lineTo(ca.right, p); }
+    ctx.stroke(); ctx.setLineDash([]); ctx.font = '11px Inter, Arial'; ctx.fillStyle = '#3D2B1F';
+    if (horiz) { ctx.textAlign = 'right'; ctx.fillText(o.label, p - 4, ca.top + 10); } else { ctx.textAlign = 'right'; ctx.fillText('- - ' + o.label, ca.right - 4, ca.top + 10); }
+    ctx.restore(); } };
+  Chart.register(labels, refline);
+  const pctAxis = { min:0, max:1, ticks:{ callback:v => Math.round(v * 100) + '%', stepSize:.25 }, grid:{ color:'#F3E9DC' } };
+  const base = extra => Object.assign({ responsive:true, maintainAspectRatio:false, animation:{ duration:300 }, plugins:{ legend:{ display:false } } }, extra);
+
+  // group menu
+  const gsel = document.getElementById('group');
+  D.group_menu.forEach(([lab, items]) => { const og = document.createElement('optgroup'); og.label = lab; items.forEach(i => og.append(new Option(i, i))); gsel.append(og); });
+
+  // tabs
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { x.setAttribute('aria-selected', x === t); document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t; });
+    document.getElementById('groupCtl').style.visibility = ['t1','t2','t3'].includes(t.id) ? 'visible' : 'hidden';
+    Object.values(charts).forEach(c => c && c.resize());
+  }));
+
+  const charts = {};
+  const NICE = { 'Has a card':'Current Cardholders', 'No card':'Non-Holders', 'Female':'Women', 'Male':'Men', 'Under 25':'Customers Under 25', '25-34':'Customers Aged 25-34', '35-44':'Customers Aged 35-44', '45-54':'Customers Aged 45-54', '55+':'Customers Aged 55+', 'High school':'High School Graduates', 'Some college or associate':'Some College or Associate', 'Bachelor':'Bachelor\u2019s Degree Holders', 'Graduate or professional':'Graduate and Professional Degree Holders' };
+  function group() { return D.groups[gsel.value]; }
+  function tr(g, i) { const t = g.treatments[i]; return rate(t.best, t.n); }
+  function small(g) { return Math.min(...g.treatments.map(t => t.n)) < 30; }
+
+  function renderGroup() {
+    const g = group(), name = gsel.value, all = name === 'All respondents';
+    const minN = Math.min(...g.treatments.map(t => t.n));
+    document.getElementById('groupN').textContent = `n = ${g.n.toLocaleString('en-CA')}`;
+    document.getElementById('groupNote').innerHTML = small(g) ? `<span class="warn">Small group: as few as ${minN} people per test group.</span>` : 'Applies to pages 1-3.';
+    document.getElementById('p1title').textContent = all ? 'Executive Summary: A Recap Video Lifts Correct Credit Card Choices by 22.5 Points'
+      : `Executive Summary, ${NICE[name] || name}: The Recap Video Lifts Correct Choices by ${(100 * (tr(g,2) - tr(g,0))).toFixed(1)} Points`;
+    // KPIs
+    document.getElementById('k1').textContent = pct(g.best / g.n);
+    document.getElementById('k1s').textContent = `${g.best.toLocaleString('en-CA')} of ${g.n.toLocaleString('en-CA')} respondents`;
+    document.getElementById('k2').textContent = pct(tr(g,2));
+    document.getElementById('k2s').textContent = `${g.treatments[2].best} of ${g.treatments[2].n} in that test group`;
+    const gain = 100 * (tr(g,2) - tr(g,0)), loss = 100 * (tr(g,3) - tr(g,2));
+    document.getElementById('k3').textContent = (gain >= 0 ? '+' : '') + gain.toFixed(1);
+    document.getElementById('k4').textContent = loss.toFixed(1);
+    // case text
+    const mix = g.treatments.reduce((m, t) => { Object.entries(t.mix).forEach(([k, v]) => m[k] = (m[k] || 0) + v); return m; }, {});
+    document.getElementById('caseDid').textContent = `${g.best / g.n < .5 ? 'Fewer than half' : 'About half'} (${pct(g.best / g.n)}) picked it. The most common miss was a card whose interest rate (APR) can rise later (${pct(mix['APR can change'] / g.n)} of this group).`;
+    document.getElementById('caseHelp').textContent = pct(tr(g,2));
+    document.getElementById('caseConf').textContent = `${g.confidence.wrong.toFixed(1)} out of 7, vs ${g.confidence.right.toFixed(1)} for correct choosers`;
+    // chart 1
+    const d1 = [[tr(g,0), tr(g,2)], [tr(g,1), tr(g,3)]];
+    const cfg1 = { type:'bar', data:{ labels:['Plain video','Recap video'], datasets:[
+        { label:'No taglines', data:d1[0], backgroundColor:C.or }, { label:'Extra taglines', data:d1[1], backgroundColor:C.rd } ] },
+      options: base({ indexAxis:'y', scales:{ x:pctAxis, y:{ grid:{ display:false } } },
+        plugins:{ legend:{ display:false }, labels:{ on:true, fmt:v => pct(v) }, refline:{ value:tr(g,0), label:`Control ${pct(tr(g,0))}` },
+          tooltip:{ callbacks:{ label:c => `${c.dataset.label}: ${pct(c.raw)} (n = ${g.treatments[[[0,2],[1,3]][c.datasetIndex][c.dataIndex]].n})` } } } }) };
+    draw('c1', cfg1);
+    // chart 2
+    const keys = ['Best card','APR can change','High APR, variable limit','High activation fee'], cols = [C.or, C.rd, C.am, C.dk];
+    const short = ['Plain, no taglines','Plain, extra taglines','Recap, no taglines','Recap, extra taglines'];
+    draw('c2', { type:'bar', data:{ labels:short, datasets:keys.map((k, i) => ({ label:k, data:g.treatments.map(t => rate(t.mix[k], t.n)), backgroundColor:cols[i] })) },
+      options: base({ scales:{ x:{ stacked:true, grid:{ display:false } }, y:{ stacked:true, ...pctAxis } },
+        plugins:{ legend:{ display:false }, labels:{ on:true, inside:true, fmt:v => pct(v) }, tooltip:{ callbacks:{ label:c => `${c.dataset.label}: ${pct(c.raw)}` } } } }) });
+    const t0 = g.treatments;
+    document.getElementById('kt1').textContent = `The most common mistake (${pct(mix['APR can change'] / g.n)} of this group) was picking a card whose APR can rise after sign-up.`;
+    document.getElementById('kt2').textContent = `More people chose the card with a high activation fee when taglines were added: ${pct(rate(t0[0].mix['High activation fee'], t0[0].n))} to ${pct(rate(t0[1].mix['High activation fee'], t0[1].n))} with the plain video, ${pct(rate(t0[2].mix['High activation fee'], t0[2].n))} to ${pct(rate(t0[3].mix['High activation fee'], t0[3].n))} with the recap video.`;
+    document.getElementById('kt3').textContent = `They rated their confidence ${g.confidence.wrong.toFixed(1)} out of 7, against ${g.confidence.right.toFixed(1)} for correct choosers, so many may not realise they chose badly.`;
+    renderWhatIf();
+  }
+
+  function renderWhatIf() {
+    const g = group(), apps = +document.getElementById('apps').value, cost = +document.getElementById('cost').value, val = +document.getElementById('val').value;
+    const lift = tr(g,2) - tr(g,0);
+    document.getElementById('appsV').textContent = apps.toLocaleString('en-CA');
+    document.getElementById('costV').textContent = money(cost);
+    document.getElementById('valV').textContent = money(val);
+    const extra = apps * lift, created = extra * val, net = created - cost;
+    document.getElementById('w0').textContent = (lift >= 0 ? '+' : '') + (100 * lift).toFixed(1) + ' pts';
+    document.getElementById('w0s').textContent = NICE[gsel.value] || gsel.value;
+    document.getElementById('w1').textContent = Math.round(extra).toLocaleString('en-CA');
+    document.getElementById('w2').textContent = extra > 0 ? '$' + (cost / extra).toFixed(2) : 'n/a';
+    document.getElementById('w3').textContent = money(net);
+    document.getElementById('w3box').className = 'kpi ' + (net >= 0 ? 'good' : 'bad');
+    document.getElementById('smallNote').textContent = small(g) ? ' This group is small, so its gain is less certain; consider the overall gain for planning.' : '';
+    draw('c3', { type:'bar', data:{ labels:['Value created','Video cost'], datasets:[{ data:[created, cost], backgroundColor:[net >= 0 ? C.tl : C.or, C.rd] }] },
+      options: base({ scales:{ y:{ beginAtZero:true, ticks:{ callback:v => '$' + (v / 1000) + 'K' }, grid:{ color:'#F3E9DC' } }, x:{ grid:{ display:false } } },
+        plugins:{ legend:{ display:false }, labels:{ on:true, fmt:v => money(v) }, tooltip:{ callbacks:{ label:c => money(c.raw) } } } }) });
+  }
+
+  // segments
+  const seg4 = document.getElementById('seg4'), seg5 = document.getElementById('seg5');
+  Object.keys(D.segments).forEach(k => seg4.append(new Option(k, k)));
+  ['Card holding','Gender','Age','Education'].forEach(k => seg5.append(new Option(k, k)));
+  const words4 = {
+    'Card holding': 'Current cardholders choose the best card less often than people without a card (46.4% vs 55.9%). That gap is unlikely to be chance (p = 0.0010).',
+    'Gender': 'Women and men choose about equally well (50.5% vs 47.4%). The gap is not statistically significant (p = 0.22).',
+    'Age': 'Customers aged 35-44 choose best (53.8%); under-25s (43.8%) and over-55s (41.6%) struggle most. Age matters a little (p = 0.04).',
+    'Education': 'No consistent pattern by education (p = 0.24). Graduate and professional degree holders score highest, but the differences could be chance.',
+    'Income': 'Income makes no real difference (p = 0.97). One message works across income groups; targeting by income is not supported.' };
+  function renderSeg4() {
+    const s = D.segments[seg4.value], rows = s.rows, r = rows.map(x => rate(x.best, x.n));
+    const titles = { 'Card holding':'Current Cardholders Choose Correctly Less Often', 'Gender':'Women and Men Choose About Equally Well (Gap Not Significant)', 'Age':'Customers Aged 35-44 Choose Best; Under-25s and Over-55s Struggle Most', 'Education':'Education Shows No Consistent Pattern', 'Income':'Income Makes No Real Difference' };
+    document.getElementById('c4title').textContent = titles[seg4.value];
+    document.getElementById('seg4text').textContent = words4[seg4.value];
+    const colour = v => v - overall > .02 ? C.tl : (v - overall < -.02 ? C.rd : C.gy);
+    draw('c4', { type:'bar', data:{ labels:rows.map(x => x.label), datasets:[{ data:r, backgroundColor:r.map(colour) }] },
+      options: base({ scales:{ y:pctAxis, x:{ grid:{ display:false } } },
+        plugins:{ legend:{ display:false }, labels:{ on:true, fmt:v => pct(v) }, refline:{ value:overall, label:`Overall ${pct(overall)}` },
+          tooltip:{ callbacks:{ label:c => `${pct(c.raw)} (n = ${rows[c.dataIndex].n})` } } } }) });
+  }
+  const words5 = {
+    'Card holding': 'The video lifts cardholders (38.0% to 55.4%) and non-holders (45.2% to 64.7%) by similar amounts, so the gap remains.',
+    'Gender': 'Women (40.4% to 60.2%) and men (39.1% to 56.0%) gain about the same.',
+    'Age': 'Every age group gains. Under-25s gain most, from 31.4% to 55.3%; over-55s gain least, from 35.5% to 49.0%.',
+    'Education': 'Every education group gains. Graduate and professional degree holders gain least (9.0 points) because they already chose well with the plain video.' };
+  function renderSeg5() {
+    const rows = D.segments[seg5.value].rows;
+    const titles = { 'Card holding':'The Video Lifts Cardholders and Non-Holders Alike', 'Gender':'Women and Men Gain About the Same', 'Age':'Every Age Group Gains; Under-25s Gain Most', 'Education':'Every Education Group Gains' };
+    document.getElementById('c5title').textContent = titles[seg5.value];
+    document.getElementById('seg5text').innerHTML = '<strong>The video works for everyone.</strong> ' + words5[seg5.value];
+    const pl = rows.map(x => rate(x.plain_best, x.plain_n)), rc = rows.map(x => rate(x.recap_best, x.recap_n));
+    draw('c5', { type:'bar', data:{ labels:rows.map(x => x.label), datasets:[{ label:'Plain video', data:pl, backgroundColor:C.gy }, { label:'Recap video', data:rc, backgroundColor:C.tl }] },
+      options: base({ scales:{ y:pctAxis, x:{ grid:{ display:false } } },
+        plugins:{ legend:{ display:false }, labels:{ on:true, fmt:v => pct(v) },
+          tooltip:{ callbacks:{ label:c => { const x = rows[c.dataIndex]; const n = c.datasetIndex ? x.recap_n : x.plain_n; return `${c.dataset.label}: ${pct(c.raw)} (n = ${n})`; }, afterBody:c => `Gain: ${(100 * (rc[c[0].dataIndex] - pl[c[0].dataIndex])).toFixed(1)} points` } } } }) });
+  }
+  ['Card holding','Gender','Education','Age'].forEach((k, i) => document.getElementById('ip' + (i + 1)).textContent = D.interaction_p[k].toFixed(2));
+
+  function draw(id, cfg) { if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); }
+  gsel.addEventListener('change', renderGroup);
+  ['apps','cost','val'].forEach(i => document.getElementById(i).addEventListener('input', renderWhatIf));
+  seg4.addEventListener('change', renderSeg4); seg5.addEventListener('change', renderSeg5);
+  renderGroup(); renderSeg4(); renderSeg5();
+})();
+</script>
+</body>
+</html>
