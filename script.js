@@ -63,3 +63,43 @@ carousel.addEventListener('focusout', () => setTimeout(startRotation, 0));
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopRotation(); else startRotation(); });
 motionPreference.addEventListener('change', event => { if (event.matches) { rotationPaused = true; stopRotation(); updateRotationButton(); } });
 updateRotationButton(); startRotation();
+
+// Featured projects showcase: named tabs, arrows and keyboard; no autoplay
+(function () {
+  var wrap = document.querySelector('.spotlight-carousel');
+  if (!wrap) return;
+  var tabs = Array.prototype.slice.call(wrap.querySelectorAll('.spot-tab'));
+  var slides = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var count = wrap.querySelector('.spot-count');
+  var current = 0;
+  wrap.classList.add('js-spot');
+  slides.forEach(function (s, i) { s.setAttribute('role', 'tabpanel'); s.setAttribute('aria-labelledby', tabs[i].id); });
+  function show(i, focus) {
+    current = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, k) {
+      var on = k === current;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      slides[k].classList.toggle('is-active', on);
+    });
+    count.textContent = (current + 1) + ' of ' + tabs.length;
+    if (focus) tabs[current].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(i); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1, true); }
+    });
+  });
+  wrap.querySelector('.spot-prev').addEventListener('click', function () { show(current - 1); });
+  wrap.querySelector('.spot-next').addEventListener('click', function () { show(current + 1); });
+  function fromHash() {
+    var id = location.hash.slice(1);
+    var k = slides.findIndex(function (s) { return s.id === id; });
+    if (k > -1) { show(k); setTimeout(function () { wrap.scrollIntoView({ block: 'start' }); }, 0); return true; }
+    return false;
+  }
+  window.addEventListener('hashchange', fromHash);
+  if (!fromHash()) show(0);
+})();
