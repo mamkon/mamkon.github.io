@@ -1,0 +1,14 @@
+table 'Capacity %'
+	lineageTag: cceb3eea-7f4a-42a3-84ef-d224cbd075c3
+
+	column Value
+		dataType: double
+		formatString: 0%
+		lineageTag: 26c3a9cf-647f-4870-98ec-47388f192cbf
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Capacity %' = calculated
+		mode: import
+		source = GENERATESERIES ( 0.01, 0.50, 0.01 )
+

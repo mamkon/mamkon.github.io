@@ -1,0 +1,140 @@
+table '_Scenario Measures'
+	lineageTag: a1292159-487c-40f7-abd6-d70466a1342f
+
+	/// Share of test patients the team can call; slider, default 10%.
+	measure 'Capacity Value' = SELECTEDVALUE ( 'Capacity %'[Value], 0.10 )
+		formatString: 0%
+		displayFolder: 7 Scenario
+		lineageTag: bafea601-0989-4a20-8e24-e56b34b0e7a4
+
+	/// ASSUMPTION: share of reached readmissions a call prevents; slider, default 20%.
+	measure 'Prevention Rate' = SELECTEDVALUE ( 'Prevention Rate %'[Value], 0.20 )
+		formatString: 0%
+		displayFolder: 7 Scenario
+		lineageTag: fc914535-3375-40a3-85be-52baf3f438fe
+
+	/// Readmissions in the held-out validation cohort.
+	measure 'Test Readmissions' = CALCULATE ( [Readmitted], patients[in_test] = 1 )
+		formatString: #,0
+		displayFolder: 7 Scenario
+		lineageTag: 73492e38-6383-493d-a28f-67bcce1ac712
+
+	/// Number of calls at the chosen capacity.
+	measure 'Calls Planned' = ROUND ( [Test Patients] * [Capacity Value], 0 )
+		formatString: #,0
+		displayFolder: 7 Scenario
+		lineageTag: bb866c7e-1942-4d1c-a45a-8d0c028b0c00
+
+	/// Readmissions reached by calling the top-ranked patients.
+	measure 'Readmissions Captured' = VAR n = [Calls Planned] VAR CallList = TOPN ( n, CALCULATETABLE ( patients, patients[in_test] = 1 ), patients[risk_score], DESC ) RETURN SUMX ( CallList, patients[readmit_30] )
+		formatString: #,0
+		displayFolder: 7 Scenario
+		lineageTag: d4dc0b69-336c-499d-9da6-7502e731d834
+
+	/// Readmissions expected from the same number of random calls.
+	measure 'Random Expected Reach' = [Calls Planned] * DIVIDE ( [Test Readmissions], [Test Patients] )
+		formatString: #,0
+		displayFolder: 7 Scenario
+		lineageTag: 0694c8b7-0682-43a3-bf82-9e4d80d0da84
+
+	/// Times better than random calling.
+	measure 'Lift vs Random' = DIVIDE ( [Readmissions Captured], [Random Expected Reach] )
+		formatString: 0.00
+		displayFolder: 7 Scenario
+		lineageTag: 68d6dd49-09fa-4570-b320-9f77a22ebf73
+
+	/// Share of calls that reach a future readmission.
+	measure 'Hit Rate' = DIVIDE ( [Readmissions Captured], [Calls Planned] )
+		formatString: 0.0%
+		displayFolder: 7 Scenario
+		lineageTag: 8a5106a3-dbe8-4028-95a8-69264b8da64f
+
+	/// Share of all readmissions the list reaches.
+	measure 'Potential Readmission Reach' = DIVIDE ( [Readmissions Captured], [Test Readmissions] )
+		formatString: 0.0%
+		displayFolder: 7 Scenario
+		lineageTag: bd84b4e8-befb-43f4-8eb4-4ddef9316149
+
+	/// Share of discharged patients who get a call.
+	measure 'Intervention Coverage' = DIVIDE ( [Calls Planned], [Test Patients] )
+		formatString: 0%
+		displayFolder: 7 Scenario
+		lineageTag: 68163fe5-5db0-43c3-85c3-94b49ee31287
+
+	/// Estimate under the assumed prevention rate.
+	measure 'Readmissions Prevented (Estimate)' = ROUND ( [Readmissions Captured] * [Prevention Rate], 0 )
+		formatString: #,0
+		displayFolder: 7 Scenario
+		lineageTag: d4604588-46de-49e0-afe9-55eb772268c5
+
+	/// Extra readmissions prevented compared with random calling.
+	measure 'Readmission Reduction Opportunity' = ROUND ( ( [Readmissions Captured] - [Random Expected Reach] ) * [Prevention Rate], 0 )
+		formatString: #,0
+		displayFolder: 7 Scenario
+		lineageTag: 6543eb49-b089-41af-97ab-f62611299dfb
+
+	/// Calls pay off if one readmission costs more than this many calls.
+	measure 'Break-even Cost Ratio' = DIVIDE ( [Calls Planned], [Readmissions Captured] * [Prevention Rate] )
+		formatString: #,0
+		displayFolder: 7 Scenario
+		lineageTag: 34eae015-340a-4bee-a8bb-5f760359ccf8
+
+	/// Readmission rate for a prior-stays band.
+	measure 'Prior Band Rate' = VAR lo = MIN ( 'Prior Stays Bands'[Min] ) VAR hi = MAX ( 'Prior Stays Bands'[Max] ) RETURN CALCULATE ( [Readmission Rate], patients[prior_inpatient] >= lo, patients[prior_inpatient] <= hi )
+		formatString: 0.0%
+		displayFolder: 2 Patterns
+		lineageTag: 8a487a08-0b16-42f4-8cf6-7afa320a9b32
+
+	/// Readmission rate for a length-of-stay band.
+	measure 'Stay Band Rate' = VAR lo = MIN ( 'Stay Bands'[Min] ) VAR hi = MAX ( 'Stay Bands'[Max] ) RETURN CALCULATE ( [Readmission Rate], patients[length_of_stay] >= lo, patients[length_of_stay] <= hi )
+		formatString: 0.0%
+		displayFolder: 2 Patterns
+		lineageTag: 830c8888-3749-4f57-8ac7-180977dbddc2
+
+	/// Share of a group's readmissions caught by the top 10% list (fairness check).
+	measure 'Top 10% Recall' = DIVIDE ( CALCULATE ( [Test Readmissions], patients[risk_tier] = "High" ), [Test Readmissions] )
+		formatString: 0.0%
+		displayFolder: 8 Model
+		lineageTag: a2a03768-92f7-4e99-a051-f1da1e718443
+
+	/// Share of a group placed in the top 10% list.
+	measure 'Top 10% Share' = DIVIDE ( CALCULATE ( [Test Patients], patients[risk_tier] = "High" ), [Test Patients] )
+		formatString: 0.0%
+		displayFolder: 8 Model
+		lineageTag: 8b53574f-b5ce-4a18-a382-6fe161c22b10
+
+	/// Validation result: how well the score ranks patients overall (0.5 = random).
+	measure ROC-AUC = 0.635
+		formatString: 0.000
+		displayFolder: 8 Model
+		lineageTag: ed2a27bb-3e4e-4edc-97de-89c24c06db65
+
+	/// Validation result: ranking quality for the rare readmitted group (random = 0.090).
+	measure PR-AUC = 0.144
+		formatString: 0.000
+		displayFolder: 8 Model
+		lineageTag: ce465526-6e49-470f-9524-528b79e775f7
+
+	/// Validation result: share of readmissions flagged at the default threshold.
+	measure 'Recall (Default Threshold)' = 0.539
+		formatString: 0.0%
+		displayFolder: 8 Model
+		lineageTag: e2bcb5f3-adf5-47a6-9be1-6d582dd342e8
+
+	/// Validation result: share of flagged patients who were readmitted.
+	measure 'Precision (Default Threshold)' = 0.134
+		formatString: 0.0%
+		displayFolder: 8 Model
+		lineageTag: 879e1150-d919-4421-b9b6-1da61b6c0519
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 83abec49-280a-47ee-a402-90bf9c8b8f3b
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition '_Scenario Measures' = calculated
+		mode: import
+		source = ROW ( "Value", "" )
+

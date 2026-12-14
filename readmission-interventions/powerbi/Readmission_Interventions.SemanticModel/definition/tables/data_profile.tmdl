@@ -1,0 +1,108 @@
+table data_profile
+	lineageTag: f9a26103-f272-4107-bf68-4c2d62b787b6
+
+	column Measure
+		dataType: string
+		lineageTag: a4090124-b67d-4724-8084-47ea863b3860
+		summarizeBy: none
+		sourceColumn: Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mean
+		dataType: double
+		lineageTag: 45cd09c1-d4e0-4580-b82d-655ddbb3ad1a
+		summarizeBy: sum
+		sourceColumn: Mean
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Median
+		dataType: int64
+		formatString: 0
+		lineageTag: 86a1f903-189f-4675-8b76-46846e8ee6fd
+		summarizeBy: sum
+		sourceColumn: Median
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Std dev'
+		dataType: double
+		lineageTag: f9bea8cc-a088-4e41-9f61-c2495285ce44
+		summarizeBy: sum
+		sourceColumn: Std dev
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Min
+		dataType: int64
+		formatString: 0
+		lineageTag: 137434cd-ff1e-480f-a5f9-b0cfa8b43032
+		summarizeBy: sum
+		sourceColumn: Min
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max
+		dataType: int64
+		formatString: 0
+		lineageTag: f4dfdeeb-2ef8-4e99-8794-91082290b53e
+		summarizeBy: sum
+		sourceColumn: Max
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Readmitted: mean'
+		dataType: double
+		lineageTag: 125e689d-82e3-49ed-9f51-0b74eee5fb0d
+		summarizeBy: sum
+		sourceColumn: Readmitted: mean
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Readmitted: median'
+		dataType: int64
+		formatString: 0
+		lineageTag: 600db559-1724-4585-94b5-179053736ae0
+		summarizeBy: sum
+		sourceColumn: Readmitted: median
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Not readmitted: mean'
+		dataType: double
+		lineageTag: a922370a-3be7-4584-9269-c06e69ea2cfd
+		summarizeBy: sum
+		sourceColumn: Not readmitted: mean
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Not readmitted: median'
+		dataType: int64
+		formatString: 0
+		lineageTag: 36784452-5a22-4dee-bea9-fd28f311978e
+		summarizeBy: sum
+		sourceColumn: Not readmitted: median
+
+		annotation SummarizationSetBy = Automatic
+
+	partition data_profile = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\ReadmissionInterventions\powerbi\data\data_profile.csv"), [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Measure", type text}, {"Mean", type number}, {"Median", Int64.Type}, {"Std dev", type number}, {"Min", Int64.Type}, {"Max", Int64.Type}, {"Readmitted: mean", type number}, {"Readmitted: median", Int64.Type}, {"Not readmitted: mean", type number}, {"Not readmitted: median", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,4 @@
+relationship patients_to_risk_tiers
+	fromColumn: patients.risk_tier
+	toColumn: risk_tiers.tier
+

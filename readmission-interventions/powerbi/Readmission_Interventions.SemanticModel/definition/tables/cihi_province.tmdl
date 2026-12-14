@@ -1,0 +1,79 @@
+table cihi_province
+	lineageTag: e5ec0ca3-7464-4b84-b800-bff22747642e
+
+	column province
+		dataType: string
+		lineageTag: 90941848-a4fb-4c26-96cd-6b777657c9b8
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = Automatic
+
+	column rate
+		dataType: double
+		lineageTag: d8c581fe-7c57-494c-90df-e4829c69cb65
+		summarizeBy: sum
+		sourceColumn: rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_low
+		dataType: double
+		lineageTag: 94b6bc66-abbc-4492-99c3-99123e3bcd63
+		summarizeBy: sum
+		sourceColumn: ci_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_high
+		dataType: double
+		lineageTag: 3a8e1205-3219-40fa-99a5-1369102f9146
+		summarizeBy: sum
+		sourceColumn: ci_high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vs_canada
+		dataType: string
+		lineageTag: 9fe8754c-ce46-4b95-835f-8ba217efcadc
+		summarizeBy: none
+		sourceColumn: vs_canada
+
+		annotation SummarizationSetBy = Automatic
+
+	column readmissions
+		dataType: int64
+		formatString: 0
+		lineageTag: 0122ef33-6cc4-4403-9cd5-068fd799f0ce
+		summarizeBy: sum
+		sourceColumn: readmissions
+
+		annotation SummarizationSetBy = Automatic
+
+	column stays
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b38b3e4-8c13-4bf5-a185-27dffe422a7a
+		summarizeBy: sum
+		sourceColumn: stays
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cihi_province = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\ReadmissionInterventions\powerbi\data\cihi_province.csv"), [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"province", type text}, {"rate", type number}, {"ci_low", type number}, {"ci_high", type number}, {"vs_canada", type text}, {"readmissions", Int64.Type}, {"stays", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

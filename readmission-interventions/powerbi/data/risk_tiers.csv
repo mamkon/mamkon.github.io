@@ -1,0 +1,4 @@
+tier,patients,readmitted,rate
+High,1399,243,0.174
+Medium,2800,346,0.124
+Low,9799,668,0.068

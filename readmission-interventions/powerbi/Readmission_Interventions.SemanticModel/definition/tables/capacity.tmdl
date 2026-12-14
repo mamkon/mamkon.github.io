@@ -1,0 +1,81 @@
+table capacity
+	lineageTag: 9c22c0dc-96c0-429f-bd27-9556be4fbd93
+
+	column top_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 35b730c9-b682-4b98-af72-1fd0d04745d8
+		summarizeBy: sum
+		sourceColumn: top_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column calls
+		dataType: int64
+		formatString: 0
+		lineageTag: 993d8bd6-ba94-4523-904d-65275342203b
+		summarizeBy: sum
+		sourceColumn: calls
+
+		annotation SummarizationSetBy = Automatic
+
+	column reached_model
+		dataType: int64
+		formatString: 0
+		lineageTag: ded88b03-bd00-490e-8506-9f788e23e9d7
+		summarizeBy: sum
+		sourceColumn: reached_model
+
+		annotation SummarizationSetBy = Automatic
+
+	column reached_random
+		dataType: int64
+		formatString: 0
+		lineageTag: 233894d8-c78a-4631-8886-a25d162e8695
+		summarizeBy: sum
+		sourceColumn: reached_random
+
+		annotation SummarizationSetBy = Automatic
+
+	column precision
+		dataType: double
+		lineageTag: 3ae3c3c0-95f0-4c4f-aec4-9ca560e6d8f9
+		summarizeBy: sum
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recall
+		dataType: double
+		lineageTag: 7eea91f4-75a4-4d9c-bf31-e61b837890f1
+		summarizeBy: sum
+		sourceColumn: recall
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lift
+		dataType: double
+		lineageTag: e6b2ea85-061b-46ec-88e5-ac5259262e65
+		summarizeBy: sum
+		sourceColumn: lift
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition capacity = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\ReadmissionInterventions\powerbi\data\capacity.csv"), [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"top_pct", Int64.Type}, {"calls", Int64.Type}, {"reached_model", Int64.Type}, {"reached_random", Int64.Type}, {"precision", type number}, {"recall", type number}, {"lift", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

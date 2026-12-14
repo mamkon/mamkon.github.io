@@ -1,0 +1,35 @@
+table 'Prior Stays Bands'
+	lineageTag: 1cd843fd-9a2a-4e4b-aeec-301c8c276ed0
+
+	column 'Prior Stays'
+		dataType: string
+		lineageTag: 072f869e-3bc1-4b46-84ec-55fc4b701eb7
+		summarizeBy: none
+		sourceColumn: [Prior Stays]
+		sortByColumn: Order
+
+	column Min
+		dataType: int64
+		isHidden
+		lineageTag: 2cb81f63-6c5b-4f28-8c79-687fa4aea9b8
+		summarizeBy: none
+		sourceColumn: [Min]
+
+	column Max
+		dataType: int64
+		isHidden
+		lineageTag: 072ae946-6036-4861-b2db-6d651e29473f
+		summarizeBy: none
+		sourceColumn: [Max]
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: de19eeb2-1054-4bef-be46-7a9257db7d25
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition 'Prior Stays Bands' = calculated
+		mode: import
+		source = DATATABLE ( "Prior Stays", STRING, "Min", INTEGER, "Max", INTEGER, "Order", INTEGER, { { "0 stays", 0, 0, 1 }, { "1 stay", 1, 1, 2 }, { "2 stays", 2, 2, 3 }, { "3+ stays", 3, 99, 4 } } )
+

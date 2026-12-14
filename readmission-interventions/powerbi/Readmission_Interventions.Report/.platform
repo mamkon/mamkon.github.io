@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Readmission_Interventions"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "62ae8299-3878-41f2-b29c-17192bfbfd33"
+  }
+}

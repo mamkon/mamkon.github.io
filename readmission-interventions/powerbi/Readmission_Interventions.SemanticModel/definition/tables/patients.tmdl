@@ -1,0 +1,197 @@
+table patients
+	lineageTag: b01334e4-a2d4-43a9-87c6-f107d663cb28
+
+	column patient_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 00bd9daf-e8a4-42a6-8f8a-ed2c957b7f81
+		summarizeBy: sum
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: ed2e70bb-f54e-473f-95e6-f7bd5a9bdb00
+		summarizeBy: none
+		sourceColumn: age_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_mid
+		dataType: int64
+		formatString: 0
+		lineageTag: ae1e6318-1444-4cc8-93bf-debf2f28d54f
+		summarizeBy: sum
+		sourceColumn: age_mid
+
+		annotation SummarizationSetBy = Automatic
+
+	column sex
+		dataType: string
+		lineageTag: 3a696478-f22b-48fe-934a-de99512cb135
+		summarizeBy: none
+		sourceColumn: sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column admission_type
+		dataType: string
+		lineageTag: 63a721bf-07fb-4336-ae3f-fc67914b91e7
+		summarizeBy: none
+		sourceColumn: admission_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column admission_source
+		dataType: string
+		lineageTag: 34efb105-8709-49c8-a863-484e4d377d8d
+		summarizeBy: none
+		sourceColumn: admission_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharge_group
+		dataType: string
+		lineageTag: fa4a4dfa-696e-4e7f-bb49-ad0b9520cfcf
+		summarizeBy: none
+		sourceColumn: discharge_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_diagnosis_group
+		dataType: string
+		lineageTag: fb13a5b0-870b-48d4-8a06-bb779afc241a
+		summarizeBy: none
+		sourceColumn: primary_diagnosis_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column length_of_stay
+		dataType: int64
+		formatString: 0
+		lineageTag: b84ab0cd-3cf7-4cdb-9917-62113f936c75
+		summarizeBy: sum
+		sourceColumn: length_of_stay
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_lab_procedures
+		dataType: int64
+		formatString: 0
+		lineageTag: f3cb81d4-cb00-4f08-902e-2ccf6b919b2e
+		summarizeBy: sum
+		sourceColumn: num_lab_procedures
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_medications
+		dataType: int64
+		formatString: 0
+		lineageTag: 45b95f9a-9ae2-4c02-9913-c0eb098e8d51
+		summarizeBy: sum
+		sourceColumn: num_medications
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_diagnoses
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bd3200b-f5ed-400d-abdc-f10f9030f653
+		summarizeBy: sum
+		sourceColumn: number_diagnoses
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior_inpatient
+		dataType: int64
+		formatString: 0
+		lineageTag: a0a7c1ba-9add-467b-9ce1-1c0dc9284f3a
+		summarizeBy: sum
+		sourceColumn: prior_inpatient
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior_emergency
+		dataType: int64
+		formatString: 0
+		lineageTag: c0a8dd1d-b07a-43f7-bb2a-e0b13006098a
+		summarizeBy: sum
+		sourceColumn: prior_emergency
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior_outpatient
+		dataType: int64
+		formatString: 0
+		lineageTag: bb247560-1aed-4827-ac6f-97a866ca6976
+		summarizeBy: sum
+		sourceColumn: prior_outpatient
+
+		annotation SummarizationSetBy = Automatic
+
+	column a1c_result
+		dataType: string
+		lineageTag: e8942e2d-c379-4c8e-bfa2-76252e64f497
+		summarizeBy: none
+		sourceColumn: a1c_result
+
+		annotation SummarizationSetBy = Automatic
+
+	column a1c_tested
+		dataType: int64
+		formatString: 0
+		lineageTag: 94d30804-c96b-4ce6-88e1-d5e491f28fb5
+		summarizeBy: sum
+		sourceColumn: a1c_tested
+
+		annotation SummarizationSetBy = Automatic
+
+	column readmit_30
+		dataType: int64
+		formatString: 0
+		lineageTag: 06fc8a5d-8ba0-42cc-a2ae-d21020d15241
+		summarizeBy: sum
+		sourceColumn: readmit_30
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_test
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b22d641-0b8e-4763-a967-4e1b0a404563
+		summarizeBy: sum
+		sourceColumn: in_test
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_score
+		dataType: double
+		lineageTag: 8776b1af-e7b9-42da-a3e2-5f95e8cb6636
+		summarizeBy: sum
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column risk_tier
+		dataType: string
+		lineageTag: b841003c-f5dc-46b7-b942-42d2642fda87
+		summarizeBy: none
+		sourceColumn: risk_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition patients = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\ReadmissionInterventions\powerbi\data\patients.csv"), [Delimiter = ",", Columns = 21, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"patient_id", Int64.Type}, {"age_band", type text}, {"age_mid", Int64.Type}, {"sex", type text}, {"admission_type", type text}, {"admission_source", type text}, {"discharge_group", type text}, {"primary_diagnosis_group", type text}, {"length_of_stay", Int64.Type}, {"num_lab_procedures", Int64.Type}, {"num_medications", Int64.Type}, {"number_diagnoses", Int64.Type}, {"prior_inpatient", Int64.Type}, {"prior_emergency", Int64.Type}, {"prior_outpatient", Int64.Type}, {"a1c_result", type text}, {"a1c_tested", Int64.Type}, {"readmit_30", Int64.Type}, {"in_test", Int64.Type}, {"risk_score", type number}, {"risk_tier", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,14 @@
+table 'Prevention Rate %'
+	lineageTag: afdcfc87-5d7c-441d-8000-227ff5cdfc00
+
+	column Value
+		dataType: double
+		formatString: 0%
+		lineageTag: 4b0de79a-0b6c-4de8-a857-3b905e8243e3
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Prevention Rate %' = calculated
+		mode: import
+		source = GENERATESERIES ( 0.05, 0.40, 0.05 )
+

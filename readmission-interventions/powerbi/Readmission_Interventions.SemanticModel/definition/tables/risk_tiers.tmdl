@@ -1,0 +1,51 @@
+table risk_tiers
+	lineageTag: e29f52bf-4ff9-4944-96ab-d89969444557
+
+	column tier
+		dataType: string
+		lineageTag: 7a888e12-2e41-4150-9887-3ad567ca3e6a
+		summarizeBy: none
+		sourceColumn: tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column patients
+		dataType: int64
+		formatString: 0
+		lineageTag: 88e2963a-f697-4e73-88ff-3db72a545889
+		summarizeBy: sum
+		sourceColumn: patients
+
+		annotation SummarizationSetBy = Automatic
+
+	column readmitted
+		dataType: int64
+		formatString: 0
+		lineageTag: 30a0e358-e826-46dd-8edf-848bb57d4865
+		summarizeBy: sum
+		sourceColumn: readmitted
+
+		annotation SummarizationSetBy = Automatic
+
+	column rate
+		dataType: double
+		lineageTag: c95b66c0-e828-4943-8ecd-b5055e36dfac
+		summarizeBy: sum
+		sourceColumn: rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition risk_tiers = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\ReadmissionInterventions\powerbi\data\risk_tiers.csv"), [Delimiter = ",", Columns = 4, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"tier", type text}, {"patients", Int64.Type}, {"readmitted", Int64.Type}, {"rate", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

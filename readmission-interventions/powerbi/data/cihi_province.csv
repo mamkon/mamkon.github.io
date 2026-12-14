@@ -1,0 +1,13 @@
+province,rate,ci_low,ci_high,vs_canada,readmissions,stays
+Yukon,12.3,11.12,13.56,Below average performance,337,2485
+Northwest Territories,11.1,10.0,12.41,Below average performance,292,2598
+Nunavut,10.7,8.81,12.87,Same as average performance,97,1060
+British Columbia,10.4,10.27,10.48,Below average performance,33470,321505
+Ontario,10.2,10.11,10.23,Below average performance,97912,933979
+Saskatchewan,9.7,9.46,9.85,Same as average performance,8169,87296
+Prince Edward Island,9.6,9.0,10.18,Same as average performance,925,9973
+Alberta,9.4,9.32,9.54,Above average performance,24065,277443
+Newfoundland and Labrador,9.3,8.96,9.56,Above average performance,3321,35509
+Nova Scotia,9.1,8.89,9.33,Above average performance,5942,66320
+Manitoba,9.1,8.85,9.28,Above average performance,6463,79416
+New Brunswick,8.6,8.35,8.83,Above average performance,4453,53268

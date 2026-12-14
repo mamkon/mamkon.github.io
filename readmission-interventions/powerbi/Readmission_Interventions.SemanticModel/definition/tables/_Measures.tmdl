@@ -1,0 +1,186 @@
+table _Measures
+	lineageTag: 50a46b18-628b-4338-b2ba-82dc9637051d
+
+	/// Number of patients (one stay per patient).
+	measure Patients = COUNTROWS ( patients )
+		formatString: #,0
+		displayFolder: 1 Metrics
+		lineageTag: 8865d4b9-c1f5-4780-a371-ee411f51ed4d
+
+	/// Patients readmitted within 30 days.
+	measure Readmitted = SUM ( patients[readmit_30] )
+		formatString: #,0
+		displayFolder: 1 Metrics
+		lineageTag: 3a1bacb2-747f-4f5f-bb64-69e69c598cdc
+
+	/// Share of patients readmitted within 30 days.
+	measure 'Readmission Rate' = DIVIDE ( [Readmitted], [Patients] )
+		formatString: 0.0%
+		displayFolder: 1 Metrics
+		lineageTag: 739c6d3b-d2f6-4003-a82e-6f0f46878cfb
+
+	/// Mean length of stay.
+	measure 'Avg Stay Days' = AVERAGE ( patients[length_of_stay] )
+		formatString: 0.00
+		displayFolder: 1 Metrics
+		lineageTag: 5cda0c74-fde8-48c3-bf8e-6df5d5173858
+
+	/// Median length of stay: the typical patient.
+	measure 'Median Stay Days' = MEDIAN ( patients[length_of_stay] )
+		formatString: 0.0
+		displayFolder: 1 Metrics
+		lineageTag: 2c2a5ae4-508d-4992-a745-6ae336ff2910
+
+	/// Share sent to another facility.
+	measure 'Transferred %' = DIVIDE ( CALCULATE ( [Patients], patients[discharge_group] = "Transferred to facility" ), [Patients] )
+		formatString: 0.0%
+		displayFolder: 1 Metrics
+		lineageTag: ae440ecb-83e6-4f02-8fb6-17d84719c64d
+
+	/// Care gap: share with no A1C test.
+	measure 'A1C Not Tested %' = DIVIDE ( CALCULATE ( [Patients], patients[a1c_tested] = 0 ), [Patients] )
+		formatString: 0.0%
+		displayFolder: 1 Metrics
+		lineageTag: 076d6f77-896a-4440-90b8-4c5c9aface3c
+
+	/// Rate for all patients, ignoring filters: the reference line.
+	measure 'Overall Readmission Rate' = CALCULATE ( [Readmission Rate], REMOVEFILTERS ( patients ) )
+		formatString: 0.0%
+		displayFolder: 2 Patterns
+		lineageTag: 4d23b3b2-79e3-4e10-990c-f1eb5d9bda02
+
+	/// Gap between a group and the overall rate.
+	measure 'Rate vs Overall' = [Readmission Rate] - [Overall Readmission Rate]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Patterns
+		lineageTag: c11a797b-2793-434c-ab59-fa4c41d4a6c0
+
+	/// 1 when a group is above the overall rate; drives bar colour.
+	measure 'Above Overall Flag' = IF ( [Readmission Rate] > [Overall Readmission Rate], 1, 0 )
+		formatString: 0
+		displayFolder: 2 Patterns
+		lineageTag: a6741f26-9446-4bbd-b5c5-df904219324c
+
+	/// 3+ past stays and sent to a facility.
+	measure 'Highest-Risk Segment Rate' = CALCULATE ( [Readmission Rate], patients[prior_inpatient] >= 3, patients[discharge_group] = "Transferred to facility" )
+		formatString: 0.0%
+		displayFolder: 2 Patterns
+		lineageTag: f19a3f42-87fe-46b8-825c-ab4eb15b65e5
+
+	/// Size of the highest-risk segment.
+	measure 'Highest-Risk Segment Patients' = CALCULATE ( [Patients], patients[prior_inpatient] >= 3, patients[discharge_group] = "Transferred to facility" )
+		formatString: #,0
+		displayFolder: 2 Patterns
+		lineageTag: 41bbd359-4f99-45f0-977b-8c4fd0f99862
+
+	/// Calls needed to reach the top 10% of test patients.
+	measure 'Calls at 10%' = CALCULATE ( SUM ( capacity[calls] ), capacity[top_pct] = 10 )
+		formatString: #,0
+		displayFolder: 4 Prediction
+		lineageTag: e68009fd-afcd-4962-8c77-ce98b1b03551
+
+	/// Readmissions reached using the model's list.
+	measure 'Reached by Model at 10%' = CALCULATE ( SUM ( capacity[reached_model] ), capacity[top_pct] = 10 )
+		formatString: #,0
+		displayFolder: 4 Prediction
+		lineageTag: 25a1a310-00f1-41a5-aed9-fb9b0c924c1f
+
+	/// Readmissions expected from random calls.
+	measure 'Reached by Random at 10%' = CALCULATE ( SUM ( capacity[reached_random] ), capacity[top_pct] = 10 )
+		formatString: #,0
+		displayFolder: 4 Prediction
+		lineageTag: b746398e-4247-4624-9fcd-e9c3d2bf25fb
+
+	/// How many times better than random.
+	measure 'Lift at 10%' = DIVIDE ( [Reached by Model at 10%], [Reached by Random at 10%] )
+		formatString: 0.00
+		displayFolder: 4 Prediction
+		lineageTag: b0fe0ba1-055f-41a0-b508-3726addd28b4
+
+	/// Patients held out for the final test.
+	measure 'Test Patients' = CALCULATE ( [Patients], patients[in_test] = 1 )
+		formatString: #,0
+		displayFolder: 4 Prediction
+		lineageTag: fcc3d0d2-3ee8-4e4e-89e3-b16922dcc3f9
+
+	/// Readmission rate within a risk tier (test set).
+	measure 'Tier Rate' = DIVIDE ( CALCULATE ( [Readmitted], patients[in_test] = 1 ), [Test Patients] )
+		formatString: 0.0%
+		displayFolder: 4 Prediction
+		lineageTag: 91c86992-14e9-4009-be3e-5eced15148a1
+
+	/// ASSUMPTION: share of reached readmissions a call prevents. A pilot must measure it.
+	measure 'Prevention Rate Assumed' = 0.20
+		formatString: 0%
+		displayFolder: 5 Prescription
+		lineageTag: 19c0dea7-fab5-4902-95c1-e7d19570179d
+
+	/// Readmissions prevented per 1,400 calls (model list).
+	measure 'Prevented by Model' = ROUND ( [Reached by Model at 10%] * [Prevention Rate Assumed], 0 )
+		formatString: #,0
+		displayFolder: 5 Prescription
+		lineageTag: d2a03790-05f2-4c78-bf6e-6f6589d2926d
+
+	/// Readmissions prevented per 1,400 calls (random).
+	measure 'Prevented by Random' = ROUND ( [Reached by Random at 10%] * [Prevention Rate Assumed], 0 )
+		formatString: #,0
+		displayFolder: 5 Prescription
+		lineageTag: 40d1410c-7248-4136-bb2b-92701745049f
+
+	/// Pays off if a readmission costs more than this many calls.
+	measure 'Break-even Ratio Model' = DIVIDE ( [Calls at 10%], [Reached by Model at 10%] * [Prevention Rate Assumed] )
+		formatString: 0
+		displayFolder: 5 Prescription
+		lineageTag: 8948dabc-ffb1-422a-8156-67e629758cb6
+
+	/// Same, for random calls.
+	measure 'Break-even Ratio Random' = DIVIDE ( [Calls at 10%], [Reached by Random at 10%] * [Prevention Rate Assumed] )
+		formatString: 0
+		displayFolder: 5 Prescription
+		lineageTag: e643f135-9f1c-4b12-bdd5-712d7042c82b
+
+	/// CIHI national rate, latest fiscal year.
+	measure 'Canada Rate Latest' = VAR y = MAX ( cihi_trend[year_end] ) RETURN CALCULATE ( MAX ( cihi_trend[rate] ), cihi_trend[year_end] = y ) / 100
+		formatString: 0.0%
+		displayFolder: 6 Canada
+		lineageTag: 1427b8bc-fd9e-4582-b015-2a0f977ee07c
+
+	/// CIHI national rate, first fiscal year.
+	measure 'Canada Rate First' = VAR y = MIN ( cihi_trend[year_end] ) RETURN CALCULATE ( MAX ( cihi_trend[rate] ), cihi_trend[year_end] = y ) / 100
+		formatString: 0.0%
+		displayFolder: 6 Canada
+		lineageTag: 821cb67e-8f9c-42af-83ed-7018b51a1a88
+
+	/// Change in percentage points since 2015-2016.
+	measure 'Canada Change pts' = ( [Canada Rate Latest] - [Canada Rate First] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 6 Canada
+		lineageTag: f95651ca-f865-43f2-8a8e-72018cf05c5c
+
+	/// CIHI risk-adjusted rate for a province.
+	measure 'Province Rate' = AVERAGE ( cihi_province[rate] ) / 100
+		formatString: 0.0%
+		displayFolder: 6 Canada
+		lineageTag: 65bedf6d-49c7-439c-90b9-fb0c34087563
+
+	/// 1 = highest readmission rate.
+	measure 'Province Rank' = RANKX ( ALL ( cihi_province[province] ), [Province Rate], , DESC, DENSE )
+		formatString: 0
+		displayFolder: 6 Canada
+		lineageTag: eb60d4cb-abcd-405d-9531-305356268e55
+
+	/// Dynamic headline sentence.
+	measure Headline = "Of " & FORMAT ( [Patients], "#,0" ) & " patients, " & FORMAT ( [Readmission Rate], "0.0%" ) & " were back within 30 days. Calling the model's top 10% reaches " & FORMAT ( [Reached by Model at 10%], "#,0" ) & " of them, against " & FORMAT ( [Reached by Random at 10%], "#,0" ) & " with random calls."
+		displayFolder: 1 Metrics
+		lineageTag: 4d0189ca-66e1-4600-9199-1fc98b405451
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 336b60d2-ab72-4ed8-840a-74f0c3ab9480
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Value", "" )
+

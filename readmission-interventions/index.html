@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="description" content="A hospital consulting case study: with follow-up capacity for only 10% of discharged patients with diabetes, a risk-ranked call list reaches 1.93 times the readmissions of random calls. Python, SQL and Power BI.">
+<title>Who to Call First: Hospital Readmission Interventions | Portfolio Case Study</title>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mamkon.github.io/readmission-interventions/">
+  <meta property="og:title" content="Who to Call First: Hospital Readmission Interventions | Portfolio Case Study">
+  <meta property="og:description" content="Same 1,400 calls, 243 future readmissions reached instead of 126. A capacity-based case study for hospital leaders.">
+  <meta property="og:image" content="https://mamkon.github.io/readmission-interventions/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Who to Call First: Hospital Readmission Interventions">
+  <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .bt { max-width: 980px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .bt > * + * { margin-top: 1.25rem; }
+  .bt h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; }
+  .bt h2 { font-size: 1.4rem; margin-top: 2.4rem; }
+  .bt h3 { margin-top: 1.4rem; }
+  .bt ul, .bt ol { padding-left: 1.4rem; }
+  .bt img { display: block; max-width: 100%; height: auto; border: 1px solid #e0e7ee; border-radius: 6px; }
+  .bt figcaption { font-size: 12px; color: #5d6c7f; margin-top: .5rem; }
+  .bt .eyebrow { color: #005EB8; }
+  .bt .meta { font-size: 12px; color: #5d6c7f; }
+  .bt .button { background: #005EB8; }
+  .bt .button:hover { background: #004A93; }
+  .bt .button.light { background: #fff; color: #00407F; border-color: #BFD6EE; }
+  .bt .text-link { color: #005EB8; }
+  .bt .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .bt .kpi { border: 1px solid #e0e7ee; border-top: 4px solid #005EB8; border-radius: 6px; padding: 16px; }
+  .bt .kpi.good { border-top-color: #00A878; }
+  .bt .kpi.risk { border-top-color: #D64550; }
+  .bt .kpi strong { display: block; font-size: 1.9rem; line-height: 1.1; color: #102237; }
+  .bt .kpi span { font-size: 12px; color: #5d6c7f; }
+  .bt .bottom-line { padding: 16px 18px; background: #f0f4f8; border-left: 4px solid #005EB8; border-radius: 6px; }
+  .bt .notice { padding: 12px 14px; background: #fff4dc; border-left: 3px solid #b96c00; border-radius: 3px; color: #614300; font-size: 13px; }
+  .bt .table-wrap { overflow-x: auto; }
+  .bt table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .bt th, .bt td { padding: .6rem .7rem; text-align: left; border-bottom: 1px solid #cad9dc; vertical-align: top; }
+  .bt th { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #5d6c7f; }
+  .bt td.num, .bt th.num { text-align: right; white-space: nowrap; }
+  .bt tr.recommended { background: #e8f1fb; color: #0b2a4a; font-weight: 600; }
+  .bt .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bt .two > div { border: 1px solid #e0e7ee; border-radius: 6px; padding: 14px 16px; }
+  .bt .two h3 { margin-top: 0; font-size: 15px; }
+  .bt .credit { padding: 16px 18px; border: 1px solid #BFD6EE; border-radius: 6px; background: #F2F7FD; }
+  .bt code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .bt p code, .bt td code, .bt li code { background: #eef3f9; padding: 1px 5px; border-radius: 3px; font-size: 12.5px; }
+  .bt .chart { border: 1px solid #e0e7ee; border-radius: 6px; padding: 14px 16px 8px; }
+  .bt .chart svg { width: 100%; height: auto; display: block; }
+  .bt .legend { display: flex; gap: 18px; font-size: 12px; color: #3d4b5c; margin: 0 0 6px; }
+  .bt .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  @media (max-width: 760px) { .bt .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="bt">
+  <nav aria-label="Portfolio"><a class="text-link" href="../#projects">← Back to featured projects</a></nav>
+
+  <p class="eyebrow">Hospital operations · Predictive analytics · Python, SQL and Power BI</p>
+  <h1>Who to call first? Predictive analytics to support hospital readmission interventions</h1>
+  <p class="meta">Mamkon Mercy Oyeleke · Data Analytics &amp; Business Intelligence Consultant · Built on my studies at Toronto Metropolitan University (The Chang School)</p>
+
+  <p>Every hospital leader knows the pattern. A patient goes home, something goes wrong in the first few weeks, and they come back through the emergency department. Each return is a patient who got worse, and a bed and budget nobody planned for. In Canada, 9.7% of hospital patients were readmitted within 30 days in 2025–2026, the highest rate since the series began in 2015–2016 (Canadian Institute for Health Information, CIHI).</p>
+  <p>Follow-up calls after discharge help, but no team can call everyone. So the real question is not <em>whether</em> to follow up. It is <strong>who to call first</strong> when time is limited. In this case study, I take a public dataset of patients with diabetes and show how a risk-ranked call list makes the same staff time reach far more of the patients who need it.</p>
+
+  <div class="actions">
+    <a class="button" href="https://colab.research.google.com/github/mamkon/mamkon.github.io/blob/main/readmission-interventions/notebook/readmission_interventions.ipynb" target="_blank" rel="noopener noreferrer">Open the notebook in Google Colab ↗</a>
+    <a class="button light" href="https://github.com/mamkon/mamkon.github.io/tree/main/readmission-interventions">See the SQL, DAX and Power BI project ↗</a>
+  </div>
+
+  <div class="kpis" aria-label="Key results on patients held back for testing">
+    <div class="kpi"><strong>69,987</strong><span>patients with diabetes analysed (one stay each)</span></div>
+    <div class="kpi risk"><strong>8.98%</strong><span>readmitted within 30 days (6,285 patients)</span></div>
+    <div class="kpi good"><strong>243 vs 126</strong><span>future readmissions reached with the same 1,400 calls: ranked list vs random</span></div>
+    <div class="kpi"><strong>1.93×</strong><span>the reach of random calls, with no extra staff time</span></div>
+  </div>
+
+  <p class="bottom-line"><strong>Bottom line:</strong> when the team can call only 10% of discharged patients, calling the top 10% of a risk-ranked list reaches 243 future readmissions; random calls reach about 126. I recommend a <strong>90-day pilot</strong>: call the top 10% within 48 hours, add a warm handoff for every patient sent to another facility, refer patients with three or more prior stays to case management, and measure readmissions against comparable patients who were not called. The score ranks patients. Clinicians decide care.</p>
+
+  <figure>
+    <img src="readmission_interventions_pipeline.png" alt="Decision flow from data to action: UCI Diabetes 130-US Hospitals (101,766 encounters) cleaned to 69,987 patients; 33 variables become 123 features; an 80/20 split with 13,998 patients locked for validation; scaling, SMOTE inside training folds and a support vector machine scored with 10-fold cross-validation; validation ROC-AUC 0.635, PR-AUC 0.144, recall 53.9%; the top 10% group of 1,400 patients reaches 243 future readmissions vs about 126 at random, 1.93 times better." width="3200" height="3744" loading="lazy">
+    <figcaption>Case study overview: from patient records to a follow-up call list.</figcaption>
+  </figure>
+
+  <h2>1. The scenario and the decision</h2>
+  <p>Harbourview Community Hospital, a fictional organisation used for this case study, sees about 9 in 100 patients with diabetes return within 30 days. Its care-transition team has a fixed number of nurse hours and can call only about 10% of discharged patients. Today, the patients who get a call are chosen by habit and availability, not by risk.</p>
+  <p><strong>Leadership's question:</strong> if the team can make about 1,400 calls for every 14,000 discharges, which 1,400 patients should they call first?</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Stakeholder</th><th>What they need from this decision</th></tr></thead>
+    <tbody>
+      <tr><td>Chief operating officer</td><td>Better outcomes from the staff time already funded</td></tr>
+      <tr><td>Care-transition nurses</td><td>A short, trustworthy daily list, not another dashboard to read</td></tr>
+      <tr><td>Patients and families</td><td>A call when they are most likely to need one</td></tr>
+      <tr><td>Quality and privacy officers</td><td>Clear limits, fair treatment across groups, local validation before use</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>2. What the data shows</h2>
+  <p>The data is the UCI Diabetes 130-US Hospitals dataset (1999–2008). After removing stays that ended in death or hospice and keeping one stay per patient, 69,987 patients remain. Three patterns stand out:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Signal</th><th>What I found</th><th>What it means for the team</th></tr></thead>
+    <tbody>
+      <tr><td>Prior inpatient stays</td><td>8.1% readmitted with none, 12.9% with one, 18.5% with two, 26.5% with three or more</td><td>History is the strongest signal; refer frequent returners to case management</td></tr>
+      <tr><td>Discharge destination</td><td>15.2% when sent to another facility vs 6.9% when sent home</td><td>Make a warm handoff call to the receiving facility</td></tr>
+      <tr><td>Both together</td><td>32.4% for three or more prior stays and a facility discharge (216 patients)</td><td>Risk compounds; these patients go to the top of the list</td></tr>
+      <tr><td>Gender</td><td>9.0% for women, 8.9% for men</td><td>Almost no difference; gender is not used to rank patients</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">The mean number of prior stays is higher for readmitted patients, but the median is 0 for both groups. A median-only profile would hide the strongest signal in the data.</p>
+
+  <h2>3. Prediction: who to call first</h2>
+  <p>I trained a linear support vector machine (SVM) on 80% of patients and locked the other 13,998 away until the end. Class imbalance was handled with SMOTE (Synthetic Minority Over-sampling Technique) applied <em>inside</em> each training fold, so no synthetic patient leaked into evaluation. Race and gender were not model inputs.</p>
+  <p>The model's overall scores are modest (ROC-AUC 0.635, PR-AUC 0.144). That is normal for readmission, which depends on much that a hospital record never sees. The question that matters to the team is different: <strong>does the ranking put more future readmissions at the top of the list?</strong> It does.</p>
+
+  <div class="chart" role="figure" aria-label="Future readmissions reached by share of patients called: ranked list vs random">
+    <p style="margin:0 0 4px;font-weight:600">Same calls, more readmissions reached</p>
+    <p class="legend"><span><i style="background:#005EB8"></i>Ranked list</span><span><i style="background:#9AA5B1"></i>Random calls</span></p>
+    <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="11">
+      <g stroke="#e3e8ee"><line x1="50" y1="20" x2="630" y2="20"/><line x1="50" y1="70" x2="630" y2="70"/><line x1="50" y1="120" x2="630" y2="120"/><line x1="50" y1="170" x2="630" y2="170"/></g>
+      <line x1="50" y1="220" x2="630" y2="220" stroke="#9AA5B1"/>
+      <g fill="#5d6c7f" text-anchor="end"><text x="44" y="224">0</text><text x="44" y="174">250</text><text x="44" y="124">500</text><text x="44" y="74">750</text><text x="44" y="24">1,000</text></g>
+      <!-- scale: 200px = 1000 readmissions; groups at 5,10,20,30,50% -->
+      <g>
+        <rect x="80" y="192.2" width="34" height="27.8" rx="3" fill="#005EB8"/><rect x="116" y="207.4" width="34" height="12.6" rx="3" fill="#9AA5B1"/>
+        <rect x="190" y="171.4" width="34" height="48.6" rx="3" fill="#005EB8"/><rect x="226" y="194.8" width="34" height="25.2" rx="3" fill="#9AA5B1"/>
+        <rect x="300" y="135" width="34" height="85" rx="3" fill="#005EB8"/><rect x="336" y="169.8" width="34" height="50.2" rx="3" fill="#9AA5B1"/>
+        <rect x="410" y="102.2" width="34" height="117.8" rx="3" fill="#005EB8"/><rect x="446" y="144.6" width="34" height="75.4" rx="3" fill="#9AA5B1"/>
+        <rect x="520" y="48.6" width="34" height="171.4" rx="3" fill="#005EB8"/><rect x="556" y="94.4" width="34" height="125.6" rx="3" fill="#9AA5B1"/>
+      </g>
+      <g fill="#102237" text-anchor="middle" font-weight="600">
+        <text x="97" y="186">139</text><text x="133" y="201">63</text>
+        <text x="207" y="165">243</text><text x="243" y="189">126</text>
+        <text x="317" y="129">425</text><text x="353" y="164">251</text>
+        <text x="427" y="96">589</text><text x="463" y="139">377</text>
+        <text x="537" y="43">857</text><text x="573" y="89">628</text>
+      </g>
+      <g fill="#3d4b5c" text-anchor="middle"><text x="115" y="238">5%</text><text x="225" y="238">10%</text><text x="335" y="238">20%</text><text x="445" y="238">30%</text><text x="555" y="238">50%</text></g>
+      <text x="340" y="256" text-anchor="middle" fill="#5d6c7f">Share of test patients called (13,998 patients, 1,257 readmissions)</text>
+    </svg>
+  </div>
+  <p>The advantage is largest where capacity is tightest. In the top 5%, 1 in 5 calls reaches a future readmission, against 1 in 11 at random (lift 2.21). Past about 30%, each extra call reaches readmissions at close to the random rate, so adding staff beyond that point buys less.</p>
+
+  <h2>4. Prescription: what the team should do</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Who</th><th>Action</th><th>Why (from the data)</th></tr></thead>
+    <tbody>
+      <tr class="recommended"><td>High tier (top 10%)</td><td>Nurse phone call within 48 hours; medicine check</td><td>17.4% readmitted, about 1 in 6, almost double the base rate</td></tr>
+      <tr><td>Sent to another facility</td><td>Warm handoff call to the receiving facility</td><td>15.2% readmitted vs 6.9% for patients sent home</td></tr>
+      <tr><td>3+ prior stays</td><td>Refer to case management before discharge</td><td>Risk climbs with every prior stay, to 26.5%</td></tr>
+      <tr><td>Medium tier (next 20%)</td><td>Automated text or call check-in at day 7</td><td>12.4% readmitted; lower-cost contact</td></tr>
+      <tr><td>Low tier (remaining 70%)</td><td>Standard discharge instructions</td><td>6.8% readmitted, below average</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Is it worth it?</strong> If a call prevents 1 in 5 of the readmissions it reaches (an assumption the pilot must test), the ranked list prevents about 49 readmissions per 1,400 calls against about 25 for random calls: about 23 more. The calls pay for themselves if one readmission costs more than about 29 calls. Leadership supplies the real costs; the Power BI model does the arithmetic.</p>
+
+  <h2>5. How it was built and shared</h2>
+  <div class="two">
+    <div><h3>Python in Google Colab</h3><p>Cleaning, data profile (mean vs median), patterns, Canadian benchmark map, the SVM with SMOTE and 10-fold cross-validation, capacity curve and risk tiers. The notebook downloads both public files itself and runs end to end.</p></div>
+    <div><h3>SQL (SQLite)</h3><p>The notebook writes the cleaned patients, scores and CIHI tables to one SQLite database, then runs 11 queries: KPIs, segment rates, medians, model reach with window functions, CIHI rankings and year-over-year change. Results match Python exactly.</p></div>
+    <div><h3>Power BI Desktop (PBIP)</h3><p>A seven-page report saved as a Power BI Project, so every page, visual and DAX measure is readable text on GitHub. What-if sliders for capacity (1% to 50%) and prevention rate recalculate reach, lift and break-even from the patient scores.</p></div>
+    <div><h3>What it is, and is not</h3><p>A local SQLite database and a Power BI Desktop project shared on GitHub, built to demonstrate method. It is not connected to a live hospital system.</p></div>
+  </div>
+  <p><strong>Report pages:</strong> 1 Executive Overview · 2 Understanding Readmission Risk · 3 Patient Prioritisation Strategy · 4 Operational Impact Analysis · 5 Predictive Model Performance · 6 Implementation and Monitoring · 7 Canadian Benchmark.</p>
+
+  <h2>6. Canadian context, and why it does not match the model</h2>
+  <p>To ground the scenario in Canada, the report adds CIHI's <em>All Patients Readmitted to Hospital</em> data: 9.7% nationally in 2025–2026, ranging from 12.3% in Yukon to 8.6% in New Brunswick (Quebec not included).</p>
+  <p>One comparison invites a question. In CIHI's data, men are readmitted more often than women (11.5% vs 8.4%). In the diabetes data, the gap almost disappears (8.9% vs 9.0%). Neither source is wrong. They describe different things:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>CIHI benchmark</th><th>This analysis</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Who</strong></td><td>All hospital patients in Canada</td><td>Patients with diabetes in 130 US hospitals</td></tr>
+      <tr><td><strong>When</strong></td><td>2025–2026</td><td>1999–2008</td></tr>
+      <tr><td><strong>Measure</strong></td><td>Crude rate by gender, not adjusted for age or health</td><td>One stay per patient, 30-day readmission</td></tr>
+      <tr><td><strong>Purpose</strong></td><td>Describe a population</td><td>Rank individual patients by risk</td></tr>
+    </tbody>
+  </table></div>
+  <p>The CIHI figure is a population benchmark. The model ranks individual patients, and gender is not one of its inputs. That is why CIHI sits on its own report page, with no relationship to the patient data: joining them would imply a comparison the data cannot support.</p>
+
+  <h2>7. Fairness, governance and limits</h2>
+  <ul>
+    <li><strong>It ranks; it does not decide.</strong> Nurses and clinicians make every care decision.</li>
+    <li><strong>Fairness check:</strong> the top 10% list reaches a similar share of readmissions for women and men (20% and 18%).</li>
+    <li><strong>Associations, not causes.</strong> For example, 81.6% of patients had no A1C test, and untested patients were readmitted slightly more often (9.1% vs 8.4%). That may mark patients who received less attention overall; it does not prove the test prevents readmission.</li>
+    <li><strong>Old US data.</strong> A Canadian hospital would need to retrain and validate on its own records, under provincial health privacy law and with the right data access approvals.</li>
+    <li><strong>The prevention rate is an assumption,</strong> not a result. The pilot exists to measure it, by comparing called patients with similar patients who were not called.</li>
+  </ul>
+  <p class="notice">This case study is for learning and demonstrating method. It uses public, de-identified data and is not a clinical tool. Harbourview Community Hospital is fictional.</p>
+
+  <h2>8. Files and tools</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>File</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td><a class="text-link" href="https://github.com/mamkon/mamkon.github.io/blob/main/readmission-interventions/notebook/readmission_interventions.ipynb">notebook/readmission_interventions.ipynb</a></td><td>Full analysis in 12 sections: metrics, patterns, trends, Canadian context, prediction, prescription, SQL and Power BI export</td></tr>
+      <tr><td><a class="text-link" href="sql/readmission_queries.sql">sql/readmission_queries.sql</a></td><td>11 SQLite queries, from KPIs to window-function call lists</td></tr>
+      <tr><td><a class="text-link" href="https://github.com/mamkon/mamkon.github.io/tree/main/readmission-interventions/powerbi">powerbi/</a></td><td>Power BI Project (PBIP): seven-page report, semantic model, DAX measures, theme and the CSV tables it reads</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">Tools: Python (pandas, scikit-learn, imbalanced-learn, matplotlib), SQLite, Power BI Desktop (DAX, Power Query), Google Colab.</p>
+
+  <h2>Acknowledgements</h2>
+  <div class="credit">
+    <p>This case study applies what I learned in <strong>CIND 840: Practical Approaches to Machine Learning</strong> at <strong>Toronto Metropolitan University, The Chang School of Continuing Education</strong>. Thank you to Dr. Hadi Jahanshahi (instructor) and Garima Malik (teaching assistant).</p>
+    <p>The Harbourview scenario, capacity analysis, Canadian benchmark, SQL layer and Power BI build are my own extension of that learning onto a real-world question.</p>
+  </div>
+  <p class="meta">Data: Clore, J., Cios, K., DeShazo, J., &amp; Strack, B. (2014). Diabetes 130-US Hospitals for Years 1999–2008 [Dataset]. UCI Machine Learning Repository. <a class="text-link" href="https://doi.org/10.24432/C5230J">https://doi.org/10.24432/C5230J</a>. Licensed CC BY 4.0. Canadian Institute for Health Information. (2026). <a class="text-link" href="https://www.cihi.ca/en/indicators/all-patients-readmitted-to-hospital"><em>All Patients Readmitted to Hospital</em></a> [Data table].</p>
+</main>
+</body>
+</html>

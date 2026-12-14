@@ -1,0 +1,19 @@
+{
+  "name": "Hospital Readmission Interventions",
+  "dataColors": ["#2A78D6", "#B9B8B2", "#1BAF7A", "#EB6834", "#7A5CC4", "#0B0B0B"],
+  "background": "#FFFFFF",
+  "foreground": "#0B0B0B",
+  "tableAccent": "#2A78D6",
+  "good": "#1BAF7A",
+  "neutral": "#B9B8B2",
+  "bad": "#D64545",
+  "maximum": "#1F5FAF",
+  "center": "#8FB8EA",
+  "minimum": "#E3EEFB",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#0B0B0B" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#0B0B0B" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#52514E" },
+    "callout": { "fontFace": "Segoe UI Light", "fontSize": 32, "color": "#0B0B0B" }
+  }
+}

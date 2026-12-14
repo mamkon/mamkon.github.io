@@ -1,0 +1,18 @@
+dimension,group,rate,rate_type,readmissions,stays
+Age group,0 to 4,6.9,Crude,5897,85027
+Age group,5 to 9,6.2,Crude,1878,30069
+Age group,10 to 14,6.1,Crude,1658,27241
+Age group,15 to 17,6.2,Crude,1382,22226
+Age group,18 to 44,5.1,Crude,32269,631824
+Age group,45 to 64,10.7,Crude,51019,475612
+Age group,65 to 84,12.1,Crude,105036,870921
+Age group,85+,13.2,Crude,33131,251584
+Recorded sex or gender,Female or woman,8.4,Crude,115123,1373540
+Recorded sex or gender,Male or man,11.5,Crude,117147,1020964
+Neighbourhood income quintile,Q1 (lowest income),10.3,Risk-adjusted,66102,580125
+Neighbourhood income quintile,Q2,9.7,Risk-adjusted,48919,500057
+Neighbourhood income quintile,Q3,9.5,Risk-adjusted,42473,466767
+Neighbourhood income quintile,Q4,9.3,Risk-adjusted,37829,434001
+Neighbourhood income quintile,Q5 (highest income),9.2,Risk-adjusted,33156,390675
+Urban versus rural/remote,Urban,9.7,Risk-adjusted,186250,1927907
+Urban versus rural/remote,Rural/remote,9.5,Risk-adjusted,42460,445955

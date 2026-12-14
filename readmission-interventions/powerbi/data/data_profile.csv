@@ -1,0 +1,10 @@
+Measure,Mean,Median,Std dev,Min,Max,Readmitted: mean,Readmitted: median,Not readmitted: mean,Not readmitted: median
+Days in hospital,4.27,3.0,2.93,1,14,4.79,4.0,4.22,3.0
+Lab tests,42.88,44.0,19.89,1,132,44.91,46.0,42.68,44.0
+Procedures,1.43,1.0,1.76,0,6,1.42,1.0,1.43,1.0
+Medications,15.67,14.0,8.29,1,81,16.62,15.0,15.57,14.0
+Diagnoses,7.22,8.0,2.0,1,16,7.51,8.0,7.2,8.0
+Past hospital stays,0.18,0.0,0.6,0,12,0.37,0.0,0.16,0.0
+Past emergency visits,0.1,0.0,0.51,0,42,0.15,0.0,0.1,0.0
+Past outpatient visits,0.28,0.0,1.06,0,42,0.31,0.0,0.28,0.0
+Age (band midpoint),65.44,65.0,15.97,5,95,67.84,75.0,65.21,65.0

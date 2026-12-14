@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "941943fccdb0136d0244",
+  "position": {
+    "x": 1310,
+    "y": 122,
+    "z": 12000,
+    "height": 62,
+    "width": 570,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#005EB8"
+                    }
+                  },
+                  {
+                    "value": "Information / KPIs     ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1B2430"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#00A878"
+                    }
+                  },
+                  {
+                    "value": "Patients reached     ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1B2430"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#F4A300"
+                    }
+                  },
+                  {
+                    "value": "Medium risk     ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1B2430"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#D64550"
+                    }
+                  },
+                  {
+                    "value": "Readmissions / high risk     ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1B2430"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#B9B8B2"
+                    }
+                  },
+                  {
+                    "value": "Context / comparison     ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1B2430"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5DBE3'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

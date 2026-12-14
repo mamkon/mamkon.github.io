@@ -1,0 +1,64 @@
+# Who to Call First: Predictive Analytics to Support Hospital Readmission Interventions
+
+**Mamkon Mercy Oyeleke** · Data Analytics & Business Intelligence Consultant
+
+A hospital consulting case study. A care-transition team can call only about 10% of discharged patients with diabetes. Which patients should it call first?
+
+**[Read the case study](https://mamkon.github.io/readmission-interventions/)** · **[Open the notebook in Google Colab](https://colab.research.google.com/github/mamkon/mamkon.github.io/blob/main/readmission-interventions/notebook/readmission_interventions.ipynb)** · **[Power BI project](powerbi/)**
+
+![Case study overview: from patient records to a follow-up call list](readmission_interventions_pipeline.png)
+
+## The decision
+
+Harbourview Community Hospital (fictional) sees about 9 in 100 patients with diabetes return within 30 days. Leadership asked: if the team can make about 1,400 calls for every 14,000 discharges, which 1,400 patients should they call first?
+
+**Recommendation: run a 90-day pilot.** Call the top 10% of the risk list within 48 hours, add a warm handoff for every facility discharge, refer patients with three or more prior stays to case management, and compare readmissions with similar patients who were not called.
+
+## Key results (13,998 patients held back for testing)
+
+| Share called | Calls | Reached: ranked list | Reached: random | Lift |
+|---|---|---|---|---|
+| 5% | 700 | 139 | 63 | 2.21 |
+| **10%** | **1,400** | **243** | **126** | **1.93** |
+| 20% | 2,800 | 425 | 251 | 1.69 |
+| 30% | 4,199 | 589 | 377 | 1.56 |
+| 50% | 6,999 | 857 | 628 | 1.36 |
+
+- Linear support vector machine (SVM), SMOTE inside each training fold, 10-fold cross-validation. Test ROC-AUC 0.635, PR-AUC 0.144.
+- Strongest signals: prior inpatient stays (8.1% readmitted with none, 26.5% with three or more) and facility discharge (15.2% vs 6.9% home).
+- Race and gender are not model inputs. The top 10% list reaches a similar share of readmissions for women and men (20% and 18%).
+
+## Canadian benchmark and the gender gap
+
+CIHI reports a 9.7% national readmission rate for 2025–2026. In CIHI's data, men are readmitted more often than women (11.5% vs 8.4%); in the diabetes data the gap almost disappears (8.9% vs 9.0%). The two do not conflict: CIHI's rate covers all Canadian hospital patients in 2025–2026 and is a crude rate (not adjusted for age or health), while this analysis covers US patients with diabetes from 1999–2008 and ranks individual risk. Different patients, different years, different measure.
+
+## Repository contents
+
+| Path | What it is |
+|---|---|
+| `index.html` | Written case study |
+| `notebook/readmission_interventions.ipynb` | Full analysis in 12 sections; downloads both public data files and runs end to end |
+| `sql/readmission_queries.sql` | 11 SQLite queries: KPIs, segments, medians, window-function call lists, CIHI rankings |
+| `powerbi/` | Power BI Project (PBIP): 7-page report, semantic model with DAX measures, theme, and the CSV tables it reads |
+| `readmission_interventions_pipeline.png` | Decision-flow diagram |
+
+## How to run
+
+1. Open the notebook in [Google Colab](https://colab.research.google.com/github/mamkon/mamkon.github.io/blob/main/readmission-interventions/notebook/readmission_interventions.ipynb) and choose **Runtime → Run all** (about 3 minutes).
+2. The notebook builds `diabetes_readmission.db`, runs the SQL and exports the Power BI tables.
+3. To open the report, see [powerbi/README.md](powerbi/README.md).
+
+Tools: Python (pandas, scikit-learn, imbalanced-learn, matplotlib), SQLite, Power BI Desktop (DAX, Power Query), Google Colab.
+
+## Limitations
+
+The score ranks patients; it does not decide care. The data is from US hospitals in 1999–2008, so a Canadian hospital would need to retrain and validate on its own records. Patterns are associations, not causes. The 20% prevention rate used for break-even is an assumption the pilot must measure. Not a clinical tool.
+
+## Data
+
+- Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). *Diabetes 130-US Hospitals for Years 1999–2008* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J (CC BY 4.0)
+- Canadian Institute for Health Information. (2026). *All Patients Readmitted to Hospital* [Data table]. https://www.cihi.ca/en/indicators/all-patients-readmitted-to-hospital
+
+## Acknowledgements
+
+This case study applies what I learned in **CIND 840: Practical Approaches to Machine Learning** at **Toronto Metropolitan University, The Chang School of Continuing Education**. Thank you to Dr. Hadi Jahanshahi (instructor) and Garima Malik (teaching assistant). The Harbourview scenario, capacity analysis, Canadian benchmark, SQL layer and Power BI build are my own extension of that learning.
