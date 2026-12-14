@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Weeks 3–10: Run",
+                    "value": "Step 2: Run Both Tests",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "26pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Call the top 10% within 48 hours of discharge.",
+                    "value": "• Call the assigned group within 48 hours.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"
@@ -43,7 +43,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Warm handoff for every facility transfer.",
+                    "value": "• Shadow test: both lists, no care change.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"
@@ -54,7 +54,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Log every call: attempted, reached, completed.",
+                    "value": "• Log every call: attempted, reached.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"

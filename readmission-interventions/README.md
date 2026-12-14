@@ -12,7 +12,7 @@ A hospital consulting case study. A care-transition team can call only about 10%
 
 Harbourview Community Hospital (fictional) sees about 9 in 100 patients with diabetes return within 30 days. Leadership asked: if the team can make about 1,400 calls for every 14,000 discharges, which 1,400 patients should they call first?
 
-**Recommendation: run a 90-day pilot.** Start with a transparent sorting rule (prior stays, then facility discharge, then emergency visits) and run the model alongside it as a challenger. Call the top 10% within 48 hours, add a warm handoff for every facility discharge, refer patients with three or more prior stays to case management, and compare readmissions with similar patients who were not called.
+**Recommendation: a two-part pilot.** (A) A shadow test scores every discharge with both a transparent sorting rule and the model, to see which catches more readmissions, without changing care. (B) A randomised test assigns top-10% patients by chance to a nurse call within 48 hours or usual care. Primary outcome: readmission to any hospital within 30 days. Success, fixed in advance: at least 20% fewer readmissions, with about 1,700 patients per group.
 
 ## Key results (13,998 patients held back for testing)
 

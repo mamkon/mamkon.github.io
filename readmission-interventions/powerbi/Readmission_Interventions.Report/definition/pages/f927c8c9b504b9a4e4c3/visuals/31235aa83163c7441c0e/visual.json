@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Weeks 11–13: Decide",
+                    "value": "Step 3: Decide",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "26pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Compare 30-day readmissions: called vs comparison.",
+                    "value": "• Any-hospital readmissions vs usual care.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"
@@ -43,7 +43,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Check fairness by gender and age band.",
+                    "value": "• Fairness by gender, age and income.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"
@@ -54,7 +54,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Day 90: go/no-go; keep the model only if it beats the rule.",
+                    "value": "• Keep the model only if it beats the rule.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"

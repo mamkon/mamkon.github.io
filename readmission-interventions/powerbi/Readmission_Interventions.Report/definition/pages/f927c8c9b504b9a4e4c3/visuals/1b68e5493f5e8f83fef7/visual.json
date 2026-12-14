@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "How will we know it worked? A 90-day pilot with a decision rule set before it starts.",
+                    "value": "How will we know it worked? Two tests, with the outcome and success rule set before they start.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#dce9f7"

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Weeks 1–2: Set Up",
+                    "value": "Step 1: Set Up",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "26pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Load daily discharges; rank by the rule and the model.",
+                    "value": "• Score discharges with rule and model.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"
@@ -43,7 +43,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Train care-transition nurses on the call script.",
+                    "value": "• Randomise top 10%: call or usual care.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"
@@ -54,7 +54,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Agree the comparison group and the go/no-go rule.",
+                    "value": "• Fix outcome and success rule first.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"

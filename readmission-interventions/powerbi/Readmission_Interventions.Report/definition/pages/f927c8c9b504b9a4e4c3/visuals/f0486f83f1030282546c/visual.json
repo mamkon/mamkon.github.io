@@ -59,7 +59,7 @@
                     }
                   },
                   {
-                    "value": "share of High-band patients called within 48 hours. Target: 85% or more.",
+                    "value": "share of assigned patients called within 48 hours. Target: 85% or more.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"
@@ -78,7 +78,7 @@
                     }
                   },
                   {
-                    "value": "30-day readmission rate, called patients vs comparison group. Success = a lower rate for called patients.",
+                    "value": "30-day readmission to any hospital, called vs usual care (random assignment). Success = at least 20% lower, set in advance.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"
@@ -89,7 +89,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Model drift: ",
+                    "value": "Model vs rule: ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "20pt",
@@ -97,7 +97,7 @@
                     }
                   },
                   {
-                    "value": "High-band hit rate each month; retrain if it falls below 15%.",
+                    "value": "readmissions caught by each list every month; retrain or retire the model if the rule wins two months running.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"
@@ -116,7 +116,7 @@
                     }
                   },
                   {
-                    "value": "share of readmissions caught, by gender and age band, every month.",
+                    "value": "share of readmissions caught, by gender, age band and income, every month.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"
@@ -127,7 +127,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "These measures need pilot data that the public dataset does not contain; the page shows the plan, not results.",
+                    "value": "About 1,700 patients per group are needed to detect a 20% drop (17.4% to 13.9%); at low volume that takes longer than 90 days. Plan, not results.",
                     "textStyle": {
                       "fontSize": "15pt",
                       "color": "#5a6575"

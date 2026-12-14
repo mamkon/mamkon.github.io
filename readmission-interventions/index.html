@@ -89,7 +89,7 @@
     <div class="kpi"><strong>237 vs 243</strong><span>a simple sorting rule vs the model: statistically the same</span></div>
   </div>
 
-  <p class="bottom-line"><strong>Bottom line:</strong> when the team can call only 10% of discharged patients, a risk-ranked list nearly doubles the future readmissions reached: 243 with the model and 237 with a simple sorting rule, against about 126 for random calls. The value comes from <em>prioritising</em>, not from machine learning. I recommend a <strong>90-day pilot</strong> that starts with the transparent rule (sort by prior inpatient stays, then facility discharge, then emergency visits), runs the model alongside it as a challenger, and switches only if the model wins on local data. Call the top 10% within 48 hours, add a warm handoff for every patient sent to another facility, refer patients with three or more prior stays to case management, and measure readmissions against comparable patients who were not called. The score ranks patients. Clinicians decide care.</p>
+  <p class="bottom-line"><strong>Bottom line:</strong> when the team can call only 10% of discharged patients, a risk-ranked list nearly doubles the future readmissions reached: 243 with the model and 237 with a simple sorting rule, against about 126 for random calls. The value comes from <em>prioritising</em>, not from machine learning. I recommend a <strong>two-part pilot</strong>: a no-cost shadow test that scores every discharge with both the rule and the model to see which catches more readmissions, and a randomised test in which the top 10% on the rule's list are assigned by chance to a follow-up call within 48 hours or usual care. Success is fixed in advance: at least 20% fewer readmissions to any hospital, with about 1,700 patients per group. The list ranks patients. Clinicians decide care.</p>
 
   <figure>
     <img src="readmission_interventions_pipeline.png" alt="Decision flow from data to action: UCI Diabetes 130-US Hospitals (101,766 encounters) cleaned to 69,987 patients; 33 variables become 123 features; an 80/20 split with 13,998 patients locked for validation; scaling, SMOTE inside training folds and a support vector machine scored with 10-fold cross-validation; validation ROC-AUC 0.635, PR-AUC 0.144, recall 53.9%; the top 10% group of 1,400 patients reaches 243 future readmissions vs about 126 at random, 1.93 times better." width="3200" height="3744" loading="lazy">
@@ -199,7 +199,7 @@
     <figure><a href="report-pages/page-3.png"><img src="report-pages/page-3.png" width="1600" height="917" alt="Patient Prioritisation Strategy: 1,400 calls reach 243 readmissions vs 126 at random; hit rate 17.4%; risk bands and actions." loading="lazy"></a><figcaption>3 · Patient Prioritisation Strategy</figcaption></figure>
     <figure><a href="report-pages/page-4.png"><img src="report-pages/page-4.png" width="1600" height="917" alt="Operational Impact Analysis: 49 readmissions prevented at an assumed 20% rate, 23 more than random calling, break-even at 29 calls per readmission." loading="lazy"></a><figcaption>4 · Operational Impact Analysis</figcaption></figure>
     <figure><a href="report-pages/page-5.png"><img src="report-pages/page-5.png" width="1600" height="917" alt="Predictive Model Performance: ROC-AUC 0.635, PR-AUC 0.144, recall 53.9%, precision 13.4%; fairness checks by gender and age band." loading="lazy"></a><figcaption>5 · Predictive Model Performance</figcaption></figure>
-    <figure><a href="report-pages/page-6.png"><img src="report-pages/page-6.png" width="1600" height="917" alt="Implementation and Monitoring: a 90-day pilot in three phases with pilot KPIs for capacity, timeliness, outcome, drift and fairness." loading="lazy"></a><figcaption>6 · Implementation and Monitoring</figcaption></figure>
+    <figure><a href="report-pages/page-6.png"><img src="report-pages/page-6.png" width="1600" height="917" alt="Implementation and Monitoring: a pilot in three steps with KPIs for capacity, timeliness, outcome, model vs rule, and fairness." loading="lazy"></a><figcaption>6 · Implementation and Monitoring</figcaption></figure>
     <figure><a href="report-pages/page-7.png"><img src="report-pages/page-7.png" width="1600" height="917" alt="Canadian Benchmark: Canada 9.7% in 2025–2026; provinces, ten-year trend, and crude rates by age group and gender." loading="lazy"></a><figcaption>7 · Canadian Benchmark</figcaption></figure>
   </div>
 
@@ -217,17 +217,38 @@
   </table></div>
   <p>The CIHI figure is a population benchmark. The model ranks individual patients, and gender is not one of its inputs. That is why CIHI sits on its own report page, with no relationship to the patient data: joining them would imply a comparison the data cannot support.</p>
 
-  <h2>7. Fairness, Governance and Limits</h2>
+  <h2>7. Pilot Design: How Harbourview Will Know It Worked</h2>
+  <p>A pilot that compares called patients with whoever happened not to be called cannot tell whether the calls helped. Nurses tend to reach the patients who are easiest to reach, and those patients may be healthier. So the pilot answers two questions with two separate tests.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Test</th><th>Question</th><th>Design</th><th>Changes care?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A. Shadow test</strong></td><td>Does the model beat the simple rule on Harbourview's own patients?</td><td>Score every discharge with both; after 30 days, count which top-10% list caught more readmissions</td><td>No</td></tr>
+      <tr><td><strong>B. Randomised call test</strong></td><td>Do follow-up calls actually prevent readmissions?</td><td>Among top-10% patients, assign by chance: nurse call within 48 hours, or usual care</td><td>Yes</td></tr>
+    </tbody>
+  </table></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Design element</th><th>Decision, fixed before the pilot starts</th></tr></thead>
+    <tbody>
+      <tr><td>Comparison group</td><td>Random assignment within the top 10%, so the two groups differ only by the call</td></tr>
+      <tr><td>Primary outcome</td><td>Readmission to <em>any</em> hospital within 30 days of discharge, using provincial data where available so returns elsewhere are counted</td></tr>
+      <tr><td>Sample size and length</td><td>About 1,700 patients per group to detect a 20% relative drop (17.4% to 13.9%) with 80% power; the pilot runs until it gets there, which at low volume is longer than 90 days</td></tr>
+      <tr><td>Success criteria</td><td>Scale up only if called patients are readmitted at least 20% less often, with the confidence interval reported; keep the model only if it beats the rule in the shadow test</td></tr>
+      <tr><td>Monitoring and retraining</td><td>Each month: readmissions caught by the rule and by the model; retrain or retire the model if the rule wins two months running</td></tr>
+      <tr><td>Fairness</td><td>Results by gender, age band and neighbourhood income every month</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>8. Fairness, Governance and Limits</h2>
   <ul>
     <li><strong>It ranks; it does not decide.</strong> Nurses and clinicians make every care decision.</li>
     <li><strong>Fairness check:</strong> the top 10% list reaches a similar share of readmissions for women and men (20% and 18%).</li>
     <li><strong>Associations, not causes.</strong> For example, 81.6% of patients had no A1C test, and untested patients were readmitted slightly more often (9.1% vs 8.4%). That may mark patients who received less attention overall; it does not prove the test prevents readmission.</li>
     <li><strong>Old US data.</strong> A Canadian hospital would need to retrain and validate on its own records, under provincial health privacy law and with the right data access approvals.</li>
-    <li><strong>The prevention rate is an assumption,</strong> not a result. The pilot exists to measure it, by comparing called patients with similar patients who were not called.</li>
+    <li><strong>The prevention rate is an assumption,</strong> not a result. The randomised call test in section 7 exists to measure it.</li>
   </ul>
   <p class="notice">This case study is for learning and demonstrating method. It uses public, de-identified data and is not a clinical tool. Harbourview Community Hospital is fictional.</p>
 
-  <h2>8. Files and Tools</h2>
+  <h2>9. Files and Tools</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>File</th><th>What it is</th></tr></thead>
     <tbody>

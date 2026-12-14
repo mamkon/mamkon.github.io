@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Scale up only if called patients return less often than comparable patients who were not called.",
+                    "value": "Scale up only if randomly assigned called patients return less often than those given usual care.",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "15pt",
