@@ -28,6 +28,12 @@ Harbourview Community Hospital (fictional) sees about 9 in 100 patients with dia
 - Strongest signals: prior inpatient stays (8.1% readmitted with none, 26.5% with three or more) and facility discharge (15.2% vs 6.9% home).
 - Race and gender are not model inputs. The top 10% list reaches a similar share of readmissions for women and men (20% and 18%).
 
+## Power BI report
+
+![Executive Overview page](report-pages/page-1.png)
+
+Seven pages: [Executive Overview](report-pages/page-1.png) · [Understanding Readmission Risk](report-pages/page-2.png) · [Patient Prioritisation Strategy](report-pages/page-3.png) · [Operational Impact Analysis](report-pages/page-4.png) · [Predictive Model Performance](report-pages/page-5.png) · [Implementation and Monitoring](report-pages/page-6.png) · [Canadian Benchmark](report-pages/page-7.png).
+
 ## Canadian benchmark and the gender gap
 
 CIHI reports a 9.7% national readmission rate for 2025–2026. In CIHI's data, men are readmitted more often than women (11.5% vs 8.4%); in the diabetes data the gap almost disappears (8.9% vs 9.0%). The two do not conflict: CIHI's rate covers all Canadian hospital patients in 2025–2026 and is a crude rate (not adjusted for age or health), while this analysis covers US patients with diabetes from 1999–2008 and ranks individual risk. Different patients, different years, different measure.

@@ -55,7 +55,11 @@
   .bt .chart svg { width: 100%; height: auto; display: block; }
   .bt .legend { display: flex; gap: 18px; font-size: 12px; color: #3d4b5c; margin: 0 0 6px; }
   .bt .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-  @media (max-width: 760px) { .bt .two { grid-template-columns: 1fr; } }
+  .bt .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .bt .gallery figure { margin: 0; }
+  .bt .gallery img { width: 100%; }
+  .bt .gallery figure:first-child { grid-column: 1 / -1; }
+  @media (max-width: 760px) { .bt .two, .bt .gallery { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -166,7 +170,17 @@
     <div><h3>Power BI Desktop (PBIP)</h3><p>A seven-page report saved as a Power BI Project, so every page, visual and DAX measure is readable text on GitHub. What-if sliders for capacity (1% to 50%) and prevention rate recalculate reach, lift and break-even from the patient scores.</p></div>
     <div><h3>What it is, and is not</h3><p>A local SQLite database and a Power BI Desktop project shared on GitHub, built to demonstrate method. It is not connected to a live hospital system.</p></div>
   </div>
-  <p><strong>Report pages:</strong> 1 Executive Overview · 2 Understanding Readmission Risk · 3 Patient Prioritisation Strategy · 4 Operational Impact Analysis · 5 Predictive Model Performance · 6 Implementation and Monitoring · 7 Canadian Benchmark.</p>
+  <h3>The Power BI report, page by page</h3>
+  <p>Each page answers one question in the story, from the situation to the pilot. Select a page to see it full size.</p>
+  <div class="gallery">
+    <figure><a href="report-pages/page-1.png"><img src="report-pages/page-1.png" width="1600" height="917" alt="Executive Overview: 69,987 patients, 9.0% readmitted, 10% follow-up capacity, lift 1.93; ranked list vs random reach chart and risk-band rates." loading="lazy"></a><figcaption>1 · Executive Overview</figcaption></figure>
+    <figure><a href="report-pages/page-2.png"><img src="report-pages/page-2.png" width="1600" height="917" alt="Understanding Readmission Risk: readmission rises with prior stays, facility discharge and length of stay; 32.4% for 3+ prior stays and facility discharge." loading="lazy"></a><figcaption>2 · Understanding Readmission Risk</figcaption></figure>
+    <figure><a href="report-pages/page-3.png"><img src="report-pages/page-3.png" width="1600" height="917" alt="Patient Prioritisation Strategy: 1,400 calls reach 243 readmissions vs 126 at random; hit rate 17.4%; risk bands and actions." loading="lazy"></a><figcaption>3 · Patient Prioritisation Strategy</figcaption></figure>
+    <figure><a href="report-pages/page-4.png"><img src="report-pages/page-4.png" width="1600" height="917" alt="Operational Impact Analysis: 49 readmissions prevented at an assumed 20% rate, 23 more than random calling, break-even at 29 calls per readmission." loading="lazy"></a><figcaption>4 · Operational Impact Analysis</figcaption></figure>
+    <figure><a href="report-pages/page-5.png"><img src="report-pages/page-5.png" width="1600" height="917" alt="Predictive Model Performance: ROC-AUC 0.635, PR-AUC 0.144, recall 53.9%, precision 13.4%; fairness checks by gender and age band." loading="lazy"></a><figcaption>5 · Predictive Model Performance</figcaption></figure>
+    <figure><a href="report-pages/page-6.png"><img src="report-pages/page-6.png" width="1600" height="917" alt="Implementation and Monitoring: a 90-day pilot in three phases with pilot KPIs for capacity, timeliness, outcome, drift and fairness." loading="lazy"></a><figcaption>6 · Implementation and Monitoring</figcaption></figure>
+    <figure><a href="report-pages/page-7.png"><img src="report-pages/page-7.png" width="1600" height="917" alt="Canadian Benchmark: Canada 9.7% in 2025–2026; provinces, ten-year trend, and crude rates by age group and gender." loading="lazy"></a><figcaption>7 · Canadian Benchmark</figcaption></figure>
+  </div>
 
   <h2>6. Canadian context, and why it does not match the model</h2>
   <p>To ground the scenario in Canada, the report adds CIHI's <em>All Patients Readmitted to Hospital</em> data: 9.7% nationally in 2025–2026, ranging from 12.3% in Yukon to 8.6% in New Brunswick (Quebec not included).</p>
