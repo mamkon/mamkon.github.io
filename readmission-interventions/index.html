@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<meta name="description" content="A hospital consulting case study: with follow-up capacity for only 10% of discharged patients with diabetes, a risk-ranked call list reaches 1.93 times the readmissions of random calls. Python, SQL and Power BI.">
+<meta name="description" content="A hospital consulting case study: with follow-up capacity for only 10% of discharged patients with diabetes, a risk-ranked call list nearly doubles the readmissions reached, and a simple rule matches the model. Python, SQL and Power BI.">
 <title>Who to Call First: Hospital Readmission Interventions | Portfolio Case Study</title>
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mamkon.github.io/readmission-interventions/">
@@ -86,10 +86,10 @@
     <div class="kpi"><strong>69,987</strong><span>patients with diabetes analysed (one stay each)</span></div>
     <div class="kpi risk"><strong>8.98%</strong><span>readmitted within 30 days (6,285 patients)</span></div>
     <div class="kpi good"><strong>243 vs 126</strong><span>future readmissions reached with the same 1,400 calls: ranked list vs random</span></div>
-    <div class="kpi"><strong>1.93×</strong><span>the reach of random calls, with no extra staff time</span></div>
+    <div class="kpi"><strong>237 vs 243</strong><span>a simple sorting rule vs the model: statistically the same</span></div>
   </div>
 
-  <p class="bottom-line"><strong>Bottom line:</strong> when the team can call only 10% of discharged patients, calling the top 10% of a risk-ranked list reaches 243 future readmissions; random calls reach about 126. I recommend a <strong>90-day pilot</strong>: call the top 10% within 48 hours, add a warm handoff for every patient sent to another facility, refer patients with three or more prior stays to case management, and measure readmissions against comparable patients who were not called. The score ranks patients. Clinicians decide care.</p>
+  <p class="bottom-line"><strong>Bottom line:</strong> when the team can call only 10% of discharged patients, a risk-ranked list nearly doubles the future readmissions reached: 243 with the model and 237 with a simple sorting rule, against about 126 for random calls. The value comes from <em>prioritising</em>, not from machine learning. I recommend a <strong>90-day pilot</strong> that starts with the transparent rule (sort by prior inpatient stays, then facility discharge, then emergency visits), runs the model alongside it as a challenger, and switches only if the model wins on local data. Call the top 10% within 48 hours, add a warm handoff for every patient sent to another facility, refer patients with three or more prior stays to case management, and measure readmissions against comparable patients who were not called. The score ranks patients. Clinicians decide care.</p>
 
   <figure>
     <img src="readmission_interventions_pipeline.png" alt="Decision flow from data to action: UCI Diabetes 130-US Hospitals (101,766 encounters) cleaned to 69,987 patients; 33 variables become 123 features; an 80/20 split with 13,998 patients locked for validation; scaling, SMOTE inside training folds and a support vector machine scored with 10-fold cross-validation; validation ROC-AUC 0.635, PR-AUC 0.144, recall 53.9%; the top 10% group of 1,400 patients reaches 243 future readmissions vs about 126 at random, 1.93 times better." width="3200" height="3744" loading="lazy">
@@ -154,11 +154,28 @@
   </div>
   <p>The advantage is largest where capacity is tightest. In the top 5%, 1 in 5 calls reaches a future readmission, against 1 in 11 at random (lift 2.21). Past about 30%, each extra call reaches readmissions at close to the random rate, so adding staff beyond that point buys less.</p>
 
+  <h3>Does the Model Beat a Simple Hospital Rule?</h3>
+  <p>A ranked list only matters if it beats what a charge nurse could do without software. I gave every approach the same 1,400 calls on the same 13,998 test patients.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Approach (1,400 calls each)</th><th class="num">Flagged</th><th class="num">Readmissions reached</th><th class="num">Recall</th><th class="num">Precision</th><th class="num">Lift</th></tr></thead>
+    <tbody>
+      <tr><td>Random selection</td><td class="num">—</td><td class="num">126</td><td class="num">10.0%</td><td class="num">9.0%</td><td class="num">1.00</td></tr>
+      <tr><td>Rule: 3+ prior stays (spare calls at random)</td><td class="num">177</td><td class="num">157</td><td class="num">12.5%</td><td class="num">11.2%</td><td class="num">1.25</td></tr>
+      <tr><td>Rule: discharged to a facility</td><td class="num">2,661</td><td class="num">217</td><td class="num">17.3%</td><td class="num">15.5%</td><td class="num">1.73</td></tr>
+      <tr><td>Rule: 3+ prior stays and facility (spare calls at random)</td><td class="num">42</td><td class="num">134</td><td class="num">10.7%</td><td class="num">9.6%</td><td class="num">1.07</td></tr>
+      <tr class="recommended"><td>Simple sorting rule: prior stays, then facility, then emergency visits</td><td class="num">—</td><td class="num">237</td><td class="num">18.8%</td><td class="num">16.9%</td><td class="num">1.88</td></tr>
+      <tr><td>Predictive model (SVM ranking)</td><td class="num">—</td><td class="num">243</td><td class="num">19.3%</td><td class="num">17.4%</td><td class="num">1.93</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">Recall: share of all 1,257 test readmissions the list reaches. Precision: share of calls that reach a future readmission. Lift: precision divided by the 8.98% base rate.</p>
+  <p><strong>The model is not materially better than the simple sorting rule.</strong> Its 6-readmission edge is within noise: across 1,000 bootstrap resamples the gap ranged from about 21 fewer to 35 more, and the model came out ahead only 64% of the time. At 5% and 30% capacity, the rule does slightly better (159 vs 139, and 612 vs 589). The two lists share only 39% of their patients, so they find different people at a similar rate.</p>
+  <p>That changes the recommendation. A rule that matches the model is cheaper to run, easier to explain to nurses and patients, and easier to audit. The model earns a place only if it beats the rule on Harbourview's own data.</p>
+
   <h2>4. Prescription: What the Team Should Do</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Who</th><th>Action</th><th>Why (from the data)</th></tr></thead>
     <tbody>
-      <tr class="recommended"><td>High tier (top 10%)</td><td>Nurse phone call within 48 hours; medicine check</td><td>17.4% readmitted, about 1 in 6, almost double the base rate</td></tr>
+      <tr><td>Top 10% of the ranked list</td><td>Nurse phone call within 48 hours; medicine check</td><td>17.4% readmitted, about 1 in 6, almost double the base rate</td></tr>
       <tr><td>Sent to another facility</td><td>Warm handoff call to the receiving facility</td><td>15.2% readmitted vs 6.9% for patients sent home</td></tr>
       <tr><td>3+ prior stays</td><td>Refer to case management before discharge</td><td>Risk climbs with every prior stay, to 26.5%</td></tr>
       <tr><td>Medium tier (next 20%)</td><td>Automated text or call check-in at day 7</td><td>12.4% readmitted; lower-cost contact</td></tr>
@@ -215,6 +232,7 @@
     <thead><tr><th>File</th><th>What it is</th></tr></thead>
     <tbody>
       <tr><td><a class="text-link" href="https://github.com/mamkon/mamkon.github.io/blob/main/readmission-interventions/notebook/readmission_interventions.ipynb">notebook/readmission_interventions.ipynb</a></td><td>Full analysis in 12 sections: metrics, patterns, trends, Canadian context, prediction, prescription, SQL and Power BI export</td></tr>
+      <tr><td><a class="text-link" href="analysis/model_vs_rule.py">analysis/model_vs_rule.py</a></td><td>Model vs simple hospital rules at the same 10% capacity, with a bootstrap check</td></tr>
       <tr><td><a class="text-link" href="sql/readmission_queries.sql">sql/readmission_queries.sql</a></td><td>11 SQLite queries, from KPIs to window-function call lists</td></tr>
       <tr><td><a class="text-link" href="https://github.com/mamkon/mamkon.github.io/tree/main/readmission-interventions/powerbi">powerbi/</a></td><td>Power BI Project (PBIP): seven-page report, semantic model, DAX measures, theme and the CSV tables it reads</td></tr>
     </tbody>

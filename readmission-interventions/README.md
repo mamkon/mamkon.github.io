@@ -12,7 +12,7 @@ A hospital consulting case study. A care-transition team can call only about 10%
 
 Harbourview Community Hospital (fictional) sees about 9 in 100 patients with diabetes return within 30 days. Leadership asked: if the team can make about 1,400 calls for every 14,000 discharges, which 1,400 patients should they call first?
 
-**Recommendation: run a 90-day pilot.** Call the top 10% of the risk list within 48 hours, add a warm handoff for every facility discharge, refer patients with three or more prior stays to case management, and compare readmissions with similar patients who were not called.
+**Recommendation: run a 90-day pilot.** Start with a transparent sorting rule (prior stays, then facility discharge, then emergency visits) and run the model alongside it as a challenger. Call the top 10% within 48 hours, add a warm handoff for every facility discharge, refer patients with three or more prior stays to case management, and compare readmissions with similar patients who were not called.
 
 ## Key results (13,998 patients held back for testing)
 
@@ -34,6 +34,20 @@ Harbourview Community Hospital (fictional) sees about 9 in 100 patients with dia
 
 Seven pages: [Executive Overview](report-pages/page-1.png) · [Understanding Readmission Risk](report-pages/page-2.png) · [Patient Prioritisation Strategy](report-pages/page-3.png) · [Operational Impact Analysis](report-pages/page-4.png) · [Predictive Model Performance](report-pages/page-5.png) · [Implementation and Monitoring](report-pages/page-6.png) · [Canadian Benchmark](report-pages/page-7.png).
 
+## Does the model beat a simple hospital rule?
+
+Same 1,400 calls on the same 13,998 test patients:
+
+| Approach | Readmissions reached | Recall | Precision | Lift |
+|---|---|---|---|---|
+| Random selection | 126 | 10.0% | 9.0% | 1.00 |
+| Rule: 3+ prior stays (177 flagged, spare calls at random) | 157 | 12.5% | 11.2% | 1.25 |
+| Rule: discharged to a facility | 217 | 17.3% | 15.5% | 1.73 |
+| **Simple sorting rule: prior stays, then facility, then emergency visits** | **237** | **18.8%** | **16.9%** | **1.88** |
+| Predictive model (SVM ranking) | 243 | 19.3% | 17.4% | 1.93 |
+
+The model is **not materially better** than the simple sorting rule: across 1,000 bootstrap resamples its edge ranged from about 21 fewer to 35 more readmissions, and it came out ahead only 64% of the time. The value comes from prioritising, not from machine learning. Recommendation: start the pilot with the transparent rule and run the model as a challenger. Reproduce with [`analysis/model_vs_rule.py`](analysis/model_vs_rule.py).
+
 ## Canadian benchmark and the gender gap
 
 CIHI reports a 9.7% national readmission rate for 2025–2026. In CIHI's data, men are readmitted more often than women (11.5% vs 8.4%); in the diabetes data the gap almost disappears (8.9% vs 9.0%). The two do not conflict: CIHI's rate covers all Canadian hospital patients in 2025–2026 and is a crude rate (not adjusted for age or health), while this analysis covers US patients with diabetes from 1999–2008 and ranks individual risk. Different patients, different years, different measure.
@@ -44,6 +58,7 @@ CIHI reports a 9.7% national readmission rate for 2025–2026. In CIHI's data, m
 |---|---|
 | `index.html` | Written case study |
 | `notebook/readmission_interventions.ipynb` | Full analysis in 12 sections; downloads both public data files and runs end to end |
+| `analysis/model_vs_rule.py` | Model vs simple hospital rules at the same 10% capacity, with a bootstrap check |
 | `sql/readmission_queries.sql` | 11 SQLite queries: KPIs, segments, medians, window-function call lists, CIHI rankings |
 | `powerbi/` | Power BI Project (PBIP): 7-page report, semantic model with DAX measures, theme, and the CSV tables it reads |
 | `readmission_interventions_pipeline.png` | Decision-flow diagram |
