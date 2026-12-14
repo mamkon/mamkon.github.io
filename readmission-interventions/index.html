@@ -96,7 +96,7 @@
     <figcaption>Case study overview: from patient records to a follow-up call list.</figcaption>
   </figure>
 
-  <h2>1. The scenario and the decision</h2>
+  <h2>1. The Scenario and the Decision</h2>
   <p>Harbourview Community Hospital, a fictional organisation used for this case study, sees about 9 in 100 patients with diabetes return within 30 days. Its care-transition team has a fixed number of nurse hours and can call only about 10% of discharged patients. Today, the patients who get a call are chosen by habit and availability, not by risk.</p>
   <p><strong>Leadership's question:</strong> if the team can make about 1,400 calls for every 14,000 discharges, which 1,400 patients should they call first?</p>
   <div class="table-wrap"><table>
@@ -109,7 +109,7 @@
     </tbody>
   </table></div>
 
-  <h2>2. What the data shows</h2>
+  <h2>2. What the Data Shows</h2>
   <p>The data is the UCI Diabetes 130-US Hospitals dataset (1999–2008). After removing stays that ended in death or hospice and keeping one stay per patient, 69,987 patients remain. Three patterns stand out:</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Signal</th><th>What I found</th><th>What it means for the team</th></tr></thead>
@@ -122,7 +122,7 @@
   </table></div>
   <p class="meta">The mean number of prior stays is higher for readmitted patients, but the median is 0 for both groups. A median-only profile would hide the strongest signal in the data.</p>
 
-  <h2>3. Prediction: who to call first</h2>
+  <h2>3. Prediction: Who to Call First</h2>
   <p>I trained a linear support vector machine (SVM) on 80% of patients and locked the other 13,998 away until the end. Class imbalance was handled with SMOTE (Synthetic Minority Over-sampling Technique) applied <em>inside</em> each training fold, so no synthetic patient leaked into evaluation. Race and gender were not model inputs.</p>
   <p>The model's overall scores are modest (ROC-AUC 0.635, PR-AUC 0.144). That is normal for readmission, which depends on much that a hospital record never sees. The question that matters to the team is different: <strong>does the ranking put more future readmissions at the top of the list?</strong> It does.</p>
 
@@ -154,7 +154,7 @@
   </div>
   <p>The advantage is largest where capacity is tightest. In the top 5%, 1 in 5 calls reaches a future readmission, against 1 in 11 at random (lift 2.21). Past about 30%, each extra call reaches readmissions at close to the random rate, so adding staff beyond that point buys less.</p>
 
-  <h2>4. Prescription: what the team should do</h2>
+  <h2>4. Prescription: What the Team Should Do</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Who</th><th>Action</th><th>Why (from the data)</th></tr></thead>
     <tbody>
@@ -167,14 +167,14 @@
   </table></div>
   <p><strong>Is it worth it?</strong> If a call prevents 1 in 5 of the readmissions it reaches (an assumption the pilot must test), the ranked list prevents about 49 readmissions per 1,400 calls against about 25 for random calls: about 23 more. The calls pay for themselves if one readmission costs more than about 29 calls. Leadership supplies the real costs; the Power BI model does the arithmetic.</p>
 
-  <h2>5. How it was built and shared</h2>
+  <h2>5. How It Was Built and Shared</h2>
   <div class="two">
     <div><h3>Python in Google Colab</h3><p>Cleaning, data profile (mean vs median), patterns, Canadian benchmark map, the SVM with SMOTE and 10-fold cross-validation, capacity curve and risk tiers. The notebook downloads both public files itself and runs end to end.</p></div>
     <div><h3>SQL (SQLite)</h3><p>The notebook writes the cleaned patients, scores and CIHI tables to one SQLite database, then runs 11 queries: KPIs, segment rates, medians, model reach with window functions, CIHI rankings and year-over-year change. Results match Python exactly.</p></div>
     <div><h3>Power BI Desktop (PBIP)</h3><p>A seven-page report saved as a Power BI Project, so every page, visual and DAX measure is readable text on GitHub. What-if sliders for capacity (1% to 50%) and prevention rate recalculate reach, lift and break-even from the patient scores.</p></div>
-    <div><h3>What it is, and is not</h3><p>A local SQLite database and a Power BI Desktop project shared on GitHub, built to demonstrate method. It is not connected to a live hospital system.</p></div>
+    <div><h3>What It Is, and Is Not</h3><p>A local SQLite database and a Power BI Desktop project shared on GitHub, built to demonstrate method. It is not connected to a live hospital system.</p></div>
   </div>
-  <h3>The Power BI report, page by page</h3>
+  <h3>The Power BI Report, Page by Page</h3>
   <p>Each page answers one question in the story, from the situation to the pilot. Select a page to see it full size.</p>
   <div class="gallery">
     <figure><a href="report-pages/page-1.png"><img src="report-pages/page-1.png" width="1600" height="917" alt="Executive Overview: 69,987 patients, 9.0% readmitted, 10% follow-up capacity, lift 1.93; ranked list vs random reach chart and risk-band rates." loading="lazy"></a><figcaption>1 · Executive Overview</figcaption></figure>
@@ -186,7 +186,7 @@
     <figure><a href="report-pages/page-7.png"><img src="report-pages/page-7.png" width="1600" height="917" alt="Canadian Benchmark: Canada 9.7% in 2025–2026; provinces, ten-year trend, and crude rates by age group and gender." loading="lazy"></a><figcaption>7 · Canadian Benchmark</figcaption></figure>
   </div>
 
-  <h2>6. Canadian context, and why it does not match the model</h2>
+  <h2>6. Canadian Context, and Why It Does Not Match the Model</h2>
   <p>To ground the scenario in Canada, the report adds CIHI's <em>All Patients Readmitted to Hospital</em> data: 9.7% nationally in 2025–2026, ranging from 12.3% in Yukon to 8.6% in New Brunswick (Quebec not included).</p>
   <p>One comparison invites a question. In CIHI's data, men are readmitted more often than women (11.5% vs 8.4%). In the diabetes data, the gap almost disappears (8.9% vs 9.0%). Neither source is wrong. They describe different things:</p>
   <div class="table-wrap"><table>
@@ -200,7 +200,7 @@
   </table></div>
   <p>The CIHI figure is a population benchmark. The model ranks individual patients, and gender is not one of its inputs. That is why CIHI sits on its own report page, with no relationship to the patient data: joining them would imply a comparison the data cannot support.</p>
 
-  <h2>7. Fairness, governance and limits</h2>
+  <h2>7. Fairness, Governance and Limits</h2>
   <ul>
     <li><strong>It ranks; it does not decide.</strong> Nurses and clinicians make every care decision.</li>
     <li><strong>Fairness check:</strong> the top 10% list reaches a similar share of readmissions for women and men (20% and 18%).</li>
@@ -210,7 +210,7 @@
   </ul>
   <p class="notice">This case study is for learning and demonstrating method. It uses public, de-identified data and is not a clinical tool. Harbourview Community Hospital is fictional.</p>
 
-  <h2>8. Files and tools</h2>
+  <h2>8. Files and Tools</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>File</th><th>What it is</th></tr></thead>
     <tbody>
