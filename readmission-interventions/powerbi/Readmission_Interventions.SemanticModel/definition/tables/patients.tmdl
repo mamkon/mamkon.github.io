@@ -183,6 +183,20 @@ table patients
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Prior Stays Band' = SWITCH ( TRUE (), patients[prior_inpatient] >= 3, "3+ stays", patients[prior_inpatient] = 2, "2 stays", patients[prior_inpatient] = 1, "1 stay", "0 stays" )
+		dataType: string
+		lineageTag: 9f5a06b4-d3a1-4441-bad3-31e29573be0f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stay Band' = SWITCH ( TRUE (), patients[length_of_stay] <= 2, "1-2 days", patients[length_of_stay] <= 4, "3-4 days", patients[length_of_stay] <= 6, "5-6 days", patients[length_of_stay] <= 9, "7-9 days", "10-14 days" )
+		dataType: string
+		lineageTag: 98bb7c3b-8e06-4605-ba72-bc8d64eadf3f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition patients = m
 		mode: import
 		source =

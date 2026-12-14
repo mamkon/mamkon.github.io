@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 568,
+            "y": 25
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "50a46b18-628b-4338-b2ba-82dc9637051d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 25
+          },
+          "nodeIndex": "_Scenario Measures",
+          "nodeLineageTag": "a1292159-487c-40f7-abd6-d70466a1342f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 51
+          },
+          "nodeIndex": "capacity",
+          "nodeLineageTag": "9c22c0dc-96c0-429f-bd27-9556be4fbd93",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3275.6905005107251,
+            "y": 716.95709908069466
+          },
+          "nodeIndex": "Capacity %",
+          "nodeLineageTag": "cceb3eea-7f4a-42a3-84ef-d224cbd075c3",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2890.3973442288047,
+            "y": 716.54034729315617
+          },
+          "nodeIndex": "cihi_breakdown",
+          "nodeLineageTag": "69b5d620-62cc-462c-a60d-07c2060f1733",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 51
+          },
+          "nodeIndex": "cihi_province",
+          "nodeLineageTag": "e5ec0ca3-7464-4b84-b800-bff22747642e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 75
+          },
+          "nodeIndex": "cihi_trend",
+          "nodeLineageTag": "6d40ab58-a0bc-4098-9a85-f81d26540c15",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 25
+          },
+          "nodeIndex": "data_profile",
+          "nodeLineageTag": "f9a26103-f272-4107-bf68-4c2d62b787b6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1236.4882533197137,
+            "y": 718.50459652706832
+          },
+          "nodeIndex": "patients",
+          "nodeLineageTag": "b01334e4-a2d4-43a9-87c6-f107d663cb28",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 75
+          },
+          "nodeIndex": "Prevention Rate %",
+          "nodeLineageTag": "afdcfc87-5d7c-441d-8000-227ff5cdfc00",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 912.3227783452503,
+            "y": 1229.6353421859039
+          },
+          "nodeIndex": "Prior Stays Bands",
+          "nodeLineageTag": "1cd843fd-9a2a-4e4b-aeec-301c8c276ed0",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 697.73442288049023,
+            "y": 718.50459652706832
+          },
+          "nodeIndex": "risk_tiers",
+          "nodeLineageTag": "e29f52bf-4ff9-4944-96ab-d89969444557",
+          "size": {
+            "height": 168,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1541.0500510725233,
+            "y": 1229.6353421859039
+          },
+          "nodeIndex": "Stay Bands",
+          "nodeLineageTag": "e95f1dbc-0bca-4cb9-9fb4-3218ca1463c0",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 51.635021097046419,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

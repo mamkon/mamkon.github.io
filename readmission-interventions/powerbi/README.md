@@ -23,6 +23,7 @@ A seven-page Power BI Desktop report, saved as a Power BI Project (PBIP) so ever
 |---|---|
 | `patients` | One row per patient: segments, risk score, test flag, risk tier |
 | `risk_tiers` | High, Medium, Low bands and their actions (related to `patients`) |
+| `Prior Stays Bands`, `Stay Bands` | Band tables for prior inpatient stays and length of stay (related to `patients` through calculated band columns) |
 | `capacity` | Reach of the ranked list vs random calls at 5% to 50% |
 | `data_profile` | Mean and median profile, readmitted vs not |
 | `cihi_province`, `cihi_trend`, `cihi_breakdown` | Canadian benchmark tables (no relationship to patients, by design) |
@@ -31,4 +32,4 @@ A seven-page Power BI Desktop report, saved as a Power BI Project (PBIP) so ever
 
 Key DAX measures: Readmission Rate (8.98%), Readmissions Captured (243 at 10%), Random Expected Reach (about 126), Lift vs Random (1.93), Readmissions Prevented (Estimate), Readmission Reduction Opportunity, Break-even Cost Ratio. `DAX_Measures.dax` lists the core measures.
 
-The CIHI tables are kept separate from patient data on purpose: they describe a different population (all Canadian hospital patients, 2025–2026), so a relationship would imply a comparison the data cannot support. The patient table's `sex` column is shown as "Gender" in the report.
+**Model shape:** a star around `patients` (fact) with three dimensions: `risk_tiers`, `Prior Stays Bands` and `Stay Bands`. The CIHI tables are kept separate from patient data on purpose: they describe a different population (all Canadian hospital patients, 2025–2026), so a relationship would imply a comparison the data cannot support. The patient table's `sex` column is shown as "Gender" in the report.

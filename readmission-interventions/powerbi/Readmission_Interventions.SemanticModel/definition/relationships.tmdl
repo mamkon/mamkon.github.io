@@ -2,3 +2,11 @@ relationship patients_to_risk_tiers
 	fromColumn: patients.risk_tier
 	toColumn: risk_tiers.tier
 
+relationship 5cb0df23-ae8a-47d8-ae2d-0c8f499bddf9
+	fromColumn: patients.'Prior Stays Band'
+	toColumn: 'Prior Stays Bands'.'Prior Stays'
+
+relationship 5f282960-35b0-45d3-8da6-e535493e8f63
+	fromColumn: patients.'Stay Band'
+	toColumn: 'Stay Bands'.'Length of Stay'
+
