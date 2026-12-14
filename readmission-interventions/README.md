@@ -64,7 +64,3 @@ The score ranks patients; it does not decide care. The data is from US hospitals
 
 - Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). *Diabetes 130-US Hospitals for Years 1999–2008* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J (CC BY 4.0)
 - Canadian Institute for Health Information. (2026). *All Patients Readmitted to Hospital* [Data table]. https://www.cihi.ca/en/indicators/all-patients-readmitted-to-hospital
-
-## Acknowledgements
-
-This case study applies what I learned in **CIND 840: Practical Approaches to Machine Learning** at **Toronto Metropolitan University, The Chang School of Continuing Education**. Thank you to Dr. Hadi Jahanshahi (instructor) and Garima Malik (teaching assistant). The Harbourview scenario, capacity analysis, Canadian benchmark, SQL layer and Power BI build are my own extension of that learning.
