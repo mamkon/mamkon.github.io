@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "With no extra staff, ranking the call list nearly doubles the readmissions the team reaches: 243 vs about 126 for 1,400 calls.",
+                    "value": "Ranking nearly doubles the readmissions reached (243 vs about 126 per 1,400 calls); a simple rule does almost as well (237).",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "15pt",

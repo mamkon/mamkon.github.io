@@ -39,7 +39,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "1. Pilot the top-10% call list for 90 days, calls within 48 hours.",
+                    "value": "1. Pilot a rule-ranked top-10% list for 90 days; model as challenger.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#1b2430"
@@ -72,7 +72,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The score ranks patients; clinicians decide care.",
+                    "value": "The list ranks patients; clinicians decide care.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#5a6575"

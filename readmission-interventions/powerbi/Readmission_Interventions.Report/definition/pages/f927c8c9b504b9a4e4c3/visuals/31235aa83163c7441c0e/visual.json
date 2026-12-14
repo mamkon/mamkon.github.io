@@ -54,7 +54,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Go / no-go on scale-up at day 90.",
+                    "value": "• Day 90: go/no-go; keep the model only if it beats the rule.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"

@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Who do we call first? Choose the team's capacity; every number below recalculates from the risk scores of 13,998 validation patients.",
+                    "value": "Who do we call first? Model scores on 13,998 validation patients; a simple rule reaches 237 vs the model's 243 at 10%.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#dce9f7"

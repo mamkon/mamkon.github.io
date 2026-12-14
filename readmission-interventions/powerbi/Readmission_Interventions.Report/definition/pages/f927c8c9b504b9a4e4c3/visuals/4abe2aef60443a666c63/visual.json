@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Load daily discharges and score them.",
+                    "value": "• Load daily discharges; rank by the rule and the model.",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#1b2430"

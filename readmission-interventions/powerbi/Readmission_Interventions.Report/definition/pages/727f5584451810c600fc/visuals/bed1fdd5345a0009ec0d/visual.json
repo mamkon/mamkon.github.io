@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The score separates risk, but modestly: fit for ranking follow-up calls, not for deciding care.",
+                    "value": "Modest signal: a simple rule matches it (237 vs 243 at 10%); use the model only as a challenger.",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "15pt",
