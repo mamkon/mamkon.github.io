@@ -4,7 +4,7 @@
 
 A hospital consulting case study. A care-transition team can call only about 10% of discharged patients with diabetes. Which patients should it call first?
 
-**[Read the case study](https://mamkon.github.io/readmission-interventions/)** · **[Open the notebook in Google Colab](https://colab.research.google.com/github/mamkon/mamkon.github.io/blob/main/readmission-interventions/notebook/readmission_interventions.ipynb)** · **[Power BI project](powerbi/)**
+**[Read the case study](https://mamkon.github.io/readmission-interventions/)** · **[Interactive dashboard](https://mamkon.github.io/readmission-interventions/dashboard/)** · **[Open the notebook in Google Colab](https://colab.research.google.com/github/mamkon/mamkon.github.io/blob/main/readmission-interventions/notebook/readmission_interventions.ipynb)** · **[Power BI project](powerbi/)**
 
 ![Case study overview: from patient records to a follow-up call list](readmission_interventions_pipeline.png)
 
@@ -57,6 +57,7 @@ CIHI reports a 9.7% national readmission rate for 2025–2026. In CIHI's data, m
 | Path | What it is |
 |---|---|
 | `index.html` | Written case study |
+| `dashboard/` | Interactive dashboard: call list explorer (model vs rule vs random), risk patterns, break-even calculator, pilot sample-size planner, Canadian benchmark |
 | `notebook/readmission_interventions.ipynb` | Full analysis in 12 sections; downloads both public data files and runs end to end |
 | `analysis/model_vs_rule.py` | Model vs simple hospital rules at the same 10% capacity, with a bootstrap check |
 | `sql/readmission_queries.sql` | 11 SQLite queries: KPIs, segments, medians, window-function call lists, CIHI rankings |

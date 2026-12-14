@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Who to Call First Dashboard | Readmission Call List Explorer</title>
+<meta name="description" content="Interactive dashboard: choose follow-up capacity and see how many 30-day readmissions a model ranking, a simple hospital rule and random calls reach. Plus break-even, pilot sample size and the Canadian benchmark.">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { background: #f4f6fa; }
+  .db { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .db h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .4rem 0 .6rem; }
+  .db h2 { font-size: 1.15rem; margin: 0 0 .6rem; }
+  .db .eyebrow { color: #005EB8; }
+  .db .meta { font-size: 12px; color: #5d6c7f; margin: 0; }
+  .db .text-link { color: #005EB8; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 14px; }
+  .tabs button { border: 1px solid #BFD6EE; background: #fff; color: #00407F; padding: 8px 14px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: #005EB8; color: #fff; border-color: #005EB8; }
+  .panel { background: #fff; border: 1px solid #e0e7ee; border-radius: 8px; padding: 18px; }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .control { background: #f2f7fd; border: 1px solid #d6e5f5; border-radius: 6px; padding: 10px 12px; }
+  .control label { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #102237; }
+  .control input[type=range] { width: 100%; accent-color: #005EB8; }
+  .control input[type=number] { width: 100%; padding: 6px; border: 1px solid #BFD6EE; border-radius: 4px; font: inherit; margin-top: 4px; }
+  .control small { font-size: 11px; color: #5d6c7f; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi { border: 1px solid #e0e7ee; border-top: 4px solid #005EB8; border-radius: 6px; padding: 12px 14px; background: #fff; }
+  .kpi.good { border-top-color: #00A878; }
+  .kpi.risk { border-top-color: #D64550; }
+  .kpi.warn { border-top-color: #F4A300; }
+  .kpi.grey { border-top-color: #8a96a3; }
+  .kpi strong { display: block; font-size: 1.7rem; line-height: 1.1; color: #102237; }
+  .kpi span { font-size: 11.5px; color: #5d6c7f; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chart-box { position: relative; height: 300px; }
+  .chart-box.tall { height: 360px; }
+  .note { font-size: 12px; color: #5d6c7f; margin-top: 10px; }
+  .callout { padding: 12px 14px; background: #f0f4f8; border-left: 4px solid #005EB8; border-radius: 4px; font-size: 13px; margin-top: 14px; }
+  table.simple { border-collapse: collapse; width: 100%; font-size: 13px; }
+  table.simple th, table.simple td { border-bottom: 1px solid #e0e7ee; padding: 8px; text-align: left; vertical-align: top; }
+  table.simple th { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #5d6c7f; }
+  table.simple td.n, table.simple th.n { text-align: right; white-space: nowrap; }
+  table.simple tr.hl { background: #e8f1fb; font-weight: 600; }
+  .heat td { text-align: center; font-weight: 600; border: 2px solid #fff; padding: 12px 6px; }
+  .key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3d4b5c; margin: 0 0 8px; }
+  .key i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="db">
+  <nav aria-label="Portfolio"><a class="text-link" href="../">← Back to the case study</a></nav>
+  <p class="eyebrow">Interactive dashboard · Hospital operations · Harbourview Community Hospital (fictional)</p>
+  <h1>Who to Call First?</h1>
+  <p class="meta">Mamkon Mercy Oyeleke · Data: UCI Diabetes 130-US Hospitals (CC BY 4.0) and CIHI · All patient figures are on 13,998 test patients the model never saw, unless marked.</p>
+
+  <div class="tabs" role="tablist" aria-label="Dashboard views">
+    <button role="tab" aria-selected="true" aria-controls="t-calls" id="b-calls">1 · Call List Explorer</button>
+    <button role="tab" aria-selected="false" aria-controls="t-risk" id="b-risk">2 · Who Is Most at Risk</button>
+    <button role="tab" aria-selected="false" aria-controls="t-worth" id="b-worth">3 · Is It Worth It?</button>
+    <button role="tab" aria-selected="false" aria-controls="t-pilot" id="b-pilot">4 · Pilot Planner</button>
+    <button role="tab" aria-selected="false" aria-controls="t-canada" id="b-canada">5 · Canadian Benchmark</button>
+  </div>
+
+  <!-- 1 Call list -->
+  <section class="panel" id="t-calls" role="tabpanel" aria-labelledby="b-calls">
+    <h2>How many future readmissions does each call list reach?</h2>
+    <div class="controls">
+      <div class="control">
+        <label for="cap">Follow-up capacity <span id="cap-v">10%</span></label>
+        <input type="range" id="cap" min="1" max="50" step="1" value="10">
+        <small>Share of discharged patients the team can call.</small>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><strong id="k-calls">—</strong><span>calls made</span></div>
+      <div class="kpi good"><strong id="k-model">—</strong><span>readmissions reached by the model ranking</span></div>
+      <div class="kpi"><strong id="k-rule">—</strong><span>reached by a simple sorting rule (no model)</span></div>
+      <div class="kpi grey"><strong id="k-random">—</strong><span>reached by random calls</span></div>
+      <div class="kpi warn"><strong id="k-gap">—</strong><span>model minus rule</span></div>
+    </div>
+    <p class="key"><span><i style="background:#005EB8"></i>Model ranking (SVM)</span><span><i style="background:#00A878"></i>Simple sorting rule</span><span><i style="background:#9AA5B1"></i>Random calls</span><span><i style="background:#D64550"></i>Your capacity</span></p>
+    <div class="chart-box tall"><canvas id="c-curve" aria-label="Readmissions reached as capacity grows, for the model, the simple rule and random calls" role="img"></canvas></div>
+    <div class="callout" id="calls-read">—</div>
+    <p class="note">Simple sorting rule: sort patients by prior inpatient stays, then discharge to a facility, then prior emergency visits; ties are broken at random, so its figures are expected values. Across 1,000 bootstrap resamples at 10% capacity, the model's edge over the rule ranged from about 21 fewer to 35 more readmissions.</p>
+  </section>
+
+  <!-- 2 Risk -->
+  <section class="panel" id="t-risk" role="tabpanel" aria-labelledby="b-risk" hidden>
+    <h2>Who is most at risk? (all 69,987 patients)</h2>
+    <p class="key"><span><i style="background:#D64550"></i>Above the 9.0% overall rate</span><span><i style="background:#9AA5B1"></i>At or below it</span></p>
+    <div class="grid2">
+      <div><h3>Prior inpatient stays</h3><div class="chart-box"><canvas id="c-prior" role="img" aria-label="Readmission rate by prior inpatient stays"></canvas></div></div>
+      <div><h3>Where patients go after discharge</h3><div class="chart-box"><canvas id="c-dis" role="img" aria-label="Readmission rate by discharge destination"></canvas></div></div>
+      <div><h3>Length of stay</h3><div class="chart-box"><canvas id="c-stay" role="img" aria-label="Readmission rate by length of stay"></canvas></div></div>
+      <div>
+        <h3>Risk compounds: prior stays × discharge</h3>
+        <table class="simple heat" id="heat" aria-label="Readmission rate by prior stays and discharge destination"></table>
+        <p class="note">Darker red = higher 30-day readmission rate. Gender makes almost no difference (<span id="g-f">—</span> for women, <span id="g-m">—</span> for men), so it is not used to rank patients.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Worth -->
+  <section class="panel" id="t-worth" role="tabpanel" aria-labelledby="b-worth" hidden>
+    <h2>Is it worth it? Try your own assumptions</h2>
+    <div class="controls">
+      <div class="control"><label for="w-cap">Follow-up capacity <span id="w-cap-v">10%</span></label><input type="range" id="w-cap" min="1" max="50" value="10"><small>Share of patients called.</small></div>
+      <div class="control"><label for="w-eff">Calls prevent <span id="w-eff-v">20%</span></label><input type="range" id="w-eff" min="5" max="40" value="20"><small>of the readmissions they reach. An assumption the pilot must measure.</small></div>
+      <div class="control"><label for="w-call">Cost per call ($)</label><input type="number" id="w-call" min="1" value="40"><small>Example value: replace with Harbourview's.</small></div>
+      <div class="control"><label for="w-readm">Cost per readmission ($)</label><input type="number" id="w-readm" min="1" value="10000"><small>Example value: replace with Harbourview's.</small></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi good"><strong id="w-prev">—</strong><span>readmissions prevented (ranked list)</span></div>
+      <div class="kpi grey"><strong id="w-prev-r">—</strong><span>prevented with random calls</span></div>
+      <div class="kpi"><strong id="w-be">—</strong><span>break-even: calls per readmission</span></div>
+      <div class="kpi" id="w-net-card"><strong id="w-net">—</strong><span>net saving (ranked list, example costs)</span></div>
+    </div>
+    <div class="callout" id="w-read">—</div>
+    <p class="note">Uses the model ranking; the simple rule gives almost the same result. The costs are placeholders for illustration, not Harbourview figures. Prevention is an estimate, not a result.</p>
+  </section>
+
+  <!-- 4 Pilot -->
+  <section class="panel" id="t-pilot" role="tabpanel" aria-labelledby="b-pilot" hidden>
+    <h2>How big must the pilot be?</h2>
+    <div class="controls">
+      <div class="control"><label for="p-base">Readmission rate in the called group <span id="p-base-v">17.4%</span></label><input type="range" id="p-base" min="8" max="30" step="0.2" value="17.4"><small>Top 10% on the test set: 17.4%.</small></div>
+      <div class="control"><label for="p-drop">Drop the pilot must detect <span id="p-drop-v">20%</span></label><input type="range" id="p-drop" min="10" max="40" value="20"><small>Relative reduction, fixed before the pilot starts.</small></div>
+      <div class="control"><label for="p-month">Top-10% patients per month <span id="p-month-v">150</span></label><input type="range" id="p-month" min="50" max="1000" step="10" value="150"><small>Depends on Harbourview's discharges.</small></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><strong id="p-n">—</strong><span>patients per group (80% power, 5% significance)</span></div>
+      <div class="kpi"><strong id="p-total">—</strong><span>patients in total</span></div>
+      <div class="kpi warn"><strong id="p-months">—</strong><span>months to enrol, plus 30 days of follow-up</span></div>
+    </div>
+    <table class="simple">
+      <thead><tr><th>Test</th><th>Question</th><th>Design</th><th>Changes care?</th></tr></thead>
+      <tbody>
+        <tr><td><b>A. Shadow test</b></td><td>Does the model beat the simple rule on Harbourview's own patients?</td><td>Score every discharge with both; after 30 days, count which top-10% list caught more readmissions</td><td>No</td></tr>
+        <tr><td><b>B. Randomised call test</b></td><td>Do follow-up calls prevent readmissions?</td><td>Among the top 10% on the rule's list, assign by chance: nurse call within 48 hours, or usual care</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Primary outcome: readmission to any hospital within 30 days. Success: at least the chosen drop, with its confidence interval reported. Results are also checked every month by gender, age band and neighbourhood income.</p>
+  </section>
+
+  <!-- 5 Canada -->
+  <section class="panel" id="t-canada" role="tabpanel" aria-labelledby="b-canada" hidden>
+    <h2>Canadian benchmark (CIHI, all patients, 2025–2026)</h2>
+    <p class="key"><span><i style="background:#D64550"></i>Above Canada's 9.7%</span><span><i style="background:#005EB8"></i>Province at or below it</span><span><i style="background:#9AA5B1"></i>Group at or below it</span></p>
+    <div class="kpis">
+      <div class="kpi risk"><strong id="ca-now">—</strong><span>Canada, 2025–2026</span></div>
+      <div class="kpi"><strong id="ca-then">—</strong><span>Canada, 2015–2016</span></div>
+      <div class="kpi warn"><strong id="ca-chg">—</strong><span>change (percentage points)</span></div>
+    </div>
+    <div class="grid2">
+      <div><h3>By province and territory</h3><div class="chart-box tall"><canvas id="c-prov" role="img" aria-label="Readmission rate by province and territory"></canvas></div></div>
+      <div><h3>Canada trend, fiscal years</h3><div class="chart-box tall"><canvas id="c-trend" role="img" aria-label="Canada readmission rate by fiscal year"></canvas></div></div>
+      <div><h3>By age group (crude rate)</h3><div class="chart-box"><canvas id="c-age" role="img" aria-label="Canada readmission rate by age group"></canvas></div></div>
+      <div><h3>By neighbourhood income</h3><div class="chart-box"><canvas id="c-inc" role="img" aria-label="Canada readmission rate by neighbourhood income"></canvas></div></div>
+      <div><h3>By gender (crude rate)</h3><div class="chart-box" style="height:200px"><canvas id="c-gen" role="img" aria-label="Canada readmission rate by gender"></canvas></div></div>
+      <div><h3>Urban vs rural or remote</h3><div class="chart-box" style="height:200px"><canvas id="c-urb" role="img" aria-label="Canada readmission rate, urban vs rural or remote"></canvas></div></div>
+    </div>
+    <p class="note">A benchmark, not a direct comparison: CIHI covers all Canadian hospital patients; this model covers US patients with diabetes, 1999–2008. Quebec is not included. Province and income rates are risk-adjusted; age and gender rates are crude. Source: <a class="text-link" href="https://www.cihi.ca/en/indicators/all-patients-readmitted-to-hospital">CIHI, All Patients Readmitted to Hospital</a>.</p>
+  </section>
+
+  <p class="note">This dashboard is for learning and demonstrating method. It is not a clinical tool. <a class="text-link" href="../">Read the case study</a> · <a class="text-link" href="https://github.com/mamkon/mamkon.github.io/tree/main/readmission-interventions">Code and Power BI project</a></p>
+</main>
+
+<script src="chart.umd.js"></script>
+<script>
+(async function () {
+  const D = await (await fetch('data.json')).json();
+  const BLUE = '#005EB8', GREEN = '#00A878', GREY = '#9AA5B1', RED = '#D64550', AMBER = '#F4A300';
+  const pct = (v, d = 1) => (v * 100).toFixed(d) + '%';
+  const int = v => Math.round(v).toLocaleString('en-CA');
+  const $ = id => document.getElementById(id);
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.color = '#3d4b5c';
+  const charts = {};
+
+  // tabs
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => { x.setAttribute('aria-selected', x === b); $(x.getAttribute('aria-controls')).hidden = x !== b; });
+    history.replaceState(null, '', '#' + b.id.slice(2));
+    draw(b.id.slice(2));
+  }));
+
+  const hbar = (id, labels, values, colors, max) => new Chart($(id), {
+    type: 'bar', data: { labels, datasets: [{ data: values, backgroundColor: colors, borderRadius: 4 }] },
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + c.raw.toFixed(1) + '%' } } },
+      scales: { x: { beginAtZero: true, max, ticks: { callback: v => v + '%' }, grid: { color: '#eef2f6' } }, y: { grid: { display: false } } } }
+  });
+  const vbar = (id, labels, values, colors) => new Chart($(id), {
+    type: 'bar', data: { labels, datasets: [{ data: values, backgroundColor: colors, borderRadius: 4 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + c.raw.toFixed(1) + '%' } } },
+      scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' }, grid: { color: '#eef2f6' } }, x: { grid: { display: false } } } }
+  });
+
+  // 1 call list
+  const cur = D.curve;
+  function updateCalls() {
+    const p = +$('cap').value, r = cur[p - 1];
+    $('cap-v').textContent = p + '%';
+    $('k-calls').textContent = int(r.calls);
+    $('k-model').textContent = int(r.model);
+    $('k-rule').textContent = int(r.rule);
+    $('k-random').textContent = int(r.random);
+    const gap = r.model - r.rule;
+    $('k-gap').textContent = (gap >= 0 ? '+' : '−') + int(Math.abs(gap));
+    const best = Math.max(r.model, r.rule);
+    $('calls-read').textContent = `With ${int(r.calls)} calls (${p}% of patients), a ranked list reaches about ${int(best)} future readmissions, ${(best / r.random).toFixed(2)} times the ${int(r.random)} reached by random calls. ` +
+      (Math.abs(gap) < 15 ? 'The model and the simple rule are within noise of each other here, so the cheaper, transparent rule is the sensible start.' :
+       gap > 0 ? 'The model is ahead here, but test it against the rule on local data before relying on it.' : 'The simple rule is ahead here.');
+    if (charts.curve) { charts.curve.data.datasets[3].data = [{ x: p, y: 0 }, { x: p, y: cur[49].model * 1.05 }]; charts.curve.update('none'); }
+  }
+  function drawCalls() {
+    if (charts.curve) return;
+    const xy = k => cur.map(r => ({ x: r.pct, y: r[k] }));
+    charts.curve = new Chart($('c-curve'), {
+      type: 'line',
+      data: { datasets: [
+        { label: 'Model ranking', data: xy('model'), borderColor: BLUE, backgroundColor: BLUE, pointRadius: 0, borderWidth: 2.5 },
+        { label: 'Simple rule', data: xy('rule'), borderColor: GREEN, backgroundColor: GREEN, pointRadius: 0, borderWidth: 2.5 },
+        { label: 'Random calls', data: xy('random'), borderColor: GREY, backgroundColor: GREY, pointRadius: 0, borderWidth: 2, borderDash: [5, 4] },
+        { label: 'Your capacity', data: [], borderColor: RED, pointRadius: 0, borderWidth: 1.5 } ] },
+      options: { maintainAspectRatio: false, parsing: false, interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        plugins: { legend: { display: false }, tooltip: { filter: i => i.datasetIndex < 3, callbacks: { title: i => i[0].raw.x + '% of patients called', label: c => ` ${c.dataset.label}: ${int(c.raw.y)} readmissions` } } },
+        scales: { x: { type: 'linear', min: 1, max: 50, title: { display: true, text: 'Share of patients called (%)' }, grid: { color: '#eef2f6' } },
+                  y: { beginAtZero: true, title: { display: true, text: 'Future readmissions reached' }, grid: { color: '#eef2f6' } } } }
+    });
+    updateCalls();
+  }
+  $('cap').addEventListener('input', updateCalls);
+
+  // 2 risk
+  function drawRisk() {
+    if (charts.prior) return;
+    const P = D.patterns, base = D.cohort.rate * 100;
+    const col = arr => arr.map(r => r.rate * 100 > base ? RED : GREY);
+    charts.prior = vbar('c-prior', P.prior.map(r => r.group), P.prior.map(r => r.rate * 100), col(P.prior));
+    charts.dis = hbar('c-dis', P.discharge.map(r => r.group), P.discharge.map(r => r.rate * 100), col(P.discharge));
+    charts.stay = vbar('c-stay', P.stay.map(r => r.group), P.stay.map(r => r.rate * 100), col(P.stay));
+    const order = ['0 stays', '1 stay', '2 stays', '3+ stays'], h = $('heat');
+    const hd = h.createTHead().insertRow(); ['Prior stays', 'Not sent to a facility', 'Sent to a facility'].forEach(t => { const th = document.createElement('th'); th.textContent = t; hd.appendChild(th); });
+    const tb = h.createTBody();
+    order.forEach(o => { const tr = tb.insertRow(); tr.insertCell().textContent = o;
+      ['Not facility', 'Facility'].forEach(dst => { const r = P.cross.find(x => x.prior === o && x.dest === dst); const c = tr.insertCell();
+        c.textContent = pct(r.rate); c.title = int(r.patients) + ' patients';
+        const a = Math.min(1, r.rate / 0.33); c.style.background = `rgba(214,69,80,${0.1 + a * 0.75})`; c.style.color = a > 0.55 ? '#fff' : '#102237'; }); });
+    const g = Object.fromEntries(P.gender.map(r => [r.group, r.rate]));
+    $('g-f').textContent = pct(g.Female); $('g-m').textContent = pct(g.Male);
+  }
+
+  // 3 worth
+  function updateWorth() {
+    const p = +$('w-cap').value, eff = +$('w-eff').value / 100, cc = +$('w-call').value || 0, cr = +$('w-readm').value || 0, r = cur[p - 1];
+    $('w-cap-v').textContent = p + '%'; $('w-eff-v').textContent = Math.round(eff * 100) + '%';
+    const prev = r.model * eff, prevR = r.random * eff, be = r.calls / prev, net = prev * cr - r.calls * cc;
+    $('w-prev').textContent = int(prev); $('w-prev-r').textContent = int(prevR);
+    $('w-be').textContent = be.toFixed(0);
+    $('w-net').textContent = (net < 0 ? '−$' : '$') + int(Math.abs(net));
+    $('w-net-card').className = 'kpi ' + (net >= 0 ? 'good' : 'risk');
+    $('w-read').textContent = `At ${p}% capacity, ${int(r.calls)} calls that prevent ${Math.round(eff * 100)}% of the readmissions they reach would avoid about ${int(prev)} readmissions, ${int(prev - prevR)} more than random calls. The programme pays for itself if one readmission costs more than about ${be.toFixed(0)} calls.`;
+  }
+  ['w-cap', 'w-eff', 'w-call', 'w-readm'].forEach(i => $(i).addEventListener('input', updateWorth));
+
+  // 4 pilot (two-proportion sample size, alpha 0.05 two-sided, power 0.80)
+  function updatePilot() {
+    const p1 = +$('p-base').value / 100, drop = +$('p-drop').value / 100, m = +$('p-month').value, p2 = p1 * (1 - drop);
+    $('p-base-v').textContent = (p1 * 100).toFixed(1) + '%'; $('p-drop-v').textContent = Math.round(drop * 100) + '%'; $('p-month-v').textContent = m;
+    const za = 1.959964, zb = 0.841621, pb = (p1 + p2) / 2;
+    const n = Math.ceil(Math.pow(za * Math.sqrt(2 * pb * (1 - pb)) + zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2) / Math.pow(p1 - p2, 2));
+    $('p-n').textContent = int(n); $('p-total').textContent = int(2 * n); $('p-months').textContent = (2 * n / m).toFixed(1);
+  }
+  ['p-base', 'p-drop', 'p-month'].forEach(i => $(i).addEventListener('input', updatePilot));
+
+  // 5 canada
+  function drawCanada() {
+    if (charts.prov) return;
+    const C = D.cihi, tr = C.trend.slice().sort((a, b) => a.year_end - b.year_end), now = tr[tr.length - 1], then = tr[0];
+    $('ca-now').textContent = (+now.rate).toFixed(1) + '%'; $('ca-then').textContent = (+then.rate).toFixed(1) + '%';
+    $('ca-chg').textContent = '+' + (now.rate - then.rate).toFixed(1);
+    const pv = C.province.slice().sort((a, b) => b.rate - a.rate);
+    charts.prov = hbar('c-prov', pv.map(r => r.province), pv.map(r => +r.rate), pv.map(r => +r.rate > +now.rate ? RED : BLUE));
+    charts.trend = new Chart($('c-trend'), { type: 'line', data: { labels: tr.map(r => r.year), datasets: [{ data: tr.map(r => +r.rate), borderColor: BLUE, backgroundColor: BLUE, pointRadius: 3, borderWidth: 2.5 }] },
+      options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + c.raw.toFixed(1) + '%' } } },
+        scales: { y: { ticks: { callback: v => v.toFixed(1) + '%' }, grid: { color: '#eef2f6' } }, x: { grid: { display: false }, ticks: { maxRotation: 45 } } } } });
+    const dim = (name, order) => { let r = C.breakdown.filter(x => x.dimension === name); if (order) r.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)); return r; };
+    const ageOrder = ['85+', '65 to 84', '45 to 64', '18 to 44', '15 to 17', '10 to 14', '5 to 9', '0 to 4'];
+    const cmp = r => r.map(x => +x.rate > +now.rate ? RED : GREY);
+    const a = dim('Age group', ageOrder), i = dim('Neighbourhood income quintile'), g = dim('Recorded sex or gender'), u = dim('Urban versus rural/remote');
+    charts.age = hbar('c-age', a.map(r => r.group), a.map(r => +r.rate), cmp(a));
+    charts.inc = hbar('c-inc', i.map(r => r.group), i.map(r => +r.rate), cmp(i));
+    charts.gen = hbar('c-gen', g.map(r => r.group), g.map(r => +r.rate), cmp(g));
+    charts.urb = hbar('c-urb', u.map(r => r.group), u.map(r => +r.rate), cmp(u));
+  }
+
+  const drawers = { calls: drawCalls, risk: drawRisk, worth: updateWorth, pilot: updatePilot, canada: drawCanada };
+  function draw(k) { drawers[k] && drawers[k](); }
+  const start = (location.hash || '#calls').slice(1);
+  const btn = $('b-' + start);
+  if (btn && start !== 'calls') btn.click(); else draw('calls');
+})();
+</script>
+</body>
+</html>
