@@ -29,7 +29,7 @@
               "queryRef": "cihi_breakdown.group",
               "nativeQueryRef": "group",
               "active": true,
-              "displayName": "Gender"
+              "displayName": "Neighbourhood income"
             }
           ]
         },
@@ -218,7 +218,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'By Gender (Crude Rate, %)'"
+                  "Value": "'By Neighbourhood Income (Rate, %)'"
                 }
               }
             },
@@ -389,7 +389,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Recorded sex or gender'"
+                          "Value": "'Neighbourhood income quintile'"
                         }
                       }
                     ]
