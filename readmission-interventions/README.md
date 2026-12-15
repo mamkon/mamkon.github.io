@@ -8,6 +8,20 @@ A hospital consulting case study. A care-transition team can call only about 10%
 
 ![Case study overview: from patient records to a follow-up call list](readmission_interventions_pipeline.png)
 
+## Background
+
+Every hospital leader has seen it happen. A patient is discharged, something goes wrong in the weeks that follow, and they return to hospital. For the patient, it means another disruption to recovery. For the healthcare system, it means additional pressure on already limited beds, staff, and resources.
+
+Follow-up calls after discharge can help, but no organisation has unlimited time. When hundreds of patients leave the hospital each month, the challenge is not whether to follow up. The challenge is deciding **who to call first**.
+
+That question became the focus of this project.
+
+Using a public dataset of 69,987 patients with diabetes, I explored how predictive analytics could help identify patients at higher risk of 30-day readmission. The goal was not to replace clinical judgement, but to support better decisions about where limited follow-up resources might have the greatest impact.
+
+In Canada, 9.7% of hospital patients were readmitted within 30 days in 2025–2026, the highest rate since CIHI (Canadian Institute for Health Information) began reporting it in 2015–2016 ([CIHI](https://www.cihi.ca/en/indicators/all-patients-readmitted-to-hospital)). At the same time, diabetes has grown into a major global health concern, with the number of adults living with diabetes rising from about 200 million in 1990 to more than 800 million in 2022 ([WHO, 2024](https://www.who.int/news/item/13-11-2024-urgent-action-needed-as-global-diabetes-cases-increase-four-fold-over-past-decades); [WHO fact sheet](https://www.who.int/news-room/fact-sheets/detail/diabetes)).
+
+**If only 10% of patients can be contacted after discharge, can data help identify the 10% most likely to need support?**
+
 ## The decision
 
 Harbourview Community Hospital (fictional) sees about 9 in 100 patients with diabetes return within 30 days. Leadership asked: if the team can make about 1,400 calls for every 14,000 discharges, which 1,400 patients should they call first?
