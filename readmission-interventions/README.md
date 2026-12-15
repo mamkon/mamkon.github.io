@@ -10,17 +10,15 @@ A hospital consulting case study. A care-transition team can call only about 10%
 
 ## Background
 
-Every hospital leader has seen it happen. A patient is discharged, something goes wrong in the weeks that follow, and they return to hospital. For the patient, it means another disruption to recovery. For the healthcare system, it means additional pressure on already limited beds, staff, and resources.
+Every day, hospitals discharge patients expecting them to continue recovering at home. Yet some return within weeks, placing further pressure on stretched healthcare resources. Follow-up support may help, but care-transition teams cannot contact every patient after discharge. In Canada, 9.7% of hospital patients were readmitted within 30 days in 2025–2026, the highest rate since CIHI began reporting it in 2015–2016 ([CIHI](https://www.cihi.ca/en/indicators/all-patients-readmitted-to-hospital)).
 
-Follow-up calls after discharge can help, but no organisation has unlimited time. When hundreds of patients leave the hospital each month, the challenge is not whether to follow up. The challenge is deciding **who to call first**.
+> **If only a small proportion of patients can receive follow-up support, which patients should be prioritised first?**
 
-That question became the focus of this project.
+**Business scenario:** Harbourview Community Hospital (fictional) wants to improve post-discharge follow-up for patients with diabetes. Its team can contact only about 10% of discharged patients.
 
-Using a public dataset of 69,987 patients with diabetes, I explored how predictive analytics could help identify patients at higher risk of 30-day readmission. The goal was not to replace clinical judgement, but to support better decisions about where limited follow-up resources might have the greatest impact.
+**Business problem:** the challenge is not simply predicting readmission; it is allocating a limited number of calls for the greatest impact, while clinical teams remain responsible for all care decisions.
 
-In Canada, 9.7% of hospital patients were readmitted within 30 days in 2025–2026, the highest rate since CIHI (Canadian Institute for Health Information) began reporting it in 2015–2016 ([CIHI](https://www.cihi.ca/en/indicators/all-patients-readmitted-to-hospital)). At the same time, diabetes has grown into a major global health concern, with the number of adults living with diabetes rising from about 200 million in 1990 to more than 800 million in 2022 ([WHO, 2024](https://www.who.int/news/item/13-11-2024-urgent-action-needed-as-global-diabetes-cases-increase-four-fold-over-past-decades); [WHO fact sheet](https://www.who.int/news-room/fact-sheets/detail/diabetes)).
-
-**If only 10% of patients can be contacted after discharge, can data help identify the 10% most likely to need support?**
+**Success criteria:** identify higher-risk groups; reach more future readmissions than random selection with the same calls; show whether a model is needed or a simpler rule does as well; give leadership actionable insights; and lay the foundation for a properly designed pilot.
 
 ## The decision
 

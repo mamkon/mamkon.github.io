@@ -70,12 +70,11 @@
   <h1>Who to Call First?</h1>
   <p class="meta">Mamkon Mercy Oyeleke · Data Analytics &amp; Business Intelligence Consultant</p>
 
-  <p>Every hospital leader has seen it happen. A patient is discharged, something goes wrong in the weeks that follow, and they return to hospital. For the patient, it means another disruption to recovery. For the healthcare system, it means additional pressure on already limited beds, staff, and resources.</p>
-  <p>Follow-up calls after discharge can help, but no organisation has unlimited time. When hundreds of patients leave the hospital each month, the challenge is not whether to follow up. The challenge is deciding <strong>who to call first</strong>.</p>
-  <p>That question became the focus of this project.</p>
-  <p>Using a public dataset of 69,987 patients with diabetes, I explored how predictive analytics could help identify patients at higher risk of 30-day readmission. The goal was not to replace clinical judgement, but to support better decisions about where limited follow-up resources might have the greatest impact.</p>
-  <p>In Canada, 9.7% of hospital patients were readmitted within 30 days in 2025–2026, the highest rate since CIHI (Canadian Institute for Health Information) began reporting it in 2015–2016 (<a class="text-link" href="https://www.cihi.ca/en/indicators/all-patients-readmitted-to-hospital" target="_blank" rel="noopener noreferrer">CIHI</a>). At the same time, diabetes has grown into a major global health concern, with the number of adults living with diabetes rising from about 200 million in 1990 to more than 800 million in 2022 (<a class="text-link" href="https://www.who.int/news/item/13-11-2024-urgent-action-needed-as-global-diabetes-cases-increase-four-fold-over-past-decades" target="_blank" rel="noopener noreferrer">WHO, 2024</a>; <a class="text-link" href="https://www.who.int/news-room/fact-sheets/detail/diabetes" target="_blank" rel="noopener noreferrer">WHO fact sheet</a>).</p>
-  <p class="bottom-line" style="font-size:1.1rem"><strong>If only 10% of patients can be contacted after discharge, can data help identify the 10% most likely to need support?</strong></p>
+  <p>Every day, hospitals discharge patients expecting them to continue recovering at home. Yet some patients return within weeks, requiring additional treatment and placing further pressure on already stretched healthcare resources. While follow-up support may help some patients avoid returning to hospital, care-transition teams often have limited capacity and cannot contact every patient after discharge.</p>
+  <p>In Canada, 9.7% of hospital patients were readmitted within 30 days in 2025–2026, the highest rate since CIHI (Canadian Institute for Health Information) began reporting it in 2015–2016 (<a class="text-link" href="https://www.cihi.ca/en/indicators/all-patients-readmitted-to-hospital" target="_blank" rel="noopener noreferrer">CIHI</a>). At the same time, the number of adults living with diabetes worldwide has risen from about 200 million in 1990 to more than 800 million in 2022 (<a class="text-link" href="https://www.who.int/news/item/13-11-2024-urgent-action-needed-as-global-diabetes-cases-increase-four-fold-over-past-decades" target="_blank" rel="noopener noreferrer">WHO, 2024</a>).</p>
+  <p>As I explored this challenge, one question stood out:</p>
+  <p class="bottom-line" style="font-size:1.1rem"><strong>If only a small proportion of patients can receive follow-up support, which patients should be prioritised first?</strong></p>
+  <p>To investigate this question, I analysed 69,987 patient records from the UCI Diabetes 130-US Hospitals dataset and developed a healthcare analytics solution that combines SQL, Python, machine learning and Power BI to support post-discharge intervention planning.</p>
 
   <div class="actions">
     <a class="button" href="https://colab.research.google.com/github/mamkon/mamkon.github.io/blob/main/readmission-interventions/notebook/readmission_interventions.ipynb" target="_blank" rel="noopener noreferrer">Open the notebook in Google Colab ↗</a>
@@ -98,8 +97,21 @@
   </figure>
 
   <h2>1. The Scenario and the Decision</h2>
-  <p>Harbourview Community Hospital, a fictional organisation used for this case study, sees about 9 in 100 patients with diabetes return within 30 days. Its care-transition team has a fixed number of nurse hours and can call only about 10% of discharged patients. Today, the patients who get a call are chosen by habit and availability, not by risk.</p>
-  <p><strong>Leadership's question:</strong> if the team can make about 1,400 calls for every 14,000 discharges, which 1,400 patients should they call first?</p>
+  <h3>Business Scenario</h3>
+  <p>For this case study, I use Harbourview Community Hospital, a fictional organisation, as the healthcare organisation seeking to improve its post-discharge follow-up process for patients with diabetes.</p>
+  <p>Hospital leaders are concerned about patients returning within 30 days of discharge. Beyond the impact on patient outcomes, unplanned readmissions place additional demand on hospital resources, care-transition teams and operational budgets. The care-transition team believes timely follow-up may help, but staffing and resource constraints mean it can contact only a limited number of patients after they leave the hospital.</p>
+  <p><strong>Leadership's question:</strong> if only 10% of discharged patients can receive follow-up support, which patients should be contacted first?</p>
+  <h3>The Business Problem</h3>
+  <p>The challenge is not simply predicting which patients may be readmitted. The real challenge is determining how a limited number of follow-up calls can be allocated to achieve the greatest impact. Without a structured approach, follow-up may rely on judgement, manual review or availability rather than patient risk, so the patients who may benefit most are not always prioritised. Leadership needs a data-driven approach that identifies patients at greater risk while clinical teams remain responsible for all care decisions.</p>
+  <h3>Project Goal and Success Criteria</h3>
+  <p>The goal is to explore whether predictive analytics can help prioritise limited follow-up resources more effectively. The prioritisation strategy succeeds if it can:</p>
+  <ul>
+    <li>Identify higher-risk patient groups.</li>
+    <li>Reach more future readmissions than random selection, with the same number of calls.</li>
+    <li>Show whether a model is needed, or whether a simpler, transparent rule does as well.</li>
+    <li>Generate actionable insights for hospital leadership.</li>
+    <li>Provide a foundation for evaluating targeted intervention programmes in a properly designed pilot.</li>
+  </ul>
   <div class="table-wrap"><table>
     <thead><tr><th>Stakeholder</th><th>What they need from this decision</th></tr></thead>
     <tbody>
