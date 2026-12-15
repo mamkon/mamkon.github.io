@@ -91,6 +91,20 @@
 
   <p class="bottom-line"><strong>Bottom line:</strong> when the team can call only 10% of discharged patients, a risk-ranked list nearly doubles the future readmissions reached: 243 with the model and 237 with a simple sorting rule, against about 126 for random calls. The value comes from <em>prioritising</em>, not from machine learning. I recommend a <strong>two-part pilot</strong>: a no-cost shadow test that scores every discharge with both the rule and the model to see which catches more readmissions, and a randomised test in which the top 10% on the rule's list are assigned by chance to a follow-up call within 48 hours or usual care. Success is fixed in advance: at least 20% fewer readmissions to any hospital, with about 1,700 patients per group. The list ranks patients. Clinicians decide care.</p>
 
+  <div class="try-it" id="try-it-yourself" style="margin:24px 0;padding:18px 20px;border:1px solid #cfd8e3;border-radius:8px;background:#fbfcfe">
+    <h2 style="margin-top:0;font-size:1.25rem">Try It Yourself</h2>
+    <p style="margin:0 0 10px"><strong>About 45 minutes · Some Python helpful · Nothing to install.</strong> The notebook downloads the public data for you and runs in Google Colab (Colaboratory), Google's free online notebook.</p>
+    <ol style="margin:0 0 12px;padding-left:22px">
+      <li><a href="https://colab.research.google.com/github/mamkon/mamkon.github.io/blob/main/readmission-interventions/notebook/readmission_interventions.ipynb" target="_blank" rel="noopener noreferrer">Open the notebook in Google Colab ↗</a>, then choose <em>Runtime → Run all</em>.</li>
+      <li><strong>Checkpoint:</strong> the overall 30-day readmission rate should come out at <strong>8.98%</strong>.</li>
+      <li>Scroll to <em>Does the Model Beat a Simple Hospital Rule?</em> <strong>Checkpoint:</strong> with 1,400 calls, the rule reaches <strong>237</strong> readmissions and the model <strong>243</strong>.</li>
+      <li><strong>Your turn:</strong> in that cell, change <code>round(0.10 * len(t))</code> to <code>round(0.05 * len(t))</code> (call only 5% of patients) and run it again. Which wins now, the rule or the model?</li>
+      <li><strong>Challenge:</strong> write your own rule using other columns, such as age or length of stay. Can you beat 237?</li>
+    </ol>
+    <p style="margin:0 0 8px"><strong>The lesson to keep:</strong> before you trust a model, test it against the simplest rule a team could use tomorrow.</p>
+    <p style="margin:0">Stuck, or want guidance applying this to your own data? Email <a href="mailto:contact@davaya.ca">contact@davaya.ca</a>.</p>
+  </div>
+
   <figure>
     <img src="readmission_interventions_pipeline.png" alt="Decision flow from data to action: UCI Diabetes 130-US Hospitals (101,766 encounters) cleaned to 69,987 patients; 33 variables become 123 features; 13,998 patients locked for validation; scaling, SMOTE inside training folds and a support vector machine with 10-fold cross-validation; validation ROC-AUC 0.635, PR-AUC 0.144, recall 19.3% in the top 10%; the top 10% (1,400 patients) reaches 243 future readmissions vs about 126 at random, 1.93 times better, and a simple sorting rule reaches 237; a pilot with a shadow test and a randomised call test comes before scaling." width="3200" height="4342" loading="lazy">
     <figcaption>Case study overview: from patient records to a follow-up call list.</figcaption>
