@@ -3,9 +3,9 @@
   "name": "9504b6e9a916ae5a232c",
   "position": {
     "x": 20,
-    "y": 586,
+    "y": 526,
     "z": 13000,
-    "height": 98,
+    "height": 164,
     "width": 820,
     "tabOrder": 13000
   },
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "risk_groups"
+                      "Entity": "dim_risk_group"
                     }
                   },
                   "Property": "risk_group"
                 }
               },
-              "queryRef": "risk_groups.risk_group",
+              "queryRef": "dim_risk_group.risk_group",
               "nativeQueryRef": "risk_group",
               "displayName": "Risk group"
             },
@@ -35,14 +35,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "risk_groups"
+                      "Entity": "dim_risk_group"
                     }
                   },
-                  "Property": "rule"
+                  "Property": "selection_rule"
                 }
               },
-              "queryRef": "risk_groups.rule",
-              "nativeQueryRef": "rule",
+              "queryRef": "dim_risk_group.selection_rule",
+              "nativeQueryRef": "selection_rule",
               "displayName": "Rule"
             },
             {
@@ -50,14 +50,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "risk_groups"
+                      "Entity": "dim_risk_group"
                     }
                   },
-                  "Property": "action"
+                  "Property": "recommended_action"
                 }
               },
-              "queryRef": "risk_groups.action",
-              "nativeQueryRef": "action",
+              "queryRef": "dim_risk_group.recommended_action",
+              "nativeQueryRef": "recommended_action",
               "displayName": "Action"
             }
           ]
@@ -70,7 +70,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "risk_groups"
+                    "Entity": "dim_risk_group"
                   }
                 },
                 "Property": "risk_group"
@@ -144,6 +144,19 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -260,6 +273,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

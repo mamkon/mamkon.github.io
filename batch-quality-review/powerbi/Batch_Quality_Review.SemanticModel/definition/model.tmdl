@@ -2,29 +2,30 @@ model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: en-CA
-	valueFilterBehavior: independent
 	dataAccessOptions
 		legacyRedirects
 		returnErrorValuesAsNull
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["batches", "model_comparison", "review_queue", "predictions", "models", "capacity_curve", "feature_importance", "correlations", "quality_profile"]
+annotation PBI_QueryOrder = ["DataFolder", "dim_product_type", "dim_quality_category", "dim_risk_group", "dim_model", "fact_batch", "fact_prediction", "fact_review_queue", "fact_cv_fold", "capacity_curve", "model_scorecard", "correlations", "feature_importance", "quality_profile"]
 
 annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
 
-ref table batches
-ref table model_comparison
-ref table review_queue
-ref table predictions
-ref table models
+ref table dim_product_type
+ref table dim_quality_category
+ref table dim_risk_group
+ref table dim_model
+ref table fact_batch
+ref table fact_prediction
+ref table fact_review_queue
+ref table fact_cv_fold
 ref table capacity_curve
-ref table feature_importance
+ref table model_scorecard
 ref table correlations
+ref table feature_importance
 ref table quality_profile
-ref table quality_categories
-ref table predicted_categories
-ref table risk_groups
+ref table dim_predicted_category
 ref table _Measures
 ref table 'Review Capacity %'
 ref table 'Shipped Defect Cost'

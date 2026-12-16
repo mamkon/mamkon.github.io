@@ -1,0 +1,72 @@
+/// Fact: one row per held-out batch per model (5,200). Grain = batch x model.
+table fact_prediction
+	lineageTag: c3971ca5-273c-9aee-bbbb-de9d56af8005
+
+	column batch_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: aa91b3a4-8dde-cfe2-543a-0bf3a6a3690a
+		summarizeBy: none
+		sourceColumn: batch_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_key
+		dataType: string
+		isHidden
+		lineageTag: 5d1df436-674a-4e3b-da52-80164852d593
+		summarizeBy: none
+		sourceColumn: model_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_quality_category_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9b1eed4c-1108-cc50-ff6c-654d1407b487
+		summarizeBy: none
+		sourceColumn: actual_quality_category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_quality_category_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a5ae5829-afa9-f6c6-6f16-8749c087ae2b
+		summarizeBy: none
+		sourceColumn: predicted_quality_category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column prob_low
+		dataType: double
+		formatString: 0.000
+		lineageTag: 89436e3b-4e3d-de27-142e-a961473c1c1e
+		summarizeBy: sum
+		sourceColumn: prob_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_correct
+		dataType: int64
+		formatString: 0
+		lineageTag: 58acc367-8d7e-961d-7ed5-dea785017e57
+		summarizeBy: sum
+		sourceColumn: is_correct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_prediction = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(DataFolder & "fact_prediction.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"batch_key", Int64.Type}, {"model_key", type text}, {"actual_quality_category_key", Int64.Type}, {"predicted_quality_category_key", Int64.Type}, {"prob_low", type number}, {"is_correct", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

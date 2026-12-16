@@ -1,0 +1,62 @@
+/// Dimension: Low / Standard / High Quality with score range and the release rule. Sorted by sort_order.
+table dim_quality_category
+	lineageTag: 59cb5307-530f-032e-6842-8d7a810a4aa4
+
+	column quality_category_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 94401f17-395b-8881-15d3-4f4f55beecb9
+		summarizeBy: none
+		sourceColumn: quality_category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column quality_category
+		dataType: string
+		lineageTag: c4f8edc7-fcca-3d29-b776-cdf484219204
+		summarizeBy: none
+		sourceColumn: quality_category
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_range
+		dataType: string
+		lineageTag: 98e7b715-85b5-f72e-2c66-63d49141ecb2
+		summarizeBy: none
+		sourceColumn: score_range
+
+		annotation SummarizationSetBy = Automatic
+
+	column passes_release
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 45eee499-cb7d-e226-119a-68edad7be355
+		summarizeBy: sum
+		sourceColumn: passes_release
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 7531a316-8d8a-d456-e0bf-480751503414
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_quality_category = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(DataFolder & "dim_quality_category.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"quality_category_key", Int64.Type}, {"quality_category", type text}, {"score_range", type text}, {"passes_release", Int64.Type}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

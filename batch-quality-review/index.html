@@ -57,6 +57,7 @@
   .bq .pill.h { background: #6C263E; color: #fff; } .bq .pill.m { background: #F6D3D9; color: #4E1A2C; } .bq .pill.l { background: #DCEBDF; color: #22482B; }
   .bq .credit { padding: 16px 18px; border: 1px solid #EBD0D9; border-radius: 10px; background: #FBF7F8; }
   @media (max-width: 760px) { .bq .two { grid-template-columns: 1fr; } .bq .scqa { grid-template-columns: 1fr; } }
+.pbi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.pbi-grid figure{margin:0}.pbi-grid img{width:100%;border:1px solid #e6d9dc;border-radius:8px}.pbi-grid figcaption{font-size:.85rem;color:#6C263E;margin-top:4px}
 </style>
 </head>
 <body>
@@ -159,6 +160,18 @@
     <li><strong>Monitor volatile acidity and alcohol</strong> as early-warning signals.</li>
   </ol>
 
+  <h2>The Power BI Report</h2>
+  <p>Six pages built in Power BI Desktop on a star schema (8 relationships, 46 measures). Why each item is a measure, a column or a table: <a href="https://github.com/mamkon/mamkon.github.io/blob/main/batch-quality-review/docs/DAX_Design_Decisions.md">DAX design decisions</a>.</p>
+  <div class="pbi-grid">
+    <figure><img src="images/powerbi/page-1-executive-overview.png" alt="Power BI Executive Overview page: 6,497 batches, average score 5.82, 246 low-quality batches, pass rate 96.2%" loading="lazy"><figcaption>1 · Executive Overview</figcaption></figure>
+    <figure><img src="images/powerbi/page-2-what-drives-quality.png" alt="Power BI page showing correlations and low-quality rate by alcohol band" loading="lazy"><figcaption>2 · What Drives Quality?</figcaption></figure>
+    <figure><img src="images/powerbi/page-3-risk-segmentation.png" alt="Power BI Risk Segmentation page: High Risk group has a 17.7% low-quality rate" loading="lazy"><figcaption>3 · Risk Segmentation</figcaption></figure>
+    <figure><img src="images/powerbi/page-4-quality-intelligence.png" alt="Power BI Quality Intelligence page with High Quality benchmarks" loading="lazy"><figcaption>4 · Quality Intelligence</figcaption></figure>
+    <figure><img src="images/powerbi/page-5-predictive-analytics.png" alt="Power BI Predictive Analytics page with model scorecard and confusion matrix" loading="lazy"><figcaption>5 · Predictive Analytics</figcaption></figure>
+    <figure><img src="images/powerbi/page-6-decision-support.png" alt="Power BI Decision Support page with capacity and cost sliders" loading="lazy"><figcaption>6 · Decision Support</figcaption></figure>
+    <figure><img src="images/powerbi/model-view-star-schema.png" alt="Power BI model view showing the star schema relationships" loading="lazy"><figcaption>Model view · star schema</figcaption></figure>
+  </div>
+
   <h2>How it was built</h2>
   <figure>
     <img src="images/batch_quality_workflow.png" alt="Pipeline from data preparation through descriptive, diagnostic, predictive and prescriptive analytics to a verified SQL layer and a six-page Power BI solution." loading="lazy">
@@ -166,7 +179,7 @@
   </figure>
   <div class="two">
     <div><h3>Python (Google Colab)</h3><p>Data validation, hypothesis tests, correlations, four models with 10-fold cross-validation, ROC and precision-recall curves, risk segmentation and the capacity curve. Loads straight from UCI, so anyone can rerun it.</p></div>
-    <div><h3>SQL (SQLite)</h3><p>A star schema with four fact tables and four dimensions, 13 documented queries (validation, distribution, key factors, risk segmentation, top-quality benchmarks, review queue with window functions) and 29 of 29 checks matching Python. Run locally, scripts on GitHub.</p></div>
+    <div><h3>SQL (T-SQL, SQL Server / Azure SQL)</h3><p>Staging, warehouse and reporting schemas: a star schema with four facts and four dimensions, a stored procedure ETL with data-quality gates and an audit log, reporting views, and 13 documented analysis queries. Logic tested against the Python results (18 of 18 checks); scripts on GitHub.</p></div>
     <div><h3>Power BI</h3><p>A six-page solution (Executive Overview, What Drives Quality?, Risk Segmentation, Quality Intelligence, Predictive Analytics, Decision Support) with Power Query steps, a theme and explained DAX measures, built in Power BI Desktop and shared as a project on GitHub.</p></div>
     <div><h3>Browser dashboard</h3><p>The same six pages in Chart.js with capacity and cost sliders, so stakeholders can explore the findings without Power BI.</p></div>
   </div>
@@ -182,7 +195,7 @@
   <div class="credit"><strong>Learning foundation.</strong> This case study builds on my studies at Toronto Metropolitan University's Chang School of Continuing Education, in Data Analytics: Advanced Methods with Dr. Ceni Babaoglu and teaching assistant Sazia Afreen.</div>
 
   <h2>Tools and sources</h2>
-  <p>Python (pandas, scikit-learn, SciPy, seaborn) · Google Colab · SQLite · Power BI, Power Query and DAX · Chart.js</p>
+  <p>Python (pandas, scikit-learn, SciPy, seaborn) · Google Colab · T-SQL (SQL Server) · Power BI, Power Query and DAX · Chart.js</p>
   <p class="meta">Data: Cortez, P., Cerdeira, A., Almeida, F., Matos, T., &amp; Reis, J. (2009). Modeling wine preferences by data mining from physicochemical properties. <em>Decision Support Systems, 47</em>(4), 547–553. UCI Machine Learning Repository, CC BY 4.0. Quinta do Minho is fictional; nothing here describes a real company.</p>
 </main>
 </body>

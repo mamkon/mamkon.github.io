@@ -48,8 +48,8 @@ batch-quality-review/
 ├── index.html                  Case study page
 ├── dashboard/                  Six-page browser dashboard (Chart.js)
 ├── python/                     batch_quality_review.ipynb (runs in Google Colab, loads data from UCI)
-├── sql/                        schema.sql · queries.sql (13 documented queries) · load_and_verify.py
-├── powerbi/                    theme_batch_quality.json · DAX_Measures.dax · README.md (Power Query + 6 pages)
+├── sql/                        T-SQL: 01 schemas & tables · 02 staging load · 03 ETL procedure · 04 reporting views · 05 analysis queries · tests/
+├── powerbi/                    Batch_Quality_Review.pbip (star schema, 46 measures, 6 pages) · DAX_Measures.dax · theme · data/
 ├── data/                       Notebook exports used by SQL and Power BI
 ├── docs/                       executive_summary.md · data_dictionary.md
 └── images/                     Workflow diagram, social preview
@@ -57,8 +57,10 @@ batch-quality-review/
 
 ## Reproduce
 1. Run `python/batch_quality_review.ipynb` (Colab or local: pandas, scikit-learn, scipy, seaborn). It writes `data/`.
-2. `python sql/load_and_verify.py` builds `sql/batch_quality.db` and checks SQL against Python (29 of 29 pass).
-3. Build the Power BI report from `powerbi/README.md`.
+2. Run `sql/01`→`05` on SQL Server or Azure SQL (see `sql/README.md`). `python sql/tests/test_tsql_logic.py` checks the SQL logic against the Python results (18 of 18 pass).
+3. Open `powerbi/Batch_Quality_Review.pbip` in Power BI Desktop (see `powerbi/README.md`). Design choices: `docs/DAX_Design_Decisions.md`.
+
+![Power BI Executive Overview](images/powerbi/page-1-executive-overview.png)
 
 ## Limitations
 - 49 low-quality batches in the test set; each moves recall by about 2 points.

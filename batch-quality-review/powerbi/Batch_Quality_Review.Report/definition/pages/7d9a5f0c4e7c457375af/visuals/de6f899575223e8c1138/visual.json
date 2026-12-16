@@ -6,7 +6,7 @@
     "y": 198,
     "z": 8000,
     "height": 400,
-    "width": 500,
+    "width": 400,
     "tabOrder": 8000
   },
   "visual": {
@@ -262,6 +262,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

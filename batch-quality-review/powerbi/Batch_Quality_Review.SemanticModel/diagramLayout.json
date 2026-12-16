@@ -1,0 +1,243 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 60,
+            "y": 40
+          },
+          "nodeIndex": "dim_product_type",
+          "nodeLineageTag": "f79b1873-b556-9255-fdee-3592586c239b",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 360,
+            "y": 40
+          },
+          "nodeIndex": "dim_quality_category",
+          "nodeLineageTag": "59cb5307-530f-032e-6842-8d7a810a4aa4",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 660,
+            "y": 40
+          },
+          "nodeIndex": "dim_risk_group",
+          "nodeLineageTag": "7b0da5c1-9771-6666-8b1e-371a415defab",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 960,
+            "y": 40
+          },
+          "nodeIndex": "dim_model",
+          "nodeLineageTag": "51320241-b247-b280-0031-9dd47e48ea38",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 210,
+            "y": 330
+          },
+          "nodeIndex": "fact_batch",
+          "nodeLineageTag": "ad6d9113-b0c0-d417-2f40-f860227da53c",
+          "size": {
+            "height": 280,
+            "width": 240
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 560,
+            "y": 330
+          },
+          "nodeIndex": "fact_review_queue",
+          "nodeLineageTag": "b1f90cbb-5699-fab0-8b27-1a601d6b3ef4",
+          "size": {
+            "height": 280,
+            "width": 240
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 900,
+            "y": 330
+          },
+          "nodeIndex": "fact_prediction",
+          "nodeLineageTag": "c3971ca5-273c-9aee-bbbb-de9d56af8005",
+          "size": {
+            "height": 280,
+            "width": 240
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1220,
+            "y": 330
+          },
+          "nodeIndex": "fact_cv_fold",
+          "nodeLineageTag": "5d8d6b1d-9a53-691c-8775-dc130c803018",
+          "size": {
+            "height": 280,
+            "width": 240
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1220,
+            "y": 40
+          },
+          "nodeIndex": "dim_predicted_category",
+          "nodeLineageTag": "be5b29fa-3e98-2b23-3834-885e5b1e1f36",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1500,
+            "y": 40
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "d3fdb41f-e9d9-5bdf-679d-995b57ae2c43",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 60,
+            "y": 680
+          },
+          "nodeIndex": "capacity_curve",
+          "nodeLineageTag": "975e856b-bc91-ca7d-cc40-53a5f2faf26d",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 360,
+            "y": 680
+          },
+          "nodeIndex": "model_scorecard",
+          "nodeLineageTag": "848ddcb4-da53-8df7-ad68-748fdcc72b3a",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 660,
+            "y": 680
+          },
+          "nodeIndex": "correlations",
+          "nodeLineageTag": "34d128d4-3c18-cd3c-103f-cb0dc12db470",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 960,
+            "y": 680
+          },
+          "nodeIndex": "feature_importance",
+          "nodeLineageTag": "299a0647-5ffe-10cf-4b48-0f1e091f7ad6",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1260,
+            "y": 680
+          },
+          "nodeIndex": "quality_profile",
+          "nodeLineageTag": "cba0dc1b-df17-c832-32d3-f51d88a08c9f",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 1500,
+            "y": 330
+          },
+          "nodeIndex": "Review Capacity %",
+          "nodeLineageTag": "b687071b-9f9d-619d-c0da-da8f835289f1",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 1500,
+            "y": 500
+          },
+          "nodeIndex": "Shipped Defect Cost",
+          "nodeLineageTag": "9885fb07-4442-0318-393c-8ef26081c6a7",
+          "size": {
+            "height": 200,
+            "width": 240
+          },
+          "zIndex": 16
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

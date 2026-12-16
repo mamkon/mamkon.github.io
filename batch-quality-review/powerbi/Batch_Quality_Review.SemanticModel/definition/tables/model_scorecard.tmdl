@@ -1,0 +1,115 @@
+/// Analysis table from rpt.model_scorecard plus ROC-AUC and F1 from Python. Deliberately unrelated so every model stays visible when the model slicer is used.
+table model_scorecard
+	lineageTag: 848ddcb4-da53-8df7-ad68-748fdcc72b3a
+
+	column model_key
+		dataType: string
+		isHidden
+		lineageTag: 14069f68-5fb8-86f2-f83b-5aecb59d2914
+		summarizeBy: none
+		sourceColumn: model_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_name
+		dataType: string
+		lineageTag: de74d55e-8bae-2158-cb46-54d0207066dd
+		summarizeBy: none
+		sourceColumn: model_name
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: b33729a6-1a46-c626-1eda-e9172c0e14c6
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column accuracy
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0f856781-9aac-b2cf-397b-72089bbd78e0
+		summarizeBy: sum
+		sourceColumn: accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_caught
+		dataType: int64
+		formatString: 0
+		lineageTag: de74e8a7-badf-35d1-85fa-0a0b773b2781
+		summarizeBy: sum
+		sourceColumn: low_caught
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_shipped
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e7f2288-0666-54dd-758c-45f0d5503e8c
+		summarizeBy: sum
+		sourceColumn: low_shipped
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_alarms
+		dataType: int64
+		formatString: 0
+		lineageTag: 7be27556-70ea-f4a9-b814-37cee270b004
+		summarizeBy: sum
+		sourceColumn: false_alarms
+
+		annotation SummarizationSetBy = Automatic
+
+	column precision_low
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d878c655-f67c-581b-efaa-6a2f240efb3f
+		summarizeBy: sum
+		sourceColumn: precision_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column recall_low
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8007d4d3-a291-59a3-9e97-66fe63806f6d
+		summarizeBy: sum
+		sourceColumn: recall_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column f1_low
+		dataType: double
+		formatString: 0.00
+		lineageTag: 17e203a0-9378-7cfe-a0c3-8d7d7314f576
+		summarizeBy: sum
+		sourceColumn: f1_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column roc_auc_low
+		dataType: double
+		formatString: 0.00
+		lineageTag: b78da962-e366-e1bb-8511-e4f94e37d2e0
+		summarizeBy: sum
+		sourceColumn: roc_auc_low
+
+		annotation SummarizationSetBy = Automatic
+
+	partition model_scorecard = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(DataFolder & "model_scorecard.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"model_key", type text}, {"model_name", type text}, {"sort_order", Int64.Type}, {"accuracy", type number}, {"low_caught", Int64.Type}, {"low_shipped", Int64.Type}, {"false_alarms", Int64.Type}, {"precision_low", type number}, {"recall_low", type number}, {"f1_low", type number}, {"roc_auc_low", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

@@ -1,23 +1,31 @@
-relationship batches_to_quality_categories
-	fromColumn: batches.quality_category
-	toColumn: quality_categories.quality_category
+relationship 63d0e7ed-4b59-8a41-7ceb-e3410d4bfac1
+	fromColumn: fact_batch.product_type_key
+	toColumn: dim_product_type.product_type_key
 
-relationship queue_to_risk_groups
-	fromColumn: review_queue.risk_group
-	toColumn: risk_groups.risk_group
+relationship 1a00d294-5dab-d684-de29-c6f6c5fd3a65
+	fromColumn: fact_batch.quality_category_key
+	toColumn: dim_quality_category.quality_category_key
 
-relationship predictions_to_models
-	fromColumn: predictions.model
-	toColumn: models.model
+relationship 60a7335d-b561-e942-5433-fb06d116bcb0
+	fromColumn: fact_review_queue.batch_key
+	toColumn: fact_batch.batch_key
 
-relationship queue_to_quality_categories
-	fromColumn: review_queue.quality_category
-	toColumn: quality_categories.quality_category
+relationship 8215f2d5-f552-c26f-9722-8d48b9ec2c3d
+	fromColumn: fact_review_queue.risk_group_key
+	toColumn: dim_risk_group.risk_group_key
 
-relationship predictions_to_quality_categories
-	fromColumn: predictions.actual_category
-	toColumn: quality_categories.quality_category
+relationship 89a1a5d1-1647-07d6-841e-57dfa962594c
+	fromColumn: fact_prediction.model_key
+	toColumn: dim_model.model_key
 
-relationship predictions_to_predicted_categories
-	fromColumn: predictions.predicted_category
-	toColumn: predicted_categories.predicted_category
+relationship 4439e942-076a-d220-d264-1a8d0dd82b6b
+	fromColumn: fact_prediction.actual_quality_category_key
+	toColumn: dim_quality_category.quality_category_key
+
+relationship a0f11bc6-1c6d-eb2f-510f-335528311914
+	fromColumn: fact_prediction.predicted_quality_category_key
+	toColumn: dim_predicted_category.predicted_quality_category_key
+
+relationship 14eca9e4-31b2-8cfe-f7bd-d3e93162d8f1
+	fromColumn: fact_cv_fold.model_key
+	toColumn: dim_model.model_key

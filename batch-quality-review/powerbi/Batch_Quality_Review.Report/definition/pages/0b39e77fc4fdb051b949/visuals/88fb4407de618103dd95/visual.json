@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "88fb4407de618103dd95",
   "position": {
-    "x": 434,
+    "x": 504,
     "y": 198,
     "z": 10000,
     "height": 330,
-    "width": 400,
+    "width": 350,
     "tabOrder": 10000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "model_comparison"
+                      "Entity": "model_scorecard"
                     }
                   },
-                  "Property": "model"
+                  "Property": "model_name"
                 }
               },
-              "queryRef": "model_comparison.model",
-              "nativeQueryRef": "model",
+              "queryRef": "model_scorecard.model_name",
+              "nativeQueryRef": "model_name",
               "active": true,
               "displayName": "Model"
             }
@@ -148,10 +148,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "model_comparison"
+                            "Entity": "model_scorecard"
                           }
                         },
-                        "Property": "model"
+                        "Property": "model_name"
                       }
                     },
                     "Right": {
@@ -276,6 +276,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

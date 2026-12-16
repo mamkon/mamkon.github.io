@@ -1,3 +1,4 @@
+/// Calculated table (what-if parameter): cost of one shipped low-quality batch, in reviews. An assumption, not data.
 table 'Shipped Defect Cost'
 	lineageTag: 9885fb07-4442-0318-393c-8ef26081c6a7
 

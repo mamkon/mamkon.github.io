@@ -3,9 +3,9 @@
   "name": "d225ce201d2a5c583465",
   "position": {
     "x": 647,
-    "y": 92,
+    "y": 90,
     "z": 6000,
-    "height": 80,
+    "height": 96,
     "width": 299,
     "tabOrder": 6000
   },
@@ -51,7 +51,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "22D"
                 }
               }
             }
@@ -181,6 +181,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

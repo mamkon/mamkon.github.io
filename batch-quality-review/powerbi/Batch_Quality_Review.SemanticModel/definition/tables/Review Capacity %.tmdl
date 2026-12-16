@@ -1,3 +1,4 @@
+/// Calculated table (what-if parameter): review capacity choices from 5% to 50%. An assumption, not data.
 table 'Review Capacity %'
 	lineageTag: b687071b-9f9d-619d-c0da-da8f835289f1
 

@@ -3,9 +3,9 @@
   "name": "377c5de096becb489f73",
   "position": {
     "x": 554,
-    "y": 274,
+    "y": 300,
     "z": 12000,
-    "height": 300,
+    "height": 216,
     "width": 706,
     "tabOrder": 12000
   },
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "review_queue"
+                      "Entity": "fact_review_queue"
                     }
                   },
                   "Property": "queue_rank"
                 }
               },
-              "queryRef": "review_queue.queue_rank",
+              "queryRef": "fact_review_queue.queue_rank",
               "nativeQueryRef": "queue_rank",
               "displayName": "Rank"
             },
@@ -35,13 +35,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "review_queue"
+                      "Entity": "fact_batch"
                     }
                   },
                   "Property": "batch_id"
                 }
               },
-              "queryRef": "review_queue.batch_id",
+              "queryRef": "fact_batch.batch_id",
               "nativeQueryRef": "batch_id",
               "displayName": "Batch"
             },
@@ -50,13 +50,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "review_queue"
+                      "Entity": "dim_product_type"
                     }
                   },
                   "Property": "product_type"
                 }
               },
-              "queryRef": "review_queue.product_type",
+              "queryRef": "dim_product_type.product_type",
               "nativeQueryRef": "product_type",
               "displayName": "Type"
             },
@@ -65,13 +65,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "review_queue"
+                      "Entity": "fact_review_queue"
                     }
                   },
                   "Property": "risk_score"
                 }
               },
-              "queryRef": "review_queue.risk_score",
+              "queryRef": "fact_review_queue.risk_score",
               "nativeQueryRef": "risk_score",
               "displayName": "Risk score"
             },
@@ -80,13 +80,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "review_queue"
+                      "Entity": "dim_risk_group"
                     }
                   },
                   "Property": "risk_group"
                 }
               },
-              "queryRef": "review_queue.risk_group",
+              "queryRef": "dim_risk_group.risk_group",
               "nativeQueryRef": "risk_group",
               "displayName": "Risk group"
             },
@@ -95,13 +95,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "review_queue"
+                      "Entity": "dim_risk_group"
                     }
                   },
                   "Property": "recommended_action"
                 }
               },
-              "queryRef": "review_queue.recommended_action",
+              "queryRef": "dim_risk_group.recommended_action",
               "nativeQueryRef": "recommended_action",
               "displayName": "Action"
             }
@@ -115,7 +115,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "review_queue"
+                    "Entity": "fact_review_queue"
                   }
                 },
                 "Property": "queue_rank"
@@ -189,6 +189,19 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -305,6 +318,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

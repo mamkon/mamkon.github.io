@@ -1,0 +1,4 @@
+quality_category_key,quality_category,score_range,passes_release,sort_order
+0,Low Quality,3-4,0,1
+1,Standard Quality,5-6,1,2
+2,High Quality,7-9,1,3

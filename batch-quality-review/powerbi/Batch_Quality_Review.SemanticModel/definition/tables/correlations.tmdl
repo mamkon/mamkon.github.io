@@ -1,3 +1,4 @@
+/// Analysis output from Python: Spearman correlation of each reading with the score.
 table correlations
 	lineageTag: 34d128d4-3c18-cd3c-103f-cb0dc12db470
 
@@ -22,7 +23,7 @@ table correlations
 		mode: import
 		source =
 				let
-				  Source = Csv.Document(File.Contents("C:\BatchQualityReview\powerbi\data\correlations.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  Source = Csv.Document(File.Contents(DataFolder & "correlations.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"reading", type text}, {"spearman", type number}}, "en-US")
 				in

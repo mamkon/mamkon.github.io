@@ -1,0 +1,4 @@
+risk_group_key,risk_group,selection_rule,recommended_action,sort_order
+1,High Risk,Top 10% of risk scores (cut-off set on training data),Additional laboratory review,1
+2,Medium Risk,Next 20% of risk scores,Supervisor review,2
+3,Low Risk,Remaining 70%,Standard release,3
