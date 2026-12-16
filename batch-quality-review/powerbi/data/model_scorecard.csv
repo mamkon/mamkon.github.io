@@ -1,5 +1,5 @@
 model_key,model_name,sort_order,accuracy,low_caught,low_shipped,false_alarms,precision_low,recall_low,f1_low,roc_auc_low
-logreg_balanced,Balanced Logistic Regression,4,0.506154,29,20,270,0.09699,0.591837,0.1666666666666666,0.746292761709
 status_quo,Status quo (no model),1,0.765385,0,49,0,0.0,0.0,0.0,0.5
 logreg,Logistic Regression,2,0.788462,1,48,0,1.0,0.020408,0.04,0.7378423791578982
 knn,KNN (k=5),3,0.794615,1,48,5,0.166667,0.020408,0.0363636363636363,0.6990815510856621
+logreg_balanced,Balanced Logistic Regression,4,0.506154,29,20,270,0.09699,0.591837,0.1666666666666666,0.746292761709

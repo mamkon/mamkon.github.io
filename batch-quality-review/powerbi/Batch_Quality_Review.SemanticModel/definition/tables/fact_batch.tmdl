@@ -166,9 +166,9 @@ table fact_batch
 			SWITCH (
 			    TRUE (),
 			    fact_batch[alcohol] < 10, "Below 10%",
-			    fact_batch[alcohol] < 11, "10% to 11%",
-			    fact_batch[alcohol] < 12, "11% to 12%",
-			    "12% and above"
+			    fact_batch[alcohol] < 11, "10-11%",
+			    fact_batch[alcohol] < 12, "11-12%",
+			    "12%+"
 			)
 		dataType: string
 		lineageTag: 11add55a-f48c-efee-3e7f-5a3ee81b503f
