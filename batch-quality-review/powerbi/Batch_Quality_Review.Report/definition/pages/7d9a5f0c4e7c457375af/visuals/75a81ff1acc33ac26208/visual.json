@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "7e2b2b665e822b910d8f",
+  "name": "75a81ff1acc33ac26208",
   "position": {
     "x": 20,
     "y": 612,
-    "z": 11000,
+    "z": 12000,
     "height": 70,
     "width": 1240,
-    "tabOrder": 11000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "textbox",
@@ -110,6 +110,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

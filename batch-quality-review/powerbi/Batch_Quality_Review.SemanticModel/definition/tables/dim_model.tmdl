@@ -1,0 +1,58 @@
+/// Dimension: the four approaches compared. Drives the model slicer.
+table dim_model
+	lineageTag: 51320241-b247-b280-0031-9dd47e48ea38
+
+	column model_key
+		dataType: string
+		lineageTag: 5a37e6a1-5589-5907-c16d-1c551db2dcd5
+		summarizeBy: none
+		sourceColumn: model_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_name
+		dataType: string
+		lineageTag: 8f704578-2812-af2c-f35f-d4ce8fc1890e
+		summarizeBy: none
+		sourceColumn: model_name
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_weighting
+		dataType: string
+		lineageTag: 11f71b77-49b6-6fce-7345-ac51ac8b025b
+		summarizeBy: none
+		sourceColumn: class_weighting
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: d6d3f855-6bb3-ef9e-f523-0d9411f8948c
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 21294228-9f1b-1f21-a952-9f994ec1deeb
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_model = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(DataFolder & "dim_model.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"model_key", type text}, {"model_name", type text}, {"class_weighting", type text}, {"description", type text}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

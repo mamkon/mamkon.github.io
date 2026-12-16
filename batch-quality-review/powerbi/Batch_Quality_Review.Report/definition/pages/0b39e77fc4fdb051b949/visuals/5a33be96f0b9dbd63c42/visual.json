@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "models"
+                      "Entity": "dim_model"
                     }
                   },
-                  "Property": "model"
+                  "Property": "model_name"
                 }
               },
-              "queryRef": "models.model",
-              "nativeQueryRef": "model",
+              "queryRef": "dim_model.model_name",
+              "nativeQueryRef": "model_name",
               "active": true,
               "displayName": "Model"
             }
@@ -185,6 +185,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

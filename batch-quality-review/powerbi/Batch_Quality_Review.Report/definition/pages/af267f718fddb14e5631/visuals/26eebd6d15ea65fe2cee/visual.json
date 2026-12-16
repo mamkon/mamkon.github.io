@@ -3,9 +3,9 @@
   "name": "26eebd6d15ea65fe2cee",
   "position": {
     "x": 334,
-    "y": 180,
+    "y": 194,
     "z": 8000,
-    "height": 80,
+    "height": 96,
     "width": 299,
     "tabOrder": 8000
   },
@@ -51,7 +51,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "22D"
                 }
               }
             }
@@ -117,7 +117,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Low-Quality Batches Found Within Capacity'"
+                  "Value": "'Low-Quality Found Within Capacity'"
                 }
               }
             },
@@ -181,6 +181,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

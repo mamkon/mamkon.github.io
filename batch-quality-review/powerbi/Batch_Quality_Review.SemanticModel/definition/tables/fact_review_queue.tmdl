@@ -1,0 +1,62 @@
+/// Fact: one row per held-out batch (1,300) with risk score, group and queue rank.
+table fact_review_queue
+	lineageTag: b1f90cbb-5699-fab0-8b27-1a601d6b3ef4
+
+	column batch_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: de059cd5-5acd-64f2-2132-d68cc2dcf781
+		summarizeBy: none
+		sourceColumn: batch_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_group_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: be76accf-bf3a-953e-e3cd-6972a595431b
+		summarizeBy: none
+		sourceColumn: risk_group_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_score
+		dataType: double
+		formatString: 0.000
+		lineageTag: 339bde03-93cb-48cc-6b32-7015dbe13f93
+		summarizeBy: sum
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column queue_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 26030afd-776a-ce36-f50b-5034705d361c
+		summarizeBy: none
+		sourceColumn: queue_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_low_quality
+		dataType: int64
+		formatString: 0
+		lineageTag: 57981cde-1f6b-53ea-431a-c0891c365fae
+		summarizeBy: sum
+		sourceColumn: is_low_quality
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_review_queue = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(DataFolder & "fact_review_queue.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"batch_key", Int64.Type}, {"risk_group_key", Int64.Type}, {"risk_score", type number}, {"queue_rank", Int64.Type}, {"is_low_quality", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

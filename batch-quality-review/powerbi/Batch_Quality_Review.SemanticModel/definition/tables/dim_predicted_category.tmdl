@@ -1,0 +1,28 @@
+/// Calculated table: a role-playing copy of dim_quality_category for the predicted category. Power BI allows only one active relationship between two tables, so the confusion matrix needs its own dimension for the columns.
+table dim_predicted_category
+	lineageTag: be5b29fa-3e98-2b23-3834-885e5b1e1f36
+
+	column predicted_quality_category_key
+		dataType: int64
+		isHidden
+		lineageTag: 6b247431-ec8f-6f6f-b59a-a8e70ba51994
+		summarizeBy: none
+		sourceColumn: [predicted_quality_category_key]
+
+	column predicted_category
+		dataType: string
+		lineageTag: 6b489eee-f163-f31a-0b38-4825001b9006
+		summarizeBy: none
+		sourceColumn: [predicted_category]
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: babff07e-27e6-511e-5d4d-28ba7123b9ba
+		summarizeBy: none
+		sourceColumn: [sort_order]
+
+	partition dim_predicted_category = calculated
+		mode: import
+		source = SELECTCOLUMNS ( dim_quality_category, "predicted_quality_category_key", dim_quality_category[quality_category_key], "predicted_category", dim_quality_category[quality_category], "sort_order", dim_quality_category[sort_order] )

@@ -6,7 +6,7 @@
     "y": 198,
     "z": 9000,
     "height": 330,
-    "width": 400,
+    "width": 470,
     "tabOrder": 9000
   },
   "visual": {
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "quality_categories"
+                      "Entity": "dim_quality_category"
                     }
                   },
                   "Property": "quality_category"
                 }
               },
-              "queryRef": "quality_categories.quality_category",
+              "queryRef": "dim_quality_category.quality_category",
               "nativeQueryRef": "quality_category",
               "active": true,
               "displayName": "Actual"
@@ -40,13 +40,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "predicted_categories"
+                      "Entity": "dim_predicted_category"
                     }
                   },
                   "Property": "predicted_category"
                 }
               },
-              "queryRef": "predicted_categories.predicted_category",
+              "queryRef": "dim_predicted_category.predicted_category",
               "nativeQueryRef": "predicted_category",
               "active": true,
               "displayName": "Predicted"
@@ -81,7 +81,27 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -94,11 +114,18 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
             "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -136,7 +163,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -260,6 +287,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

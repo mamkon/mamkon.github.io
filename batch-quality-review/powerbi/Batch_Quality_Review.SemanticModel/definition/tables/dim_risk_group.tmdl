@@ -1,0 +1,60 @@
+/// Dimension: High / Medium / Low Risk with the selection rule and recommended action.
+table dim_risk_group
+	lineageTag: 7b0da5c1-9771-6666-8b1e-371a415defab
+
+	column risk_group_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 3462b03d-8d1e-c0bb-8261-cc894bc788f2
+		summarizeBy: none
+		sourceColumn: risk_group_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_group
+		dataType: string
+		lineageTag: ecf46dc2-fadb-9967-7744-2ce45c1d2cd0
+		summarizeBy: none
+		sourceColumn: risk_group
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column selection_rule
+		dataType: string
+		lineageTag: e52388ad-5485-b908-2a6f-1bbed79ca4e8
+		summarizeBy: none
+		sourceColumn: selection_rule
+
+		annotation SummarizationSetBy = Automatic
+
+	column recommended_action
+		dataType: string
+		lineageTag: b6836272-4a6f-3e28-3992-fb79e9ef0458
+		summarizeBy: none
+		sourceColumn: recommended_action
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4861b1b6-8bac-19bc-1151-7a14648c85c9
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_risk_group = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(DataFolder & "dim_risk_group.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"risk_group_key", Int64.Type}, {"risk_group", type text}, {"selection_rule", type text}, {"recommended_action", type text}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

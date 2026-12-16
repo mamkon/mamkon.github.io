@@ -1,0 +1,33 @@
+/// Dimension: Red or White. One row per product type.
+table dim_product_type
+	lineageTag: f79b1873-b556-9255-fdee-3592586c239b
+
+	column product_type_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: bc7be236-79c4-ef2e-f579-4da4618c5799
+		summarizeBy: none
+		sourceColumn: product_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_type
+		dataType: string
+		lineageTag: 4ee93d4f-7a89-0db3-b072-ac4ccd81e4b4
+		summarizeBy: none
+		sourceColumn: product_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product_type = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(DataFolder & "dim_product_type.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"product_type_key", Int64.Type}, {"product_type", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

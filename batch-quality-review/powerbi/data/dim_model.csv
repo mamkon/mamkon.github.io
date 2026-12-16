@@ -1,0 +1,5 @@
+model_key,model_name,class_weighting,description,sort_order
+status_quo,Status quo (no model),none,Treats every batch as Standard Quality,1
+logreg,Logistic Regression,none,Linear boundaries between categories,2
+knn,KNN (k=5),none,Copies the category of the 5 most similar batches,3
+logreg_balanced,Balanced Logistic Regression,balanced,Mistakes on rare categories count more in training; used for risk scores,4

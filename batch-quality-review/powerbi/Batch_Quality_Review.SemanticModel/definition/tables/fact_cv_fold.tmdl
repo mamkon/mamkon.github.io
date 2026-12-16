@@ -1,0 +1,58 @@
+/// Fact: cross-validation scores, one row per model per fold (40).
+table fact_cv_fold
+	lineageTag: 5d8d6b1d-9a53-691c-8775-dc130c803018
+
+	column model_key
+		dataType: string
+		isHidden
+		lineageTag: 9074cf7b-fb17-fa75-db55-feae8f4b1b88
+		summarizeBy: none
+		sourceColumn: model_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column fold
+		dataType: int64
+		formatString: 0
+		lineageTag: 1012ed6e-741b-aa97-8f01-6e0784c6c9ac
+		summarizeBy: none
+		sourceColumn: fold
+
+		annotation SummarizationSetBy = Automatic
+
+	column f1_macro
+		dataType: double
+		lineageTag: 4a4b6a11-e78f-3d56-4894-19546200e55f
+		summarizeBy: sum
+		sourceColumn: f1_macro
+
+		annotation SummarizationSetBy = Automatic
+
+	column accuracy
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 92f8b38f-9d14-72c0-a21b-ce71cdc312ab
+		summarizeBy: sum
+		sourceColumn: accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_recall
+		dataType: double
+		lineageTag: 2ed2fa27-c992-d03a-bcaf-85e7fcc8d1ee
+		summarizeBy: sum
+		sourceColumn: low_recall
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_cv_fold = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(DataFolder & "fact_cv_fold.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"model_key", type text}, {"fold", Int64.Type}, {"f1_macro", type number}, {"accuracy", type number}, {"low_recall", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

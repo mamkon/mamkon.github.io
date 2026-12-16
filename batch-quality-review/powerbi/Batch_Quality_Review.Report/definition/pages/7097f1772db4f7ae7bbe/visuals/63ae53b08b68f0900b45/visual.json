@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "batches"
+                      "Entity": "fact_batch"
                     }
                   },
                   "Property": "quality_score"
                 }
               },
-              "queryRef": "batches.quality_score",
+              "queryRef": "fact_batch.quality_score",
               "nativeQueryRef": "quality_score",
               "active": true,
               "displayName": "Quality score"
@@ -60,7 +60,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "batches"
+                    "Entity": "fact_batch"
                   }
                 },
                 "Property": "quality_score"
@@ -265,6 +265,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

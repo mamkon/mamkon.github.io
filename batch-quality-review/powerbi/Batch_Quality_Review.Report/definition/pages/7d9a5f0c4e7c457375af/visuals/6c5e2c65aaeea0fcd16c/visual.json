@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "quality_categories"
+                      "Entity": "dim_quality_category"
                     }
                   },
                   "Property": "quality_category"
                 }
               },
-              "queryRef": "quality_categories.quality_category",
+              "queryRef": "dim_quality_category.quality_category",
               "nativeQueryRef": "quality_category",
               "active": true,
               "displayName": "Quality category"
@@ -185,6 +185,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

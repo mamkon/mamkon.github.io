@@ -1,0 +1,7 @@
+/// Folder holding the model CSVs (exported from the SQL rpt views). Change this one value to point the whole model at another folder.
+expression DataFolder = "C:\BatchQualityReview\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: f3c58aa5-55c9-a9f8-d443-553b72045466
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation

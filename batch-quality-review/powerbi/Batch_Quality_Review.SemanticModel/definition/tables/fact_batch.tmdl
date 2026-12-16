@@ -1,0 +1,200 @@
+/// Fact: one row per production batch (6,497) with lab readings. Grain = batch.
+table fact_batch
+	lineageTag: ad6d9113-b0c0-d417-2f40-f860227da53c
+
+	column batch_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 5353297f-670c-ef55-9982-9bd5e5fccb6b
+		summarizeBy: none
+		sourceColumn: batch_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column batch_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c89c74b-601e-97eb-c6de-9e639d259023
+		summarizeBy: none
+		sourceColumn: batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_type_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9f8cfcc2-b0c4-6575-0a45-71045fd06e67
+		summarizeBy: none
+		sourceColumn: product_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column quality_category_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: dee1c60d-b973-ae53-6f50-688ff0679b21
+		summarizeBy: none
+		sourceColumn: quality_category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column quality_score
+		dataType: int64
+		formatString: 0
+		lineageTag: fe4d69c2-fbfc-8ddd-37a6-95db0ba7f2dc
+		summarizeBy: none
+		sourceColumn: quality_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column fixed_acidity
+		dataType: double
+		lineageTag: 250bdbfb-84b8-1f38-3359-56ed29da446f
+		summarizeBy: sum
+		sourceColumn: fixed_acidity
+
+		annotation SummarizationSetBy = Automatic
+
+	column volatile_acidity
+		dataType: double
+		formatString: 0.000
+		lineageTag: 95e2e851-5c7c-99c6-deb2-9ea9e21130c1
+		summarizeBy: sum
+		sourceColumn: volatile_acidity
+
+		annotation SummarizationSetBy = Automatic
+
+	column citric_acid
+		dataType: double
+		formatString: 0.000
+		lineageTag: be1b748d-3539-4be3-afe0-ec9b1cd29e67
+		summarizeBy: sum
+		sourceColumn: citric_acid
+
+		annotation SummarizationSetBy = Automatic
+
+	column residual_sugar
+		dataType: double
+		lineageTag: ad167818-37d1-8984-8d54-7823a7059291
+		summarizeBy: sum
+		sourceColumn: residual_sugar
+
+		annotation SummarizationSetBy = Automatic
+
+	column chlorides
+		dataType: double
+		formatString: 0.000
+		lineageTag: 9ff21688-c9aa-0e74-ba4e-4b0de2ce765b
+		summarizeBy: sum
+		sourceColumn: chlorides
+
+		annotation SummarizationSetBy = Automatic
+
+	column free_sulfur_dioxide
+		dataType: double
+		lineageTag: 848efbf5-d7be-0805-e851-a7ced246f96c
+		summarizeBy: sum
+		sourceColumn: free_sulfur_dioxide
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_sulfur_dioxide
+		dataType: double
+		lineageTag: b99e606f-164f-3335-d561-a0a4c2770855
+		summarizeBy: sum
+		sourceColumn: total_sulfur_dioxide
+
+		annotation SummarizationSetBy = Automatic
+
+	column density
+		dataType: double
+		formatString: 0.0000
+		lineageTag: b2c4169f-d34c-9136-6787-d2fefa757657
+		summarizeBy: sum
+		sourceColumn: density
+
+		annotation SummarizationSetBy = Automatic
+
+	column ph
+		dataType: double
+		lineageTag: 8164c0f8-c9f4-5cda-55cd-687feb0a9455
+		summarizeBy: sum
+		sourceColumn: ph
+
+		annotation SummarizationSetBy = Automatic
+
+	column sulphates
+		dataType: double
+		formatString: 0.00
+		lineageTag: 69b9299d-6c9c-f87c-f21a-b981e61534d3
+		summarizeBy: sum
+		sourceColumn: sulphates
+
+		annotation SummarizationSetBy = Automatic
+
+	column alcohol
+		dataType: double
+		formatString: 0.00
+		lineageTag: 05019735-8455-e995-bbc3-10da5673c49e
+		summarizeBy: sum
+		sourceColumn: alcohol
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_duplicate
+		dataType: int64
+		formatString: 0
+		lineageTag: da4b3b78-f6a2-430e-0241-3fcde055ced7
+		summarizeBy: sum
+		sourceColumn: is_duplicate
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_split
+		dataType: string
+		lineageTag: cf5f51d5-ca3c-b1e8-6143-1fdf74e366c9
+		summarizeBy: none
+		sourceColumn: data_split
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calculated column: groups each batch by alcohol level so the band can sit on a chart axis. A measure cannot be an axis.
+	column 'Alcohol Band' =
+			SWITCH (
+			    TRUE (),
+			    fact_batch[alcohol] < 10, "Below 10%",
+			    fact_batch[alcohol] < 11, "10% to 11%",
+			    fact_batch[alcohol] < 12, "11% to 12%",
+			    "12% and above"
+			)
+		dataType: string
+		lineageTag: 11add55a-f48c-efee-3e7f-5a3ee81b503f
+		summarizeBy: none
+		sortByColumn: 'Alcohol Band Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calculated column: sort key so the bands appear low to high instead of alphabetically.
+	column 'Alcohol Band Order' = SWITCH ( TRUE (), fact_batch[alcohol] < 10, 1, fact_batch[alcohol] < 11, 2, fact_batch[alcohol] < 12, 3, 4 )
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 8dd943ae-865c-9a0a-7eed-ec32aeebc331
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_batch = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(DataFolder & "fact_batch.csv"), [Delimiter = ",", Columns = 18, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"batch_key", Int64.Type}, {"batch_id", Int64.Type}, {"product_type_key", Int64.Type}, {"quality_category_key", Int64.Type}, {"quality_score", Int64.Type}, {"fixed_acidity", type number}, {"volatile_acidity", type number}, {"citric_acid", type number}, {"residual_sugar", type number}, {"chlorides", type number}, {"free_sulfur_dioxide", type number}, {"total_sulfur_dioxide", type number}, {"density", type number}, {"ph", type number}, {"sulphates", type number}, {"alcohol", type number}, {"is_duplicate", Int64.Type}, {"data_split", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

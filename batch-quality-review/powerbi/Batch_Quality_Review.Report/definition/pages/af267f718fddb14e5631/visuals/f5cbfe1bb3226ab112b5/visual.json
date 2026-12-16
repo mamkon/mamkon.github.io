@@ -3,9 +3,9 @@
   "name": "f5cbfe1bb3226ab112b5",
   "position": {
     "x": 20,
-    "y": 274,
+    "y": 300,
     "z": 11000,
-    "height": 300,
+    "height": 216,
     "width": 520,
     "tabOrder": 11000
   },
@@ -311,6 +311,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

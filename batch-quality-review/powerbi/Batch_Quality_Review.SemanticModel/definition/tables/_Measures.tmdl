@@ -1,32 +1,33 @@
+/// Measures only. Kept in a separate table so they are easy to find and are not tied to one fact table.
 table _Measures
 	lineageTag: d3fdb41f-e9d9-5bdf-679d-995b57ae2c43
 
 	/// Number of production batches in the current filter.
-	measure 'Total Batches' = COUNTROWS ( batches )
+	measure 'Total Batches' = COUNTROWS ( fact_batch )
 		formatString: #,0
 		displayFolder: 1 Core KPIs
 		lineageTag: 085b088a-b656-0f53-f6db-dc7cd84757de
 
-	/// Mean expert quality score (observed range 3 to 9).
-	measure 'Average Quality Score' = AVERAGE ( batches[quality_score] )
+	/// Mean expert quality score (observed 3 to 9).
+	measure 'Average Quality Score' = AVERAGE ( fact_batch[quality_score] )
 		formatString: 0.00
 		displayFolder: 1 Core KPIs
 		lineageTag: 9ae6cdd1-b0fb-a9fb-3f23-4c80c3602372
 
-	/// Batches scoring 3 to 4: the problems a review programme exists to catch.
-	measure 'Low Quality Batches' = CALCULATE ( [Total Batches], batches[quality_category] = "Low Quality" )
+	/// Batches scoring 3 to 4.
+	measure 'Low Quality Batches' = CALCULATE ( [Total Batches], dim_quality_category[quality_category] = "Low Quality" )
 		formatString: #,0
 		displayFolder: 1 Core KPIs
 		lineageTag: 7ec10ce4-23b0-a163-a6e0-daf8f3e3e4ef
 
 	/// Batches scoring 7 to 9.
-	measure 'High Quality Batches' = CALCULATE ( [Total Batches], batches[quality_category] = "High Quality" )
+	measure 'High Quality Batches' = CALCULATE ( [Total Batches], dim_quality_category[quality_category] = "High Quality" )
 		formatString: #,0
 		displayFolder: 1 Core KPIs
 		lineageTag: 9fd89578-13d4-289c-ff1e-278e6bd04d04
 
-	/// Share of batches meeting the release standard (score 5 or above).
-	measure 'Pass Rate' = DIVIDE ( [Total Batches] - [Low Quality Batches], [Total Batches] )
+	/// Share of batches meeting the release standard (score 5+), using the rule stored in the dimension.
+	measure 'Pass Rate' = DIVIDE ( CALCULATE ( [Total Batches], dim_quality_category[passes_release] = 1 ), [Total Batches] )
 		formatString: 0.0%
 		displayFolder: 1 Core KPIs
 		lineageTag: f0ad605f-3047-c171-ee00-187110b2a483
@@ -44,116 +45,116 @@ table _Measures
 		lineageTag: a9a55b3a-01f2-ed6e-e0fa-26e39d085939
 
 	/// Mean alcohol, % by volume.
-	measure 'Average Alcohol' = AVERAGE ( batches[alcohol] )
+	measure 'Average Alcohol' = AVERAGE ( fact_batch[alcohol] )
 		formatString: 0.00
 		displayFolder: 2 Drivers
 		lineageTag: cb97f40c-3a06-ed96-5ac9-7038909b78e7
 
-	/// Mean volatile acidity, g/L (vinegar-like faults).
-	measure 'Average Volatile Acidity' = AVERAGE ( batches[volatile_acidity] )
+	/// Mean volatile acidity, g/L.
+	measure 'Average Volatile Acidity' = AVERAGE ( fact_batch[volatile_acidity] )
 		formatString: 0.000
 		displayFolder: 2 Drivers
 		lineageTag: dc3ab50e-0d5c-a77a-8cd9-b45b7901d476
 
 	/// Mean sulphates, g/L.
-	measure 'Average Sulphates' = AVERAGE ( batches[sulphates] )
+	measure 'Average Sulphates' = AVERAGE ( fact_batch[sulphates] )
 		formatString: 0.000
 		displayFolder: 2 Drivers
 		lineageTag: 5d93b84e-3c95-4494-87c3-ebe1263b9862
 
 	/// Mean density, g/cm3.
-	measure 'Average Density' = AVERAGE ( batches[density] )
+	measure 'Average Density' = AVERAGE ( fact_batch[density] )
 		formatString: 0.0000
 		displayFolder: 2 Drivers
 		lineageTag: 6b9fcfc3-e8ee-320d-6aee-f5378a2db4a6
 
 	/// Benchmark: average alcohol of High Quality batches.
-	measure 'High Quality Alcohol' = CALCULATE ( [Average Alcohol], batches[quality_category] = "High Quality" )
+	measure 'High Quality Alcohol' = CALCULATE ( [Average Alcohol], dim_quality_category[quality_category] = "High Quality" )
 		formatString: 0.00
 		displayFolder: 2 Drivers
 		lineageTag: 46d12afd-1d98-949a-489e-3194cd3d7848
 
-	/// Benchmark: average volatile acidity of High Quality batches.
-	measure 'High Quality Volatile Acidity' = CALCULATE ( [Average Volatile Acidity], batches[quality_category] = "High Quality" )
+	/// Benchmark.
+	measure 'High Quality Volatile Acidity' = CALCULATE ( [Average Volatile Acidity], dim_quality_category[quality_category] = "High Quality" )
 		formatString: 0.000
 		displayFolder: 2 Drivers
 		lineageTag: ac23ab9d-8a16-2a84-fe5f-88d0aca267db
 
-	/// Benchmark: average density of High Quality batches.
-	measure 'High Quality Density' = CALCULATE ( [Average Density], batches[quality_category] = "High Quality" )
+	/// Benchmark.
+	measure 'High Quality Density' = CALCULATE ( [Average Density], dim_quality_category[quality_category] = "High Quality" )
 		formatString: 0.0000
 		displayFolder: 2 Drivers
 		lineageTag: 34b88d81-a0a7-3055-c4d9-f6142ddba094
 
-	/// Benchmark: average chlorides of High Quality batches.
-	measure 'High Quality Chlorides' = CALCULATE ( AVERAGE ( batches[chlorides] ), batches[quality_category] = "High Quality" )
+	/// Benchmark.
+	measure 'High Quality Chlorides' = CALCULATE ( AVERAGE ( fact_batch[chlorides] ), dim_quality_category[quality_category] = "High Quality" )
 		formatString: 0.000
 		displayFolder: 2 Drivers
 		lineageTag: e09291a7-a000-9811-3e5e-a72c5dee6b33
 
-	/// Held-out batches with a risk score (1,300).
-	measure 'Scored Batches' = COUNTROWS ( review_queue )
+	/// Held-out batches with a risk score.
+	measure 'Scored Batches' = COUNTROWS ( fact_review_queue )
 		formatString: #,0
 		displayFolder: 3 Risk
 		lineageTag: a1969554-c65c-fa30-e3c4-2d876f98822b
 
-	/// Batches in the top 10% of risk scores.
-	measure 'High Risk Batches' = CALCULATE ( [Scored Batches], review_queue[risk_group] = "High Risk" )
+	/// Top 10% of risk scores.
+	measure 'High Risk Batches' = CALCULATE ( [Scored Batches], dim_risk_group[risk_group] = "High Risk" )
 		formatString: #,0
 		displayFolder: 3 Risk
 		lineageTag: 50d8d98c-097a-434e-79f0-2539af32c9d8
 
-	/// Batches in the next 20% of risk scores.
-	measure 'Medium Risk Batches' = CALCULATE ( [Scored Batches], review_queue[risk_group] = "Medium Risk" )
+	/// Next 20%.
+	measure 'Medium Risk Batches' = CALCULATE ( [Scored Batches], dim_risk_group[risk_group] = "Medium Risk" )
 		formatString: #,0
 		displayFolder: 3 Risk
 		lineageTag: a0c40a14-5298-4e16-ab7f-ce77022885c6
 
-	/// Remaining batches, standard release.
-	measure 'Low Risk Batches' = CALCULATE ( [Scored Batches], review_queue[risk_group] = "Low Risk" )
+	/// Remaining 70%.
+	measure 'Low Risk Batches' = CALCULATE ( [Scored Batches], dim_risk_group[risk_group] = "Low Risk" )
 		formatString: #,0
 		displayFolder: 3 Risk
 		lineageTag: bf0480e1-b813-d580-3eda-d7db52802e88
 
 	/// Share of scored batches flagged High Risk.
-	measure 'Risk Rate' = DIVIDE ( [High Risk Batches], CALCULATE ( [Scored Batches], REMOVEFILTERS ( review_queue ), REMOVEFILTERS ( risk_groups ) ) )
+	measure 'Risk Rate' = DIVIDE ( [High Risk Batches], CALCULATE ( [Scored Batches], REMOVEFILTERS ( dim_risk_group ) ) )
 		formatString: 0.0%
 		displayFolder: 3 Risk
 		lineageTag: 7ab28f27-c3f4-2989-e9c5-c1f7e63f4c1e
 
-	/// Low-quality batches in the current risk group.
-	measure 'Low Quality In Group' = SUM ( review_queue[is_low] )
+	/// Low-quality batches in the current group.
+	measure 'Low Quality In Group' = SUM ( fact_review_queue[is_low_quality] )
 		formatString: #,0
 		displayFolder: 3 Risk
 		lineageTag: ed9a22b8-2861-f65f-b449-2f685c88a6b1
 
-	/// Low-quality rate inside a group (compare with the 3.8% average).
+	/// Low-quality rate inside a group (compare with 3.8%).
 	measure 'Group Low Quality Rate' = DIVIDE ( [Low Quality In Group], [Scored Batches] )
 		formatString: 0.0%
 		displayFolder: 3 Risk
 		lineageTag: c96cd5c7-cbdc-4c15-1f2a-5aa361a13bcc
 
-	/// Low-quality rate across all scored batches: the reference line.
-	measure 'Average Low Quality Rate' = CALCULATE ( [Group Low Quality Rate], REMOVEFILTERS ( review_queue ), REMOVEFILTERS ( risk_groups ) )
+	/// Rate across all scored batches: the reference.
+	measure 'Average Low Quality Rate' = CALCULATE ( [Group Low Quality Rate], REMOVEFILTERS ( dim_risk_group ) )
 		formatString: 0.0%
 		displayFolder: 3 Risk
 		lineageTag: 4a7cfce9-cfd8-eb57-c05d-7e09c295ba42
 
-	/// Share of all low-quality held-out batches that sit in the group.
-	measure 'Share of All Low Found' = DIVIDE ( [Low Quality In Group], CALCULATE ( [Low Quality In Group], REMOVEFILTERS ( review_queue ), REMOVEFILTERS ( risk_groups ) ) )
+	/// Share of all low-quality held-out batches in the group.
+	measure 'Share of All Low Found' = DIVIDE ( [Low Quality In Group], CALCULATE ( [Low Quality In Group], REMOVEFILTERS ( dim_risk_group ) ) )
 		formatString: 0.0%
 		displayFolder: 3 Risk
 		lineageTag: e64d3af5-b204-b346-050b-b40d5ec9ddfc
 
 	/// Model chosen in the slicer (defaults to the balanced model).
-	measure 'Selected Model' = SELECTEDVALUE ( models[model], "Balanced Logistic Regression" )
+	measure 'Selected Model' = SELECTEDVALUE ( dim_model[model_name], "Balanced Logistic Regression" )
 		displayFolder: 4 Predictive
 		lineageTag: d54ca794-34f9-6e84-eb13-7ef7642e53c5
 
 	/// Share of all batches placed in the right category.
 	measure Accuracy =
 			VAR m = [Selected Model]
-			RETURN CALCULATE ( MAX ( models[accuracy] ), models[model] = m )
+			RETURN CALCULATE ( MAX ( model_scorecard[accuracy] ), model_scorecard[model_name] = m )
 		formatString: 0.0%
 		displayFolder: 4 Predictive
 		lineageTag: 662d1422-5595-6bf4-1bf8-ef5110a28b67
@@ -161,15 +162,15 @@ table _Measures
 	/// Of batches flagged Low, the share that truly are.
 	measure 'Precision Low' =
 			VAR m = [Selected Model]
-			RETURN CALCULATE ( MAX ( models[precision_low] ), models[model] = m )
+			RETURN CALCULATE ( MAX ( model_scorecard[precision_low] ), model_scorecard[model_name] = m )
 		formatString: 0.0%
 		displayFolder: 4 Predictive
 		lineageTag: 7e3907c1-c23e-3ad0-57d3-ca371948663a
 
-	/// Of truly Low batches, the share the model flags.
+	/// Of truly Low batches, the share flagged.
 	measure 'Recall Low' =
 			VAR m = [Selected Model]
-			RETURN CALCULATE ( MAX ( models[recall_low] ), models[model] = m )
+			RETURN CALCULATE ( MAX ( model_scorecard[recall_low] ), model_scorecard[model_name] = m )
 		formatString: 0.0%
 		displayFolder: 4 Predictive
 		lineageTag: 3b761c1b-19d4-e294-2e54-f31b636a8fd8
@@ -177,53 +178,59 @@ table _Measures
 	/// Balance of precision and recall for Low Quality.
 	measure 'F1 Low' =
 			VAR m = [Selected Model]
-			RETURN CALCULATE ( MAX ( models[f1_low] ), models[model] = m )
+			RETURN CALCULATE ( MAX ( model_scorecard[f1_low] ), model_scorecard[model_name] = m )
 		formatString: 0.00
 		displayFolder: 4 Predictive
 		lineageTag: dcd20951-68c2-a3dc-8551-e949c163f6f9
 
-	/// How well the model ranks low-quality batches above good ones (0.5 = random).
+	/// Ranking quality, 0.5 = random (from Python).
 	measure 'ROC AUC Low' =
 			VAR m = [Selected Model]
-			RETURN CALCULATE ( MAX ( models[roc_auc_low] ), models[model] = m )
+			RETURN CALCULATE ( MAX ( model_scorecard[roc_auc_low] ), model_scorecard[model_name] = m )
 		formatString: 0.00
 		displayFolder: 4 Predictive
 		lineageTag: 28ac65b6-af0d-fe36-f687-659278a97166
 
-	/// Confusion matrix counts for the selected model.
+	/// Confusion matrix cell count for the selected model.
 	measure 'Batches For Selected Model' =
 			VAR m = [Selected Model]
-			RETURN CALCULATE ( COUNTROWS ( predictions ), predictions[model] = m )
+			RETURN CALCULATE ( COUNTROWS ( fact_prediction ), dim_model[model_name] = m )
 		formatString: #,0
 		displayFolder: 4 Predictive
 		lineageTag: 92da36d1-e9e9-a1ee-abae-ef45ea4d5cbc
 
-	/// Low-quality held-out batches each model flags correctly (of 49).
-	measure 'Low Quality Caught' = SUM ( model_comparison[low_caught] )
+	/// Low-quality held-out batches each model flags (of 49).
+	measure 'Low Quality Caught' = SUM ( model_scorecard[low_caught] )
 		formatString: #,0
 		displayFolder: 4 Predictive
 		lineageTag: 36044c98-cdb2-4130-3f82-2328a72f1e2a
 
-	/// Share of batches the team can re-review (assumption).
+	/// Mean macro F1 over 10 folds.
+	measure 'Cross-Validated Macro F1' = AVERAGE ( fact_cv_fold[f1_macro] )
+		formatString: 0.000
+		displayFolder: 4 Predictive
+		lineageTag: 07067f75-375a-02e5-d3e4-1b7d237a86e2
+
+	/// Review capacity chosen in the slicer (assumption).
 	measure 'Review Capacity Value' = SELECTEDVALUE ( 'Review Capacity %'[Value], 0.10 )
 		formatString: 0%
 		displayFolder: 5 Decision
 		lineageTag: 40f51a01-f4d7-1c28-fe63-9a5690a26488
 
-	/// Cost of one shipped low-quality batch, in reviews (assumption).
+	/// Cost of one shipped low-quality batch in reviews (assumption).
 	measure 'Shipped Defect Cost Value' = SELECTEDVALUE ( 'Shipped Defect Cost'[Value], 10 )
 		formatString: 0
 		displayFolder: 5 Decision
 		lineageTag: 00c0c38f-644a-ad23-d868-b1b45d2a17e0
 
-	/// All held-out batches.
-	measure 'All Scored Batches' = CALCULATE ( [Scored Batches], REMOVEFILTERS ( review_queue ), REMOVEFILTERS ( risk_groups ) )
+	/// All held-out batches, ignoring filters.
+	measure 'All Scored Batches' = CALCULATE ( [Scored Batches], ALL ( fact_review_queue ) )
 		formatString: #,0
 		displayFolder: 5 Decision
 		lineageTag: df135fa4-658c-44fe-5b4b-bbdc45355308
 
 	/// All low-quality held-out batches (49).
-	measure 'All Low Quality' = CALCULATE ( [Low Quality In Group], REMOVEFILTERS ( review_queue ), REMOVEFILTERS ( risk_groups ) )
+	measure 'All Low Quality' = CALCULATE ( [Low Quality In Group], ALL ( fact_review_queue ) )
 		formatString: #,0
 		displayFolder: 5 Decision
 		lineageTag: 99780edb-7f87-a5e8-ccfd-9985875b2d94
@@ -234,45 +241,45 @@ table _Measures
 		displayFolder: 5 Decision
 		lineageTag: 7c287f54-8c8a-9b35-46f9-1d4edf287cf7
 
-	/// Batches the risk groups send to extra review (High + Medium).
+	/// High + Medium Risk batches.
 	measure 'Additional Reviews Required' = [High Risk Batches] + [Medium Risk Batches]
 		formatString: #,0
 		displayFolder: 5 Decision
 		lineageTag: 8893cd93-480a-5fe2-23ed-3acfcfd7b002
 
-	/// Recommended reviews as a share of capacity (over 100% = plan exceeds capacity).
+	/// Recommended reviews as a share of capacity.
 	measure 'Capacity Utilisation' = DIVIDE ( [Additional Reviews Required], [Review Capacity] )
 		formatString: 0%
 		displayFolder: 5 Decision
 		lineageTag: a77075c9-96a9-69c8-120f-691c948a8cd3
 
-	/// Low-quality batches found by reviewing the top-ranked batches up to capacity.
+	/// Low-quality batches found reviewing the top-ranked batches up to capacity.
 	measure 'Defects Found Within Capacity' =
 			VAR cap = [Review Capacity]
-			RETURN CALCULATE ( SUM ( review_queue[is_low] ), REMOVEFILTERS ( risk_groups ), FILTER ( ALL ( review_queue ), review_queue[queue_rank] <= cap ) )
+			RETURN CALCULATE ( SUM ( fact_review_queue[is_low_quality] ), FILTER ( ALL ( fact_review_queue ), fact_review_queue[queue_rank] <= cap ) )
 		formatString: #,0
 		displayFolder: 5 Decision
 		lineageTag: f5c0ac95-cb16-5d3e-04a7-15b2a09965e4
 
-	/// Share of all low-quality batches found within capacity (random review finds the capacity %).
+	/// Share of all low-quality batches found within capacity.
 	measure 'Potential Risk Reduction' = DIVIDE ( [Defects Found Within Capacity], [All Low Quality] )
 		formatString: 0%
 		displayFolder: 5 Decision
 		lineageTag: 89ff6a7f-d67a-dd34-9128-36cea43e197b
 
-	/// Low-quality batches found per 100 reviews (random review finds about 3.8).
+	/// Low-quality batches found per 100 reviews (random: about 3.8).
 	measure 'Review Efficiency' = DIVIDE ( [Defects Found Within Capacity], [Review Capacity] ) * 100
 		formatString: 0.0
 		displayFolder: 5 Decision
 		lineageTag: 2843554e-d639-6f20-7b4b-3172da142e91
 
-	/// Cost if nothing is re-reviewed (cost units).
+	/// Cost if nothing is re-reviewed.
 	measure 'Cost Release All' = [All Low Quality] * [Shipped Defect Cost Value]
 		formatString: #,0
 		displayFolder: 5 Decision
 		lineageTag: 1afc1f6a-660a-9d03-5bab-094d0426e7f4
 
-	/// Cost of reviewing to capacity plus defects still shipped.
+	/// Reviews plus defects still shipped.
 	measure 'Cost Review Within Capacity' = [Review Capacity] + ( [All Low Quality] - [Defects Found Within Capacity] ) * [Shipped Defect Cost Value]
 		formatString: #,0
 		displayFolder: 5 Decision

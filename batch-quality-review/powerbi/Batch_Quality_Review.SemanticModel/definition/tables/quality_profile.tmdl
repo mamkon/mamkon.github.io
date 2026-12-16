@@ -1,3 +1,4 @@
+/// Analysis output from Python: average reading by category and the High vs Low gap.
 table quality_profile
 	lineageTag: cba0dc1b-df17-c832-32d3-f51d88a08c9f
 
@@ -12,6 +13,7 @@ table quality_profile
 
 	column low_quality
 		dataType: double
+		formatString: 0.000
 		lineageTag: f5cf0dec-3fce-2e81-eb81-f23f3745a0f0
 		summarizeBy: sum
 		sourceColumn: low_quality
@@ -20,6 +22,7 @@ table quality_profile
 
 	column standard_quality
 		dataType: double
+		formatString: 0.000
 		lineageTag: 63a99abf-b7fe-b02a-1522-fdb857bd0c84
 		summarizeBy: sum
 		sourceColumn: standard_quality
@@ -28,6 +31,7 @@ table quality_profile
 
 	column high_quality
 		dataType: double
+		formatString: 0.000
 		lineageTag: caf8d7b6-e060-f8d0-9056-5ca70ce4dabc
 		summarizeBy: sum
 		sourceColumn: high_quality
@@ -57,7 +61,7 @@ table quality_profile
 		mode: import
 		source =
 				let
-				  Source = Csv.Document(File.Contents("C:\BatchQualityReview\powerbi\data\quality_profile.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  Source = Csv.Document(File.Contents(DataFolder & "quality_profile.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"reading", type text}, {"low_quality", type number}, {"standard_quality", type number}, {"high_quality", type number}, {"gap_sd", type number}, {"gap_order", Int64.Type}}, "en-US")
 				in

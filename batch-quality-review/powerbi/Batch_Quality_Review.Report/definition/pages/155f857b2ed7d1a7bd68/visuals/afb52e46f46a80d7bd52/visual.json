@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "risk_groups"
+                      "Entity": "dim_risk_group"
                     }
                   },
                   "Property": "risk_group"
                 }
               },
-              "queryRef": "risk_groups.risk_group",
+              "queryRef": "dim_risk_group.risk_group",
               "nativeQueryRef": "risk_group",
               "active": true,
               "displayName": "Risk group"
@@ -133,7 +133,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "risk_groups"
+                            "Entity": "dim_risk_group"
                           }
                         },
                         "Property": "risk_group"
@@ -174,7 +174,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "risk_groups"
+                            "Entity": "dim_risk_group"
                           }
                         },
                         "Property": "risk_group"
@@ -215,7 +215,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "risk_groups"
+                            "Entity": "dim_risk_group"
                           }
                         },
                         "Property": "risk_group"
@@ -343,6 +343,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
