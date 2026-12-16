@@ -8,15 +8,15 @@
 [Total Batches] =
     COUNTROWS ( fact_batch )
 
-// Mean expert quality score (observed 3 to 9).
+// Mean expert quality score (observed 3-9).
 [Average Quality Score] =
     AVERAGE ( fact_batch[quality_score] )
 
-// Batches scoring 3 to 4.
+// Batches scoring 3-4.
 [Low Quality Batches] =
     CALCULATE ( [Total Batches], dim_quality_category[quality_category] = "Low Quality" )
 
-// Batches scoring 7 to 9.
+// Batches scoring 7-9.
 [High Quality Batches] =
     CALCULATE ( [Total Batches], dim_quality_category[quality_category] = "High Quality" )
 
@@ -212,7 +212,7 @@
 
 // fact_batch: groups batches by alcohol level so the band can be a chart axis
 fact_batch[Alcohol Band] =
-    SWITCH ( TRUE (), fact_batch[alcohol] < 10, "Below 10%", fact_batch[alcohol] < 11, "10% to 11%", fact_batch[alcohol] < 12, "11% to 12%", "12% and above" )
+    SWITCH ( TRUE (), fact_batch[alcohol] < 10, "Below 10%", fact_batch[alcohol] < 11, "10-11%", fact_batch[alcohol] < 12, "11-12%", "12%+" )
 
 // fact_batch: sort key for Alcohol Band
 fact_batch[Alcohol Band Order] =

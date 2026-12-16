@@ -8,19 +8,19 @@ table _Measures
 		displayFolder: 1 Core KPIs
 		lineageTag: 085b088a-b656-0f53-f6db-dc7cd84757de
 
-	/// Mean expert quality score (observed 3 to 9).
+	/// Mean expert quality score (observed 3-9).
 	measure 'Average Quality Score' = AVERAGE ( fact_batch[quality_score] )
 		formatString: 0.00
 		displayFolder: 1 Core KPIs
 		lineageTag: 9ae6cdd1-b0fb-a9fb-3f23-4c80c3602372
 
-	/// Batches scoring 3 to 4.
+	/// Batches scoring 3-4.
 	measure 'Low Quality Batches' = CALCULATE ( [Total Batches], dim_quality_category[quality_category] = "Low Quality" )
 		formatString: #,0
 		displayFolder: 1 Core KPIs
 		lineageTag: 7ec10ce4-23b0-a163-a6e0-daf8f3e3e4ef
 
-	/// Batches scoring 7 to 9.
+	/// Batches scoring 7-9.
 	measure 'High Quality Batches' = CALCULATE ( [Total Batches], dim_quality_category[quality_category] = "High Quality" )
 		formatString: #,0
 		displayFolder: 1 Core KPIs
