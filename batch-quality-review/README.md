@@ -1,7 +1,9 @@
 # Which Batches Need Additional Quality Review?
 ### Using Analytics to Support Quality Assurance Decisions
 
-**Case study:** https://mamkon.github.io/batch-quality-review/ · **Dashboard:** https://mamkon.github.io/batch-quality-review/dashboard/
+**Case study:** https://mamkon.github.io/batch-quality-review/ · **Interactive dashboard:** https://mamkon.github.io/batch-quality-review/dashboard/
+
+![Project workflow](images/batch_quality_workflow.png)
 
 > Illustrative scenario: Quinta do Minho is a fictional beverage producer. Data: Wine Quality (Cortez et al., 2009), UCI Machine Learning Repository, CC BY 4.0. Wine is the demonstration dataset; the method applies to food, beverage, pharmaceutical, consumer goods and manufacturing quality teams.
 
