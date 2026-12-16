@@ -1,0 +1,126 @@
+{
+  "name": "Batch Quality Review",
+  "dataColors": [
+    "#6C263E",
+    "#E58A97",
+    "#42794F",
+    "#C4A7A9",
+    "#752B44",
+    "#EBD0D9",
+    "#4E1A2C",
+    "#9A7C86"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#4E1A2C",
+  "tableAccent": "#6C263E",
+  "good": "#42794F",
+  "neutral": "#C4A7A9",
+  "bad": "#6C263E",
+  "maximum": "#6C263E",
+  "center": "#E58A97",
+  "minimum": "#FBF7F8",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#4E1A2C"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#4E1A2C"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#7A5C66"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#6C263E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#EBD0D9"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#4E1A2C"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FBF7F8"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#6C263E"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#4E1A2C"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

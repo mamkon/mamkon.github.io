@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="description" content="A quality assurance decision-support case study: which production batches should receive additional review before release? Descriptive, diagnostic, predictive and prescriptive analytics with Python, SQL and Power BI.">
+<title>Which Batches Need Additional Quality Review? | Portfolio Case Study</title>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mamkon.github.io/batch-quality-review/">
+  <meta property="og:title" content="Which Batches Need Additional Quality Review?">
+  <meta property="og:description" content="Risk-based quality review: reviewing 10% of batches finds 45% of low-quality ones. Python, SQL and Power BI decision support.">
+  <meta property="og:image" content="https://mamkon.github.io/batch-quality-review/images/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Which Batches Need Additional Quality Review?">
+  <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .bq { max-width: 980px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .bq > * + * { margin-top: 1.25rem; }
+  .bq h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; color: #4E1A2C; }
+  .bq h2 { font-size: 1.4rem; margin-top: 2.4rem; color: #4E1A2C; }
+  .bq h3 { margin-top: 1.4rem; }
+  .bq ul, .bq ol { padding-left: 1.4rem; }
+  .bq img { display: block; max-width: 100%; height: auto; border: 1px solid #EBD0D9; border-radius: 8px; }
+  .bq figcaption { font-size: 12px; color: #7A5C66; margin-top: .5rem; }
+  .bq .eyebrow { color: #6C263E; }
+  .bq .meta { font-size: 12px; color: #7A5C66; }
+  .bq .button { background: #6C263E; }
+  .bq .button:hover { background: #4E1A2C; }
+  .bq .button.light { background: #fff; color: #4E1A2C; border-color: #EBD0D9; }
+  .bq .text-link { color: #6C263E; }
+  .bq .scenario { padding: 16px 18px; background: #FBF7F8; border-left: 5px solid #6C263E; border-radius: 0; }
+  .bq .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .bq .kpi { border: 1px solid #EBD0D9; border-radius: 10px; padding: 16px; text-align: center; background: #fff; }
+  .bq .kpi strong { display: block; font-size: 1.9rem; line-height: 1.1; color: #6C263E; }
+  .bq .kpi span { font-size: 12px; color: #7A5C66; }
+  .bq .exec { padding: 18px 20px; background: #6C263E; color: #fff; border-radius: 10px; }
+  .bq .exec h2 { color: #fff; margin: 0 0 .5rem; font-size: 1.2rem; }
+  .bq .exec p { margin: .5rem 0 0; color: #F6E7EC; }
+  .bq .notice { padding: 12px 14px; background: #FFF6E5; border-left: 3px solid #B96C00; border-radius: 0; color: #614300; font-size: 13px; }
+  .bq .table-wrap { overflow-x: auto; }
+  .bq table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .bq th, .bq td { padding: .6rem .7rem; text-align: left; border-bottom: 1px solid #F1E2E7; vertical-align: top; }
+  .bq th { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #7A5C66; }
+  .bq td.num, .bq th.num { text-align: right; white-space: nowrap; }
+  .bq tr.hl { background: #FBEFF2; font-weight: 600; }
+  .bq .scqa { display: grid; grid-template-columns: 150px 1fr; gap: 0; border: 1px solid #EBD0D9; border-radius: 10px; overflow: hidden; }
+  .bq .scqa div { padding: 12px 14px; border-bottom: 1px solid #F1E2E7; font-size: 14px; }
+  .bq .scqa div:nth-child(odd) { background: #FBF7F8; font-weight: 700; color: #6C263E; }
+  .bq .scqa div:nth-last-child(-n+2) { border-bottom: 0; }
+  .bq .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bq .two > div { border: 1px solid #EBD0D9; border-radius: 10px; padding: 14px 16px; }
+  .bq .two h3 { margin-top: 0; font-size: 15px; }
+  .bq .pill { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+  .bq .pill.h { background: #6C263E; color: #fff; } .bq .pill.m { background: #F6D3D9; color: #4E1A2C; } .bq .pill.l { background: #DCEBDF; color: #22482B; }
+  .bq .credit { padding: 16px 18px; border: 1px solid #EBD0D9; border-radius: 10px; background: #FBF7F8; }
+  @media (max-width: 760px) { .bq .two { grid-template-columns: 1fr; } .bq .scqa { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="bq">
+  <nav aria-label="Portfolio"><a class="text-link" href="../#projects">← Back to featured projects</a></nav>
+
+  <p class="eyebrow">Quality assurance · Decision support · Python, SQL and Power BI</p>
+  <h1>Which batches need additional quality review?</h1>
+  <p class="meta">Using analytics to support quality assurance decisions · Mamkon Mercy Oyeleke, Data Analytics &amp; Business Intelligence Consultant</p>
+
+  <p>Every producer that releases batches after lab tests and expert review faces the same trade-off. Extra review improves confidence but costs time, specialised people and production delays. Too little review lets lower-quality product reach customers. Food, beverage, pharmaceutical and consumer goods teams rarely have the capacity to re-check everything, so the real question is where to look first.</p>
+  <p>In this case study, I show how routine lab data can rank production batches by quality risk, so a quality team spends its limited review capacity where problems are most likely.</p>
+
+  <div class="exec">
+    <h2>Executive summary</h2>
+    <p>Low-quality batches are rare (3.8% of 6,497) and standard models that look 79% accurate find almost none of them. A risk score built from routine lab readings changes that: the 10% of batches it ranks highest contain <strong>45% of all low-quality batches</strong>, a low-quality rate of 17.7% against 3.8% on average. Reviewing that High Risk group first finds about <strong>4.7 times more problems per review</strong> than random spot checks, and beats releasing everything once a shipped low-quality batch costs more than about <strong>six reviews</strong>. The recommendation is a three-tier, risk-based review programme in which the expert panel keeps every release decision.</p>
+  </div>
+
+  <div class="actions">
+    <a class="button" href="dashboard/">Explore the six-page dashboard ↗</a>
+    <a class="button light" href="https://colab.research.google.com/github/mamkon/mamkon.github.io/blob/main/batch-quality-review/python/batch_quality_review.ipynb" target="_blank" rel="noopener noreferrer">Open the notebook in Google Colab ↗</a>
+    <a class="text-link" href="https://github.com/mamkon/mamkon.github.io/tree/main/batch-quality-review">SQL, Power BI kit and documentation on GitHub ↗</a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><strong>6,497</strong><span>Production batches, 11 lab readings each</span></div>
+    <div class="kpi"><strong>45%</strong><span>Of low-quality batches found by reviewing 10%</span></div>
+    <div class="kpi"><strong>17.7%</strong><span>Low-quality rate in the High Risk group (average 3.8%)</span></div>
+    <div class="kpi"><strong>≈ 6×</strong><span>Shipped-defect cost (in reviews) above which review pays off</span></div>
+  </div>
+
+  <h2>The scenario</h2>
+  <div class="scenario">
+    <p><strong>The management of Quinta do Minho</strong>, a fictional beverage producer, is facing a capacity problem in quality assurance. Every batch is lab-tested during production and rated by an expert panel before release, but there is not enough capacity to give every batch additional laboratory review.</p>
+    <p style="margin-bottom:0"><strong>As a Data Analyst working with the Quality Assurance team, I was tasked with presenting to stakeholders</strong> (the QA Manager, the Operations Manager, the Production Manager and Executive Leadership) <strong>an answer to one question: if only a subset of batches can undergo additional review, which should be selected first?</strong></p>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Stakeholder</th><th>Concern</th><th>What this analysis gives them</th></tr></thead>
+    <tbody>
+      <tr><td>QA Manager</td><td>Defective product reaching customers</td><td>How many low-quality batches each approach catches</td></tr>
+      <tr><td>Operations Manager</td><td>Keeping production moving</td><td>How many batches are held, and capacity utilisation</td></tr>
+      <tr><td>Production Manager</td><td>Unnecessary testing</td><td>How many reviews find nothing wrong</td></tr>
+      <tr><td>Executive Leadership</td><td>Balancing quality, cost and risk</td><td>A break-even rule for the review programme</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The story in seven steps</h2>
+  <div class="scqa">
+    <div>Situation</div><div>Batches are lab-tested and expert-rated before release. Extra review is possible but limited.</div>
+    <div>Complication</div><div>Re-reviewing every batch would stall production; reviewing at random wastes capacity because problems are rare.</div>
+    <div>Question</div><div>Which batches deserve additional review first?</div>
+    <div>Analysis</div><div>Descriptive, diagnostic, predictive and prescriptive analytics on 6,497 batches, with models tested on 1,300 held-out batches.</div>
+    <div>Insight</div><div>Volatile acidity and alcohol separate good from poor batches most; a risk score concentrates problems in a small group.</div>
+    <div>Recommendation</div><div>Three-tier, risk-based review: additional lab review for High Risk, supervisor review for Medium, standard release for Low.</div>
+    <div>Outcome</div><div>About 4.7 times more problems found per review than random checks, with the panel still in charge of release.</div>
+  </div>
+
+  <h2>The data</h2>
+  <p><strong>Wine Quality</strong> (Cortez et al., 2009), UCI Machine Learning Repository, CC BY 4.0: 1,599 red and 4,898 white batches from the Vinho Verde region's certification process, each with 11 routine lab readings (alcohol, volatile acidity, citric acid, residual sugar, chlorides, sulphates, density, pH, free and total sulfur dioxide, fixed acidity) and an expert rating. Wine is the demonstration dataset; the method transfers to any producer with lab tests and expert review. The data is regional, not one producer's, and contains no costs, capacity or dates.</p>
+  <p>Batches are grouped into <strong>Low Quality</strong> (3–4), <strong>Standard Quality</strong> (5–6) and <strong>High Quality</strong> (7–9). Only 5 batches score 9, too few for a separate premium category. All six validation checks pass (row counts, no missing values, valid score and pH ranges); 18% of batches repeat a lab profile, flagged rather than deleted and shown not to change the conclusions.</p>
+
+  <h2>What the data shows</h2>
+  <h3>Descriptive: quality problems are rare but real</h3>
+  <p>The average score is 5.82 and the pass rate (score 5+) is 96.2%. Only 246 batches (3.8%) are Low Quality, with similar rates for red (3.9%) and white (3.7%). Calling every batch Standard is already 76.5% accurate and finds nothing, so accuracy is the wrong yardstick.</p>
+
+  <h3>Diagnostic: two readings separate good from poor batches</h3>
+  <p><strong>Volatile acidity</strong>, linked to vinegar-like faults, is far higher in low-quality batches (0.465 vs 0.289 g/L), and <strong>alcohol</strong> is higher in high-quality batches (11.43% vs 10.26%, n = 1,277 vs 5,220; Welch's t-test for the means and Mann–Whitney U for the distributions both significant, holding for red and white separately). Density, chlorides and free sulfur dioxide follow.</p>
+  <p class="notice">These are associations in observational data, not causes. They justify watching these readings as early-warning signals, not changing production targets.</p>
+
+  <h3>Predictive: accuracy hides the problem</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Approach (1,300 held-out batches, 49 low quality)</th><th class="num">Accuracy</th><th class="num">Low batches found</th><th class="num">Precision</th><th class="num">ROC-AUC</th></tr></thead>
+    <tbody>
+      <tr><td>Status quo (no model)</td><td class="num">76.5%</td><td class="num">0 of 49</td><td class="num">n/a</td><td class="num">0.50</td></tr>
+      <tr><td>Logistic Regression</td><td class="num">78.8%</td><td class="num">1 of 49</td><td class="num">100% (1 of 1)</td><td class="num">0.74</td></tr>
+      <tr><td>k-Nearest Neighbours (k = 5)</td><td class="num">79.5%</td><td class="num">1 of 49</td><td class="num">16.7%</td><td class="num">0.70</td></tr>
+      <tr class="hl"><td>Balanced Logistic Regression</td><td class="num">50.6%</td><td class="num">29 of 49</td><td class="num">9.7%</td><td class="num">0.75</td></tr>
+    </tbody>
+  </table></div>
+  <p>The standard models look accurate and miss almost every problem batch. The balanced model, which weights mistakes on rare categories more heavily, finds 29 of 49 and ranks risk best (ROC-AUC 0.75), so it is used to order the review queue, not to grade product.</p>
+
+  <h3>Prescriptive: concentrate review where risk is</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Risk group</th><th>Action</th><th class="num">Batches</th><th class="num">Low quality</th><th class="num">Low-quality rate</th><th class="num">Share of all low found</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill h">High Risk</span></td><td>Additional laboratory review</td><td class="num">124 (9.5%)</td><td class="num">22</td><td class="num">17.7%</td><td class="num">44.9%</td></tr>
+      <tr><td><span class="pill m">Medium Risk</span></td><td>Supervisor review</td><td class="num">233 (17.9%)</td><td class="num">8</td><td class="num">3.4%</td><td class="num">16.3%</td></tr>
+      <tr><td><span class="pill l">Low Risk</span></td><td>Standard release</td><td class="num">943 (72.5%)</td><td class="num">19</td><td class="num">2.0%</td><td class="num">38.8%</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cut-offs were set on training data only and applied unchanged to held-out batches. The High Risk group holds low-quality batches at 4.7 times the average rate. Reviewing High and Medium Risk (27% of batches) covers 61% of low-quality batches. The honest caveat: 19 low-quality batches still sit in the Low Risk group, which is why the expert panel keeps every release decision.</p>
+  <p><strong>When does it pay?</strong> If one review costs 1 unit, reviewing the High Risk group beats releasing everything once a shipped low-quality batch costs more than about 5.6 reviews; above roughly 30, extending review to Medium Risk pays too. The <a class="text-link" href="dashboard/">dashboard</a> lets a producer set its own capacity and costs, because the data contains neither.</p>
+
+  <h2>Recommendations</h2>
+  <ol>
+    <li><strong>Adopt risk-based review, not automated grading.</strong> The model orders the queue; the panel decides release.</li>
+    <li><strong>Send High Risk batches (top 10%) to additional laboratory review and Medium Risk (next 20%) to a supervisor check.</strong></li>
+    <li><strong>Set review depth from real costs</strong> using the capacity curve: the costlier a shipped defect, the further down the queue it pays to go.</li>
+    <li><strong>Pilot on the producer's own batches</strong> before relying on the cut-offs.</li>
+    <li><strong>Monitor volatile acidity and alcohol</strong> as early-warning signals.</li>
+  </ol>
+
+  <h2>How it was built</h2>
+  <figure>
+    <img src="images/batch_quality_workflow.png" alt="Pipeline from data preparation through descriptive, diagnostic, predictive and prescriptive analytics to a verified SQL layer and a six-page Power BI solution." loading="lazy">
+    <figcaption>Pipeline, key components and decision flow.</figcaption>
+  </figure>
+  <div class="two">
+    <div><h3>Python (Google Colab)</h3><p>Data validation, hypothesis tests, correlations, four models with 10-fold cross-validation, ROC and precision-recall curves, risk segmentation and the capacity curve. Loads straight from UCI, so anyone can rerun it.</p></div>
+    <div><h3>SQL (SQLite)</h3><p>A star schema with four fact tables and four dimensions, 13 documented queries (validation, distribution, key factors, risk segmentation, top-quality benchmarks, review queue with window functions) and 29 of 29 checks matching Python. Run locally, scripts on GitHub.</p></div>
+    <div><h3>Power BI</h3><p>A six-page solution (Executive Overview, What Drives Quality?, Risk Segmentation, Quality Intelligence, Predictive Analytics, Decision Support) with Power Query steps, a theme and explained DAX measures, built in Power BI Desktop and shared as a project on GitHub.</p></div>
+    <div><h3>Browser dashboard</h3><p>The same six pages in Chart.js with capacity and cost sliders, so stakeholders can explore the findings without Power BI.</p></div>
+  </div>
+
+  <h2>Limitations and future enhancements</h2>
+  <ul>
+    <li>Only 49 low-quality batches in the test set; each one moves recall by about 2 points.</li>
+    <li>The target is expert judgement, so no model can be more consistent than the panel.</li>
+    <li>Red and white batches are modelled together; separate models may perform better.</li>
+    <li><strong>Next:</strong> add production dates for statistical process control charts, use the producer's own costs and capacity, and track pilot results to recalibrate the cut-offs.</li>
+  </ul>
+
+  <div class="credit"><strong>Learning foundation.</strong> This case study builds on my studies at Toronto Metropolitan University's Chang School of Continuing Education, in Data Analytics: Advanced Methods with Dr. Ceni Babaoglu and teaching assistant Sazia Afreen.</div>
+
+  <h2>Tools and sources</h2>
+  <p>Python (pandas, scikit-learn, SciPy, seaborn) · Google Colab · SQLite · Power BI, Power Query and DAX · Chart.js</p>
+  <p class="meta">Data: Cortez, P., Cerdeira, A., Almeida, F., Matos, T., &amp; Reis, J. (2009). Modeling wine preferences by data mining from physicochemical properties. <em>Decision Support Systems, 47</em>(4), 547–553. UCI Machine Learning Repository, CC BY 4.0. Quinta do Minho is fictional; nothing here describes a real company.</p>
+</main>
+</body>
+</html>

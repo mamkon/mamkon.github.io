@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Batch Quality Review Dashboard | Quality Intelligence and Decision Support</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FBF7F8; color: #4E1A2C; font-family: "Segoe UI", Inter, system-ui, -apple-system, Arial, sans-serif; }
+  .app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+  .side { background: #6C263E; padding: 22px 14px; display: flex; flex-direction: column; gap: 8px; position: sticky; top: 0; height: 100vh; }
+  .brand { color: #fff; font-weight: 700; font-size: 15px; line-height: 1.3; margin: 0 6px 14px; }
+  .brand small { display: block; color: #EBD0D9; font-weight: 400; font-size: 11.5px; margin-top: 4px; }
+  .nav { background: transparent; border: 0; color: #F6E7EC; text-align: left; padding: 11px 14px; border-radius: 22px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .nav:hover { background: rgba(235, 208, 217, .15); }
+  .nav[aria-selected="true"] { background: #EBD0D9; color: #4E1A2C; }
+  .nav span { display: block; font-size: 10.5px; font-weight: 400; opacity: .8; }
+  .side .back { margin-top: auto; color: #EBD0D9; font-size: 12px; padding: 0 8px; }
+  main { padding: 20px 24px 40px; min-width: 0; }
+  .title { background: #752B44; color: #fff; border-radius: 8px; padding: 12px 18px; text-align: center; }
+  .title h1 { margin: 0; font-size: 1.35rem; }
+  .title p { margin: 4px 0 0; font-size: 12px; color: #F3DCE3; }
+  .q { margin: 14px 0 12px; font-size: 14px; color: #7A5C66; }
+  .q b { color: #4E1A2C; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .kpi { background: #fff; border: 1px solid #EBD0D9; border-radius: 10px; padding: 12px 14px; text-align: center; }
+  .kpi strong { display: block; font-size: 1.65rem; color: #6C263E; line-height: 1.15; }
+  .kpi span { font-size: 11.5px; color: #7A5C66; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card { background: #fff; border: 1px solid #EBD0D9; border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  .card h3 { margin: 0 0 8px; font-size: 13.5px; text-align: center; }
+  .box { position: relative; height: 270px; }
+  .note { font-size: 12.5px; color: #7A5C66; margin-top: 8px; }
+  .insight { background: #fff; border-left: 5px solid #6C263E; border-radius: 0; padding: 12px 14px; font-size: 13px; margin-top: 14px; }
+  .assume { background: #FFF6E5; border-left: 4px solid #B96C00; padding: 10px 12px; font-size: 12.5px; color: #614300; margin-top: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid #F1E2E7; text-align: left; }
+  th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: #7A5C66; }
+  td.n, th.n { text-align: right; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .pill.h { background: #6C263E; color: #fff; } .pill.m { background: #F6D3D9; color: #4E1A2C; } .pill.l { background: #DCEBDF; color: #22482B; }
+  .cm td { text-align: center; font-size: 15px; font-weight: 700; padding: 12px 6px; }
+  .control { background: #fff; border: 1px solid #EBD0D9; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+  .control label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
+  .control input[type=range] { width: 100%; accent-color: #6C263E; }
+  .control select { width: 100%; padding: 7px; border: 1px solid #EBD0D9; border-radius: 6px; font: inherit; color: #4E1A2C; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .foot { font-size: 11.5px; color: #9A7C86; margin-top: 18px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; } .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; }
+    .brand { width: 100%; } .side .back { margin-top: 0; } .grid, .grid.three, .controls { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" role="tablist" aria-label="Report pages">
+    <div class="brand">Batch Quality Review<small>Quality intelligence and decision support</small></div>
+    <button class="nav" role="tab" aria-selected="true" data-p="p1">Executive Overview<span>Descriptive</span></button>
+    <button class="nav" role="tab" aria-selected="false" data-p="p2">What Drives Quality?<span>Diagnostic</span></button>
+    <button class="nav" role="tab" aria-selected="false" data-p="p3">Risk Segmentation<span>Prescriptive</span></button>
+    <button class="nav" role="tab" aria-selected="false" data-p="p4">Quality Intelligence<span>Diagnostic</span></button>
+    <button class="nav" role="tab" aria-selected="false" data-p="p5">Predictive Analytics<span>Predictive</span></button>
+    <button class="nav" role="tab" aria-selected="false" data-p="p6">Decision Support<span>Prescriptive</span></button>
+    <a class="back" href="../">← Back to the case study</a>
+  </nav>
+  <main>
+    <header class="title"><h1 id="ptitle">Executive Overview</h1>
+      <p>Illustrative scenario: Quinta do Minho is a fictional producer. Data: UCI Wine Quality (Cortez et al., 2009), 6,497 batches, CC BY 4.0.</p></header>
+
+    <section id="p1" role="tabpanel">
+      <p class="q"><b>Question:</b> Is quality variation significant enough to justify risk-based review?</p>
+      <div class="kpis" id="k1"></div>
+      <div class="grid">
+        <div class="card"><h3>Batches by Quality Score</h3><div class="box"><canvas id="c_scores" role="img" aria-label="Batches by quality score"></canvas></div></div>
+        <div class="card"><h3>Quality Mix: Red vs White (% of batches)</h3><div class="box"><canvas id="c_types" role="img" aria-label="Quality category share by product type"></canvas></div></div>
+      </div>
+      <div class="insight"><b>Recommendation.</b> Quality problems are rare (about 1 batch in 26) but real, so review effort should be targeted, not spread evenly. Rank batches by predicted risk, send the High Risk group to additional laboratory review and the Medium Risk group to a supervisor check, and keep the expert panel in charge of every release decision.</div>
+    </section>
+
+    <section id="p2" role="tabpanel" hidden>
+      <p class="q"><b>Question:</b> Which characteristics influence quality outcomes?</p>
+      <div class="control" style="max-width:360px"><label for="catSel">Quality category for the KPI cards</label>
+        <select id="catSel"><option value="all">All batches</option><option value="0">Low Quality</option><option value="1">Standard Quality</option><option value="2">High Quality</option></select></div>
+      <div class="kpis" id="k2"></div>
+      <div class="grid">
+        <div class="card"><h3>Correlation With Quality Score (Spearman)</h3><div class="box" style="height:300px"><canvas id="c_corr" role="img" aria-label="Correlation of each lab reading with quality"></canvas></div></div>
+        <div class="card"><h3>Alcohol and Volatile Acidity by Category</h3><div class="grid" style="gap:8px">
+          <div class="box" style="height:300px"><canvas id="c_alc" role="img" aria-label="Average alcohol by category"></canvas></div>
+          <div class="box" style="height:300px"><canvas id="c_va" role="img" aria-label="Average volatile acidity by category"></canvas></div></div></div>
+      </div>
+      <div class="insight">Alcohol has the strongest positive link with quality; density, chlorides and volatile acidity the strongest negative links. These are <b>associations, not causes</b>: screening signals, not production targets.</div>
+    </section>
+
+    <section id="p3" role="tabpanel" hidden>
+      <p class="q"><b>Question:</b> Which batches deserve additional attention? <span style="font-size:12px">(1,300 held-out batches; cut-offs set on training data)</span></p>
+      <div class="kpis" id="k3"></div>
+      <div class="grid three">
+        <div class="card"><h3>Low-Quality Rate by Risk Group</h3><div class="box"><canvas id="c_segrate" role="img" aria-label="Low-quality rate by risk group"></canvas></div><p class="note">Dashed line: 3.8% average.</p></div>
+        <div class="card"><h3>Risk Group by Product Type</h3><div class="box"><canvas id="c_segtype" role="img" aria-label="Risk groups by product type"></canvas></div></div>
+        <div class="card"><h3>Segmentation Matrix (batches)</h3><table id="t_segmat"></table><p class="note">Rows: risk group. Columns: actual quality category.</p></div>
+      </div>
+    </section>
+
+    <section id="p4" role="tabpanel" hidden>
+      <p class="q"><b>Question:</b> What profile characterises high-quality products?</p>
+      <div class="kpis" id="k4"></div>
+      <div class="grid">
+        <div class="card"><h3>High vs Low Quality Profile (0–1 scaled)</h3><div class="box" style="height:320px"><canvas id="c_radar" role="img" aria-label="Radar chart comparing high and low quality profiles"></canvas></div></div>
+        <div class="card"><h3>Benchmark: Gap Between High and Low (SD units)</h3><div class="box" style="height:320px"><canvas id="c_gap" role="img" aria-label="Gap in standard deviation units for each reading"></canvas></div></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>Profile Benchmark Table</h3><table id="t_prof"></table></div>
+    </section>
+
+    <section id="p5" role="tabpanel" hidden>
+      <p class="q"><b>Question:</b> Can quality risk be identified before release? <span style="font-size:12px">(metrics for finding Low Quality batches)</span></p>
+      <div class="control" style="max-width:380px"><label for="modelSel">Model</label><select id="modelSel"></select></div>
+      <div class="kpis" id="k5"></div>
+      <div class="grid three">
+        <div class="card"><h3>Confusion Matrix</h3><table class="cm" id="t_cm"></table><p class="note">Rows: actual. Columns: predicted. Top-left: low-quality batches caught.</p></div>
+        <div class="card"><h3>Low-Quality Batches Caught (of 49)</h3><div class="box"><canvas id="c_caught" role="img" aria-label="Low-quality batches caught by each model"></canvas></div></div>
+        <div class="card"><h3>What Raises Low-Quality Risk</h3><div class="box"><canvas id="c_imp" role="img" aria-label="Feature weights toward low quality"></canvas></div></div>
+      </div>
+      <div class="insight"><b>In business terms:</b> the standard models are about 79% accurate yet find only 1 of 49 low-quality batches. The balanced model finds 29, at the price of many false alarms, and ranks risk well enough (ROC-AUC 0.75) to order a review queue. It supports the panel; it does not replace it.</div>
+    </section>
+
+    <section id="p6" role="tabpanel" hidden>
+      <p class="q"><b>Question:</b> What should the quality team do?</p>
+      <div class="controls">
+        <div class="control"><label for="cap"><span>Review capacity (% of batches)</span><span id="capOut">10%</span></label><input type="range" id="cap" min="0" max="50" step="5" value="10"></div>
+        <div class="control"><label for="cost"><span>Cost of one shipped low-quality batch (in reviews)</span><span id="costOut">10</span></label><input type="range" id="cost" min="1" max="50" step="1" value="10"></div>
+      </div>
+      <div class="kpis" id="k6"></div>
+      <div class="grid">
+        <div class="card"><h3>Review Capacity vs Low-Quality Batches Found</h3><div class="box"><canvas id="c_curve" role="img" aria-label="Share of low-quality batches found by review capacity"></canvas></div></div>
+        <div class="card"><h3>Quality Review Queue (top 25)</h3><div style="max-height:270px;overflow:auto"><table id="t_queue"></table></div></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>Decision Rules</h3><table>
+        <tr><th>Risk group</th><th>Rule</th><th>Action</th></tr>
+        <tr><td><span class="pill h">High Risk</span></td><td>Top 10% of risk scores</td><td>Additional laboratory review</td></tr>
+        <tr><td><span class="pill m">Medium Risk</span></td><td>Next 20%</td><td>Supervisor review</td></tr>
+        <tr><td><span class="pill l">Low Risk</span></td><td>Remaining 70%</td><td>Standard release (panel as usual)</td></tr></table></div>
+      <div class="assume">Review capacity and costs are adjustable assumptions, not data. The dataset holds no capacity or cost figures; counts come from 1,300 held-out batches.</div>
+    </section>
+
+    <p class="foot">Portfolio project by Mamkon Mercy Oyeleke · Python, SQLite, Chart.js · Learning foundation: TMU Chang School.</p>
+  </main>
+</div>
+<script src="chart.umd.js"></script>
+<script>
+const WINE = '#6C263E', ROSE = '#E58A97', GREEN = '#42794F', MAUVE = '#C4A7A9', CAT = [WINE, ROSE, GREEN];
+const CATS = ['Low Quality', 'Standard Quality', 'High Quality'], GROUPS = ['High Risk', 'Medium Risk', 'Low Risk'];
+const fmt = n => Math.round(n).toLocaleString('en-CA'), pct = (n, d = 1) => (n * 100).toFixed(d) + '%';
+Chart.defaults.font.family = getComputedStyle(document.body).fontFamily; Chart.defaults.color = '#7A5C66';
+const grid = { color: '#F1E2E7' }, noGrid = { display: false };
+const kpi = (v, l) => `<div class="kpi"><strong>${v}</strong><span>${l}</span></div>`;
+const charts = {};
+const draw = (id, cfg) => { charts[id] && charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); };
+const labelPlugin = { id: 'lbl', afterDatasetsDraw(c, a, o) { if (!o || !o.on) return; const ctx = c.ctx; ctx.save(); ctx.font = '600 11px ' + Chart.defaults.font.family; ctx.fillStyle = '#4E1A2C';
+  c.data.datasets.forEach((ds, i) => c.getDatasetMeta(i).data.forEach((el, j) => { const v = ds.data[j]; if (v == null) return; const t = o.fmt ? o.fmt(v) : v;
+    if (c.options.indexAxis === 'y') { ctx.textAlign = v >= 0 ? 'left' : 'right'; ctx.textBaseline = 'middle'; ctx.fillText(t, el.x + (v >= 0 ? 4 : -4), el.y); }
+    else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(t, el.x, el.y - 3); } })); ctx.restore(); } };
+Chart.register(labelPlugin);
+
+document.querySelectorAll('.nav').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.nav').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('[role=tabpanel]').forEach(p => p.hidden = p.id !== b.dataset.p);
+  document.getElementById('ptitle').textContent = b.childNodes[0].textContent.trim();
+}));
+
+fetch('data.json').then(r => r.json()).then(D => {
+  // Page 1
+  k1.innerHTML = kpi(fmt(D.kpi.total), 'Total batches') + kpi(D.kpi.avg.toFixed(2), 'Average quality score') +
+    kpi(fmt(D.kpi.low), `Low-quality batches (${pct(D.kpi.low / D.kpi.total)})`) + kpi(fmt(D.kpi.high), `High-quality batches (${pct(D.kpi.high / D.kpi.total)})`) +
+    kpi(pct(D.kpi.pass), 'Quality pass rate (score 5+)');
+  const sc = Object.keys(D.scores);
+  draw('c_scores', { type: 'bar', data: { labels: sc, datasets: [{ data: sc.map(s => D.scores[s]), backgroundColor: sc.map(s => s <= 4 ? WINE : s <= 6 ? ROSE : GREEN), borderRadius: 5, maxBarThickness: 46 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false }, lbl: { on: true, fmt } }, scales: { y: { grid, grace: '10%' }, x: { grid: noGrid, title: { display: true, text: 'Expert quality score' } } } } });
+  draw('c_types', { type: 'bar', data: { labels: D.types.map(t => t.t), datasets: ['low', 'std', 'high'].map((k, i) => ({ label: CATS[i], data: D.types.map(t => +(t[k] * 100).toFixed(1)), backgroundColor: CAT[i], maxBarThickness: 48 })) },
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.raw}%` } } }, scales: { x: { stacked: true, max: 100, grid }, y: { stacked: true, grid: noGrid } } } });
+
+  // Page 2
+  const P = Object.fromEntries(D.profile.map(r => [r.reading, r]));
+  const avgAll = (r) => (P[r]['Low Quality'] * D.kpi.low + P[r]['Standard Quality'] * (D.kpi.total - D.kpi.low - D.kpi.high) + P[r]['High Quality'] * D.kpi.high) / D.kpi.total;
+  const drawK2 = () => { const c = catSel.value, v = r => c === 'all' ? avgAll(r) : P[r][CATS[+c]];
+    k2.innerHTML = kpi(v('alcohol').toFixed(2) + '%', 'Average alcohol') + kpi(v('volatile acidity').toFixed(3), 'Average volatile acidity (g/L)') +
+      kpi(v('sulphates').toFixed(3), 'Average sulphates (g/L)') + kpi(v('density').toFixed(4), 'Average density (g/cm³)'); };
+  catSel.addEventListener('change', drawK2); drawK2();
+  const corr = [...D.corr].sort((a, b) => b.spearman_with_quality - a.spearman_with_quality);
+  draw('c_corr', { type: 'bar', data: { labels: corr.map(r => r[Object.keys(r)[0]]), datasets: [{ data: corr.map(r => r.spearman_with_quality), backgroundColor: corr.map(r => r.spearman_with_quality >= 0 ? GREEN : WINE), borderRadius: 4, maxBarThickness: 18 }] },
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false }, lbl: { on: true, fmt: v => v.toFixed(2) } }, scales: { x: { grid, min: -0.5, max: 0.6 }, y: { grid: noGrid } } } });
+  const catBar = (id, r, dec, title) => draw(id, { type: 'bar', data: { labels: ['Low', 'Standard', 'High'], datasets: [{ data: CATS.map(c => +P[r][c].toFixed(dec)), backgroundColor: CAT, borderRadius: 5, maxBarThickness: 40 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false }, title: { display: true, text: title }, lbl: { on: true, fmt: v => v.toFixed(dec) } }, scales: { y: { grid, beginAtZero: r !== 'alcohol', grace: '8%' }, x: { grid: noGrid } } } });
+  catBar('c_alc', 'alcohol', 2, 'Alcohol (%)'); catBar('c_va', 'volatile acidity', 3, 'Volatile acidity (g/L)');
+
+  // Page 3
+  const S = Object.fromEntries(D.segments.map(s => [s.g, s]));
+  k3.innerHTML = GROUPS.map(g => kpi(fmt(S[g].n), g + ' batches')).join('') + kpi(pct(S['High Risk'].n / D.test_n), 'Risk rate (High Risk share)');
+  const avgRate = D.test_low / D.test_n;
+  draw('c_segrate', { type: 'bar', data: { labels: GROUPS, datasets: [{ data: GROUPS.map(g => +(S[g].low / S[g].n * 100).toFixed(1)), backgroundColor: CAT, borderRadius: 5, maxBarThickness: 48 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false }, lbl: { on: true, fmt: v => v + '%' } }, scales: { y: { grid, grace: '12%', title: { display: true, text: '% low quality' } }, x: { grid: noGrid } } },
+    plugins: [{ id: 'avg', afterDatasetsDraw(c) { const y = c.scales.y.getPixelForValue(avgRate * 100), ctx = c.ctx; ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = '#7A5C66'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(c.chartArea.left, y); ctx.lineTo(c.chartArea.right, y); ctx.stroke(); ctx.restore(); } }] });
+  draw('c_segtype', { type: 'bar', data: { labels: GROUPS, datasets: ['Red', 'White'].map((t, i) => ({ label: t, data: GROUPS.map(g => (D.seg_type.find(r => r.g === g && r.t === t) || { n: 0 }).n), backgroundColor: i ? MAUVE : WINE, maxBarThickness: 40 })) },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }, scales: { y: { stacked: true, grid }, x: { stacked: true, grid: noGrid } } } });
+  t_segmat.innerHTML = '<tr><th></th><th class="n">Low</th><th class="n">Standard</th><th class="n">High</th><th class="n">Total</th></tr>' +
+    GROUPS.map(g => { const v = [0, 1, 2].map(c => (D.seg_cat.find(r => r.g === g && r.c === c) || { n: 0 }).n);
+      return `<tr><td>${g}</td>${v.map(x => `<td class="n">${fmt(x)}</td>`).join('')}<td class="n"><b>${fmt(v.reduce((a, b) => a + b))}</b></td></tr>`; }).join('');
+
+  // Page 4
+  const order = D.profile.map(r => r.reading);
+  k4.innerHTML = kpi(P['alcohol']['High Quality'].toFixed(2) + '%', 'High quality: alcohol') + kpi(P['volatile acidity']['High Quality'].toFixed(3), 'High quality: volatile acidity') +
+    kpi(P['density']['High Quality'].toFixed(4), 'High quality: density') + kpi(P['chlorides']['High Quality'].toFixed(3), 'High quality: chlorides');
+  const radarR = order.slice(0, 8), scale = r => { const vals = CATS.map(c => P[r][c]); const mn = Math.min(...vals), mx = Math.max(...vals); return c => mx === mn ? 0.5 : (P[r][c] - mn) / (mx - mn); };
+  draw('c_radar', { type: 'radar', data: { labels: radarR, datasets: [
+      { label: 'High Quality', data: radarR.map(r => +scale(r)('High Quality').toFixed(2)), borderColor: GREEN, backgroundColor: 'rgba(66,121,79,.15)', pointBackgroundColor: GREEN },
+      { label: 'Low Quality', data: radarR.map(r => +scale(r)('Low Quality').toFixed(2)), borderColor: WINE, backgroundColor: 'rgba(108,38,62,.12)', pointBackgroundColor: WINE, borderDash: [5, 3] }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }, scales: { r: { min: 0, max: 1, ticks: { display: false }, grid: { color: '#F1E2E7' } } } } });
+  const gapKey = Object.keys(D.profile[0]).find(k => k.startsWith('High vs Low'));
+  draw('c_gap', { type: 'bar', data: { labels: order, datasets: [{ data: D.profile.map(r => +r[gapKey].toFixed(2)), backgroundColor: D.profile.map(r => r[gapKey] >= 0 ? GREEN : WINE), borderRadius: 4, maxBarThickness: 18 }] },
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false }, lbl: { on: true, fmt: v => v.toFixed(2) } }, scales: { x: { grid, min: -1.4, max: 1.4 }, y: { grid: noGrid } } } });
+  t_prof.innerHTML = '<tr><th>Reading</th><th class="n">Low Quality</th><th class="n">Standard</th><th class="n">High Quality</th><th class="n">Gap (SD units)</th></tr>' +
+    D.profile.map(r => `<tr><td>${r.reading}</td>${CATS.map(c => `<td class="n">${r[c] < 1 ? r[c].toFixed(3) : r[c].toFixed(2)}</td>`).join('')}<td class="n"><b>${r[gapKey].toFixed(2)}</b></td></tr>`).join('');
+
+  // Page 5
+  const M = Object.fromEntries(D.models.map(m => [m.key, m]));
+  modelSel.innerHTML = D.models.map(m => `<option value="${m.key}" ${m.key === 'logreg_balanced' ? 'selected' : ''}>${m.name}</option>`).join('');
+  const drawM = () => { const m = M[modelSel.value];
+    k5.innerHTML = kpi(pct(m.accuracy), 'Accuracy (all categories)') + kpi(m.precision == null ? 'n/a' : pct(m.precision), 'Precision: flagged batches truly low') +
+      kpi(pct(m.recall), 'Recall: low batches found') + kpi(m.f1.toFixed(2), 'F1 (low quality)') + kpi(m.auc.toFixed(2), 'ROC-AUC (risk ranking)');
+    const bg = (a, p) => a === 0 && p === 0 ? '#F6D3D9' : a === 0 ? '#F3E7EA' : p === 0 ? '#FBEFF2' : '#fff';
+    t_cm.innerHTML = '<tr><th></th><th>Low</th><th>Standard</th><th>High</th></tr>' + m.cm.map((row, a) => `<tr><th>${['Low', 'Standard', 'High'][a]}</th>` +
+      row.map((v, p) => `<td style="background:${bg(a, p)}">${fmt(v)}</td>`).join('') + '</tr>').join('');
+    draw('c_caught', { type: 'bar', data: { labels: D.models.map(x => x.name.replace(' (no model)', '').replace('Balanced Logistic Regression', 'Balanced LogReg').replace('Logistic Regression', 'LogReg')),
+      datasets: [{ data: D.models.map(x => x.caught), backgroundColor: D.models.map(x => x.key === m.key ? WINE : MAUVE), borderRadius: 4, maxBarThickness: 40 }] },
+      options: { maintainAspectRatio: false, plugins: { legend: { display: false }, lbl: { on: true } }, scales: { y: { grid, max: 49 }, x: { grid: noGrid } } } }); };
+  modelSel.addEventListener('change', drawM); drawM();
+  draw('c_imp', { type: 'bar', data: { labels: D.importance.map(r => r.reading), datasets: [{ data: D.importance.map(r => r.weight_toward_low), backgroundColor: D.importance.map(r => r.weight_toward_low > 0 ? WINE : GREEN), borderRadius: 4, maxBarThickness: 16 }] },
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false }, lbl: { on: true, fmt: v => v.toFixed(1) } }, scales: { x: { grid, min: -5.5, max: 5.5 }, y: { grid: noGrid } } } });
+
+  // Page 6
+  const Q = D.queue_low, totalLow = D.test_low, n = D.test_n;
+  const curveX = Array.from({ length: 11 }, (_, i) => i * 5), found = c => Q.slice(0, Math.round(n * c / 100)).reduce((a, b) => a + b, 0);
+  t_queue.innerHTML = '<tr><th>Rank</th><th>Batch</th><th>Type</th><th class="n">Risk</th><th>Group</th><th>Action</th></tr>' +
+    D.queue_top.map(r => `<tr><td>${r.queue_rank}</td><td>${r.batch_id}</td><td>${r.product_type}</td><td class="n">${r.risk_score.toFixed(3)}</td><td><span class="pill ${r.risk_group[0].toLowerCase()}">${r.risk_group}</span></td><td>${r.recommended_action}</td></tr>`).join('');
+  const drawP6 = () => { const c = +cap.value, k = +cost.value; capOut.textContent = c + '%'; costOut.textContent = k;
+    const reviews = Math.round(n * c / 100), f = found(c), add = S['High Risk'].n + S['Medium Risk'].n;
+    const costAll = totalLow * k, costPlan = reviews + (totalLow - f) * k;
+    k6.innerHTML = kpi(fmt(add), 'Additional reviews recommended (High + Medium)') + kpi(fmt(S['High Risk'].n), 'High Risk batches') +
+      kpi(reviews ? pct(add / reviews, 0) : 'n/a', `Capacity utilisation (capacity ${fmt(reviews)})`) +
+      kpi(pct(f / totalLow, 0), `Risk reduction: ${f} of ${totalLow} low batches found`) +
+      kpi(reviews ? (f / reviews * 100).toFixed(1) : 'n/a', 'Low batches per 100 reviews (random: 3.8)') +
+      kpi((costAll - costPlan >= 0 ? '' : '−') + fmt(Math.abs(costAll - costPlan)), costAll - costPlan >= 0 ? 'Saving vs releasing all (cost units)' : 'Extra cost vs releasing all');
+    draw('c_curve', { type: 'line', data: { labels: curveX.map(x => x + '%'), datasets: [
+        { label: 'Risk-ranked queue', data: curveX.map(x => +(found(x) / totalLow * 100).toFixed(1)), borderColor: WINE, backgroundColor: WINE, pointRadius: curveX.map(x => x === c ? 6 : 2), tension: .2 },
+        { label: 'Random selection', data: curveX, borderColor: MAUVE, borderDash: [4, 4], pointRadius: 0 }] },
+      options: { maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: t => `${t.dataset.label}: ${t.raw}% of low batches` } } },
+        scales: { y: { grid, min: 0, max: 100, title: { display: true, text: '% of low-quality batches found' } }, x: { grid: noGrid, title: { display: true, text: 'Review capacity' } } } } }); };
+  cap.addEventListener('input', drawP6); cost.addEventListener('input', drawP6); drawP6();
+});
+</script>
+</body>
+</html>

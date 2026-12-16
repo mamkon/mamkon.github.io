@@ -1,0 +1,155 @@
+// =====================================================================
+// Which Batches Need Additional Quality Review?  |  DAX measures
+// Model tables (from ../sql/schema.sql or ../data CSVs):
+//   fact_batch, fact_prediction, fact_review_queue, fact_cv_fold,
+//   dim_quality_category, dim_product_type, dim_risk_group, dim_model, dim_predicted_category (copy of dim_quality_category)
+// Relationships (many-to-one, single direction):
+//   fact_batch[tier_key]               -> dim_quality_category[tier_key]
+//   fact_batch[product_type_key]       -> dim_product_type[product_type_key]
+//   fact_review_queue[batch_id]        -> fact_batch[batch_id]
+//   fact_review_queue[risk_group]      -> dim_risk_group[risk_group]
+//   fact_prediction[model_key]         -> dim_model[model_key]
+//   fact_prediction[predicted_tier_key]-> dim_predicted_category[tier_key]
+//   fact_cv_fold[model_key]            -> dim_model[model_key]
+// What-if parameters (Modeling > New parameter > Numeric range). Both are ASSUMPTIONS, not data:
+//   'Review Capacity %'   0 to 50, step 5, default 10   (share of batches the QA team can re-review)
+//   'Shipped Defect Cost' 1 to 50, step 1, default 10   (cost of one shipped low-quality batch, in units of one review)
+// =====================================================================
+
+
+// ---------- CORE BUSINESS KPIs (Page 1 Executive Overview, Page 4 Quality Intelligence)
+
+// Number of production batches in the current filter context.
+Total Batches = COUNTROWS ( fact_batch )
+
+// Mean expert quality score (0-10 scale; observed range 3-9).
+Average Quality Score = AVERAGE ( fact_batch[quality_score] )
+
+// Batches scoring 3-4: the problem batches the review programme exists to catch.
+Low Quality Batches = CALCULATE ( [Total Batches], fact_batch[tier_key] = 0 )
+
+// Batches scoring 7-9.
+High Quality Batches = CALCULATE ( [Total Batches], fact_batch[tier_key] = 2 )
+
+// Share of batches that meet the release standard (score 5 or above).
+Pass Rate = DIVIDE ( CALCULATE ( [Total Batches], fact_batch[tier_key] > 0 ), [Total Batches] )
+
+// Share of batches rated High Quality.
+High Quality Rate = DIVIDE ( [High Quality Batches], [Total Batches] )
+
+// Share of batches rated Low Quality (the base risk any review programme starts from).
+Low Quality Rate = DIVIDE ( [Low Quality Batches], [Total Batches] )
+
+// Share of a category within the visual (for distribution charts).
+Category Share = DIVIDE ( [Total Batches], CALCULATE ( [Total Batches], ALL ( dim_quality_category ) ) )
+
+
+// ---------- DIAGNOSTIC (Page 2 What Drives Quality?, Page 4 Quality Intelligence)
+
+Average Alcohol = AVERAGE ( fact_batch[alcohol] )
+Average Volatile Acidity = AVERAGE ( fact_batch[volatile_acidity] )
+Average Sulphates = AVERAGE ( fact_batch[sulphates] )
+Average Density = AVERAGE ( fact_batch[density] )
+Average Chlorides = AVERAGE ( fact_batch[chlorides] )
+
+// Average alcohol of High Quality batches minus all other batches (11.43 vs 10.26 in the full data).
+Alcohol Gap High vs Rest =
+    CALCULATE ( [Average Alcohol], fact_batch[tier_key] = 2 )
+        - CALCULATE ( [Average Alcohol], fact_batch[tier_key] < 2 )
+
+// Benchmark: how far the selected batches sit from the High Quality profile, for each reading.
+Alcohol vs High Quality Benchmark =
+    [Average Alcohol] - CALCULATE ( [Average Alcohol], fact_batch[tier_key] = 2, ALL ( dim_quality_category ) )
+Volatile Acidity vs High Quality Benchmark =
+    [Average Volatile Acidity] - CALCULATE ( [Average Volatile Acidity], fact_batch[tier_key] = 2, ALL ( dim_quality_category ) )
+
+
+// ---------- RISK SEGMENTATION (Page 3) — computed on the 1,300 held-out batches
+
+// Held-out batches with a risk score.
+Scored Batches = COUNTROWS ( fact_review_queue )
+
+High Risk Batches = CALCULATE ( [Scored Batches], fact_review_queue[risk_group] = "High Risk" )
+Medium Risk Batches = CALCULATE ( [Scored Batches], fact_review_queue[risk_group] = "Medium Risk" )
+Low Risk Batches = CALCULATE ( [Scored Batches], fact_review_queue[risk_group] = "Low Risk" )
+
+// Share of scored batches flagged High Risk.
+Risk Rate = DIVIDE ( [High Risk Batches], [Scored Batches] )
+
+// Low-quality batches inside the current risk group (uses the fact_batch relationship).
+// Filters flow from fact_batch (one side) to fact_review_queue, so a filter on tier_key reaches the queue.
+Low Quality In Group =
+    CALCULATE ( COUNTROWS ( fact_review_queue ), fact_batch[tier_key] = 0 )
+
+// Low-quality rate inside a group; compare with Low Quality Rate to see the concentration (17.7% vs 3.8%).
+Group Low Quality Rate = DIVIDE ( [Low Quality In Group], [Scored Batches] )
+
+// Share of ALL low-quality held-out batches that sit in the selected group.
+High-Risk Batch Coverage =
+    DIVIDE ( CALCULATE ( [Low Quality In Group], fact_review_queue[risk_group] = "High Risk" ),
+             CALCULATE ( [Low Quality In Group], ALL ( fact_review_queue[risk_group] ) ) )
+
+
+// ---------- PREDICTIVE (Page 5) — filter dim_model with a slicer
+
+Test Batches = COUNTROWS ( fact_prediction )
+Accuracy = DIVIDE ( COUNTROWS ( FILTER ( fact_prediction, fact_prediction[actual_tier_key] = fact_prediction[predicted_tier_key] ) ), [Test Batches] )
+Defects Caught = COUNTROWS ( FILTER ( fact_prediction, fact_prediction[actual_tier_key] = 0 && fact_prediction[predicted_tier_key] = 0 ) )
+Defects Flagged = COUNTROWS ( FILTER ( fact_prediction, fact_prediction[predicted_tier_key] = 0 ) )
+Low Quality Tested = COUNTROWS ( FILTER ( fact_prediction, fact_prediction[actual_tier_key] = 0 ) )
+
+// Of the batches the model flags as Low, the share that truly are (Low-quality precision).
+Precision Low = DIVIDE ( [Defects Caught], [Defects Flagged] )
+
+// Of the truly Low batches, the share the model flags (Low-quality recall).
+Recall Low = DIVIDE ( [Defects Caught], [Low Quality Tested] )
+
+// Balance of precision and recall for the Low category.
+F1 Low = DIVIDE ( 2 * [Precision Low] * [Recall Low], [Precision Low] + [Recall Low] )
+
+// ROC-AUC is a ranking measure calculated in Python. In Power Query, merge model_results.csv into dim_model
+// on model_key and keep the roc_auc_low column (0.738 / 0.699 / 0.746 for the three models).
+ROC AUC Low = MAX ( dim_model[roc_auc_low] )
+
+Cross-Validated Macro F1 = AVERAGE ( fact_cv_fold[f1_macro] )
+
+
+// ---------- OPERATIONAL KPIs (Page 6 Decision Support)
+
+Review Capacity % Value = SELECTEDVALUE ( 'Review Capacity %'[Review Capacity %], 10 ) / 100
+
+// Number of batches the QA team can re-review at the selected capacity.
+Review Capacity = ROUND ( [Scored Batches] * [Review Capacity % Value], 0 )
+
+// Batches the risk groups recommend for extra review (High + Medium Risk).
+Additional Reviews Required = [High Risk Batches] + [Medium Risk Batches]
+
+// How much of capacity the recommended reviews would use (>100% means the plan exceeds capacity).
+Capacity Utilisation = DIVIDE ( [Additional Reviews Required], [Review Capacity] )
+
+
+// ---------- DECISION SUPPORT KPIs (Page 6)
+
+// Low-quality batches found by reviewing the top-ranked batches up to capacity.
+Defects Found Within Capacity =
+    VAR cap = [Review Capacity]
+    RETURN
+        CALCULATE (
+            [Low Quality In Group],
+            FILTER ( ALL ( fact_review_queue ), fact_review_queue[queue_rank] <= cap )
+        )
+
+// Share of all low-quality batches found within capacity (compare with capacity %: what random review finds).
+Potential Risk Reduction = DIVIDE ( [Defects Found Within Capacity], CALCULATE ( [Low Quality In Group], ALL ( fact_review_queue ) ) )
+
+// Low-quality batches found per 100 reviews (random review finds about 3.8).
+Review Efficiency = DIVIDE ( [Defects Found Within Capacity], [Review Capacity] ) * 100
+
+// Cost comparison (costs are assumptions): reviews cost 1 unit each; shipped defects cost the parameter.
+Shipped Defect Cost Value = SELECTEDVALUE ( 'Shipped Defect Cost'[Shipped Defect Cost], 10 )
+Cost Release All = CALCULATE ( [Low Quality In Group], ALL ( fact_review_queue ) ) * [Shipped Defect Cost Value]
+Cost Review Within Capacity =
+    [Review Capacity]
+        + ( CALCULATE ( [Low Quality In Group], ALL ( fact_review_queue ) ) - [Defects Found Within Capacity] ) * [Shipped Defect Cost Value]
+Programme Saving = [Cost Release All] - [Cost Review Within Capacity]
+Cost Label = "Review capacity and costs are adjustable assumptions, not data."
