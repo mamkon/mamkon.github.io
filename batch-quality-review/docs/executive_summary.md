@@ -15,6 +15,7 @@ If only a subset of batches can undergo additional review, which should be selec
 ## What the analysis found
 - **Accuracy is misleading.** Standard models are 79% accurate yet find 1 of 49 low-quality batches in a held-out test.
 - **Two lab readings matter most.** Low-quality batches carry more volatile acidity (0.465 vs 0.289 g/L); high-quality batches carry more alcohol (11.43% vs 10.26%). These are associations, not causes.
+- **Unusual readings are a warning, not a rule.** 19.8% of batches have at least one outlier reading; they are 8.8% low quality vs 2.6% for the rest, but reviewing them all (20% of batches) finds about as many problems as reviewing only the top 10% by risk score.
 - **Risk can be ranked.** A balanced risk model (ROC-AUC 0.75) puts 45% of low-quality batches into the top 10% of its ranking, a 17.7% problem rate against 3.8% on average.
 
 ## Recommendation
