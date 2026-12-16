@@ -1,15 +1,38 @@
 # Power BI Solution: Which Batches Need Additional Quality Review?
 
-A six-page Power BI Desktop report following the analytics framework: **Descriptive → Diagnostic → Predictive → Prescriptive**.
-Every value below is checked: the SQL layer (`../sql/load_and_verify.py`) matches the Python notebook on 29 of 29 checks.
+A six-page Power BI Desktop report following the analytics framework: **Descriptive → Diagnostic → Predictive → Prescriptive**, saved as a Power BI Project (PBIP) so every page, visual and DAX measure is readable text.
+Every value is checked: the SQL layer (`../sql/load_and_verify.py`) matches the Python notebook on 29 of 29 checks.
 
-Files: `theme_batch_quality.json` (theme), `DAX_Measures.dax` (all measures, each explained).
+## Open it
+1. Copy the `data/` folder in this directory to `C:\BatchQualityReview\powerbi\data\` (or edit the file paths in Power Query to wherever you saved it).
+2. Open `Batch_Quality_Review.pbip` in Power BI Desktop and select **Refresh**.
+
+## Files
+| Path | Contents |
+|---|---|
+| `Batch_Quality_Review.pbip` | Opens the project in Power BI Desktop |
+| `Batch_Quality_Review.SemanticModel/` | Model in TMDL: 15 tables (including the measures table), 6 relationships, 45 documented measures in display folders, two what-if tables |
+| `Batch_Quality_Review.Report/` | Six pages, 65 visuals, burgundy custom theme |
+| `data/` | The CSVs the model imports |
+| `DAX_Measures.dax` | The full measure catalogue with an explanation for each |
+| `theme_batch_quality.json` | The theme, for reuse in other reports |
+
+## Model
+| Table | What it holds | Related to |
+|---|---|---|
+| `batches` | All 6,497 batches: type, score, category, key lab readings | `quality_categories` |
+| `review_queue` | 1,300 held-out batches: risk score, risk group, action, queue rank | `risk_groups`, `quality_categories` |
+| `predictions` | Held-out batch × model: actual and predicted category | `models`, `quality_categories`, `predicted_categories` |
+| `models` | Test metrics per model (accuracy, precision, recall, F1, ROC-AUC) | slicer for page 5 |
+| `model_comparison` | Copy of model results, kept unrelated so the comparison chart always shows all models | none |
+| `capacity_curve`, `feature_importance`, `correlations`, `quality_profile` | Results from the Python analysis | none |
+| `Review Capacity %`, `Shipped Defect Cost` | What-if parameters (assumptions, not data) | none |
 
 ---
 
 ## 1. Power Query: data preparation
 
-Load from `../data` (or the SQLite tables in `../sql/batch_quality.db`).
+Load from `data/` in this folder (prepared from `../data`), or from the SQLite tables built by `../sql/load_and_verify.py`.
 
 | Step | Query | Transformation | Why |
 |---|---|---|---|
@@ -106,4 +129,4 @@ Layout: a left sidebar with six page buttons (bookmarks/page navigation), slicer
 ---
 
 ## 4. Sharing
-Save as a Power BI project (**File → Save as → .pbip**) into this folder and commit it to GitHub. This is a Power BI Desktop project shared on GitHub, not a published Power BI Service report.
+This is a Power BI Desktop project shared on GitHub, not a published Power BI Service report. The Radar Chart on page 4 is optional: it needs the AppSource "Radar Chart" visual, so the project ships with a benchmark table and gap chart instead.

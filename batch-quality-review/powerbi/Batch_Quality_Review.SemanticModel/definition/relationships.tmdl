@@ -1,0 +1,23 @@
+relationship batches_to_quality_categories
+	fromColumn: batches.quality_category
+	toColumn: quality_categories.quality_category
+
+relationship queue_to_risk_groups
+	fromColumn: review_queue.risk_group
+	toColumn: risk_groups.risk_group
+
+relationship predictions_to_models
+	fromColumn: predictions.model
+	toColumn: models.model
+
+relationship queue_to_quality_categories
+	fromColumn: review_queue.quality_category
+	toColumn: quality_categories.quality_category
+
+relationship predictions_to_quality_categories
+	fromColumn: predictions.actual_category
+	toColumn: quality_categories.quality_category
+
+relationship predictions_to_predicted_categories
+	fromColumn: predictions.predicted_category
+	toColumn: predicted_categories.predicted_category
