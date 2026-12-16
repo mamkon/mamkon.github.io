@@ -1,0 +1,50 @@
+table capacity_curve
+	lineageTag: 975e856b-bc91-ca7d-cc40-53a5f2faf26d
+
+	column capacity_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: a7a4ba63-2cf7-0d85-fd31-88453809febf
+		summarizeBy: none
+		sourceColumn: capacity_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_ranked_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 89c33d07-cea6-231f-ef03-0006779b57b1
+		summarizeBy: sum
+		sourceColumn: risk_ranked_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column random_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 535cc3f3-f925-5e31-6a3a-aa32a89322af
+		summarizeBy: sum
+		sourceColumn: random_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_found
+		dataType: int64
+		formatString: 0
+		lineageTag: cc64a89c-f203-1393-5fbd-015080aef7d2
+		summarizeBy: sum
+		sourceColumn: low_found
+
+		annotation SummarizationSetBy = Automatic
+
+	partition capacity_curve = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\BatchQualityReview\powerbi\data\capacity_curve.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"capacity_pct", Int64.Type}, {"risk_ranked_pct", type number}, {"random_pct", type number}, {"low_found", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

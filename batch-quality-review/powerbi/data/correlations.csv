@@ -1,0 +1,12 @@
+reading,spearman
+density,-0.323
+chlorides,-0.295
+volatile acidity,-0.258
+fixed acidity,-0.098
+total sulfur dioxide,-0.055
+residual sugar,-0.017
+sulphates,0.03
+pH,0.033
+free sulfur dioxide,0.087
+citric acid,0.106
+alcohol,0.447

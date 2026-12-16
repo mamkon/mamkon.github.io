@@ -1,0 +1,31 @@
+table feature_importance
+	lineageTag: 299a0647-5ffe-10cf-4b48-0f1e091f7ad6
+
+	column reading
+		dataType: string
+		lineageTag: a0c722cd-450c-2461-3ecb-f9d08a0a82d6
+		summarizeBy: none
+		sourceColumn: reading
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_toward_low
+		dataType: double
+		formatString: 0.00
+		lineageTag: 891c251a-d1c0-6b21-3a1f-6f2e131152ec
+		summarizeBy: sum
+		sourceColumn: weight_toward_low
+
+		annotation SummarizationSetBy = Automatic
+
+	partition feature_importance = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\BatchQualityReview\powerbi\data\feature_importance.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"reading", type text}, {"weight_toward_low", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

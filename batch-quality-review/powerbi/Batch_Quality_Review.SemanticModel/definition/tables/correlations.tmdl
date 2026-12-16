@@ -1,0 +1,31 @@
+table correlations
+	lineageTag: 34d128d4-3c18-cd3c-103f-cb0dc12db470
+
+	column reading
+		dataType: string
+		lineageTag: ebf624bf-a155-e350-e405-ca436bc078f9
+		summarizeBy: none
+		sourceColumn: reading
+
+		annotation SummarizationSetBy = Automatic
+
+	column spearman
+		dataType: double
+		formatString: 0.00
+		lineageTag: dea327d9-7f10-98ea-595a-837f52c772bb
+		summarizeBy: sum
+		sourceColumn: spearman
+
+		annotation SummarizationSetBy = Automatic
+
+	partition correlations = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\BatchQualityReview\powerbi\data\correlations.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"reading", type text}, {"spearman", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

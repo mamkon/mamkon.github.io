@@ -1,0 +1,13 @@
+table 'Shipped Defect Cost'
+	lineageTag: 9885fb07-4442-0318-393c-8ef26081c6a7
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: 88a3bb8b-f85d-7998-b44c-339f39bff9f8
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Shipped Defect Cost' = calculated
+		mode: import
+		source = GENERATESERIES ( 1, 50, 1 )

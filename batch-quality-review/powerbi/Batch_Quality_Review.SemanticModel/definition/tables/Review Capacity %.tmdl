@@ -1,0 +1,13 @@
+table 'Review Capacity %'
+	lineageTag: b687071b-9f9d-619d-c0da-da8f835289f1
+
+	column Value
+		dataType: double
+		formatString: 0%
+		lineageTag: 4a5b70b8-84da-5ced-ccfa-e30697ba2194
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Review Capacity %' = calculated
+		mode: import
+		source = GENERATESERIES ( 0.05, 0.50, 0.05 )

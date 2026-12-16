@@ -1,0 +1,26 @@
+table quality_categories
+	lineageTag: ed90311f-c431-093e-85a2-b2869b60bccb
+
+	column quality_category
+		dataType: string
+		lineageTag: dad9c2ae-dbef-02a1-9b4b-a860d3597925
+		summarizeBy: none
+		sourceColumn: [quality_category]
+		sortByColumn: category_order
+
+	column score_range
+		dataType: string
+		lineageTag: 9baba39e-c5a1-d15d-2f12-ea2e0dc4bda1
+		summarizeBy: none
+		sourceColumn: [score_range]
+
+	column category_order
+		dataType: int64
+		isHidden
+		lineageTag: 539907a6-8bdc-9cac-ddb6-e2dbca3b1bef
+		summarizeBy: none
+		sourceColumn: [category_order]
+
+	partition quality_categories = calculated
+		mode: import
+		source = DATATABLE ( "quality_category", STRING, "score_range", STRING, "category_order", INTEGER, { { "Low Quality", "3-4", 1 }, { "Standard Quality", "5-6", 2 }, { "High Quality", "7-9", 3 } } )
