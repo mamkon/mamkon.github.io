@@ -122,7 +122,7 @@
 
   <h2>The data</h2>
   <p><strong>Wine Quality</strong> (Cortez et al., 2009), UCI Machine Learning Repository, CC BY 4.0: 1,599 red and 4,898 white batches from the Vinho Verde region's certification process, each with 11 routine lab readings (alcohol, volatile acidity, citric acid, residual sugar, chlorides, sulphates, density, pH, free and total sulfur dioxide, fixed acidity) and an expert rating. Wine is the demonstration dataset; the method transfers to any producer with lab tests and expert review. The data is regional, not one producer's, and contains no costs, capacity or dates.</p>
-  <p>Batches are grouped into <strong>Low Quality</strong> (3–4), <strong>Standard Quality</strong> (5–6) and <strong>High Quality</strong> (7–9). Only 5 batches score 9, too few for a separate premium category. All six validation checks pass (row counts, no missing values, valid score and pH ranges); 18% of batches repeat a lab profile, flagged rather than deleted and shown not to change the conclusions.</p>
+  <p>Batches are grouped into <strong>Low Quality</strong> (3–4), <strong>Standard Quality</strong> (5–6) and <strong>High Quality</strong> (7–9). Only 5 batches score 9, too few for a separate premium category. All six validation checks pass (row counts, no missing values, valid score and pH ranges); 18% of batches repeat a lab profile, flagged rather than deleted and shown not to change the conclusions. White · Standard batches are 56% of production; low-quality batches are 2.8% (white) and 1.0% (red) of all production.</p>
 
   <h2>What the data shows</h2>
   <h3>Descriptive: quality problems are rare but real</h3>
@@ -130,6 +130,8 @@
 
   <h3>Diagnostic: two readings separate good from poor batches</h3>
   <p><strong>Volatile acidity</strong>, linked to vinegar-like faults, is far higher in low-quality batches (0.465 vs 0.289 g/L), and <strong>alcohol</strong> is higher in high-quality batches (11.43% vs 10.26%, n = 1,277 vs 5,220; Welch's t-test for the means and Mann–Whitney U for the distributions both significant, holding for red and white separately). Density, chlorides and free sulfur dioxide follow.</p>
+  <h3>Diagnostic: unusual readings flag risk, but not efficiently</h3>
+  <p>Readings outside 1.5 × the interquartile range (IQR) for their wine type were <strong>flagged, not deleted</strong>: they are real lab results. 1,288 batches (19.8%) have at least one, and their low-quality rate is <strong>8.8% vs 2.6%</strong> for the rest; they hold 46% of all low-quality batches. Unusually high volatile acidity is the sharpest warning: 24.4% of those batches are low quality, over six times the average. But reviewing every batch with an outlier means checking 20% of production to find 46% of problems, while the risk score finds 45% by checking only 10%. Outliers are a reason to look, not a review rule.</p>
   <p class="notice">These are associations in observational data, not causes. They justify watching these readings as early-warning signals, not changing production targets.</p>
 
   <h3>Predictive: accuracy hides the problem</h3>

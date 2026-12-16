@@ -33,6 +33,7 @@ The management of Quinta do Minho is facing a capacity problem in quality assura
 |---|---|
 | Problems are rare | 246 Low Quality batches (3.8%); pass rate 96.2%; average score 5.82 |
 | Two readings stand out | Volatile acidity 0.465 (Low) vs 0.289 (High); alcohol 11.43% (High, n = 1,277) vs 10.26% (others, n = 5,220) |
+| Outliers signal risk | 19.8% of batches have an unusual reading (1.5 × IQR, within type): 8.8% low quality vs 2.6%; volatile-acidity outliers 24.4% |
 | Accuracy hides the problem | Standard models 78.8–79.5% accurate, 1 of 49 low-quality batches found |
 | Risk ranking works | Balanced model: 29 of 49 found, ROC-AUC 0.75 |
 | Risk concentrates | High Risk 9.5% of batches, 44.9% of low quality; High + Medium 27% of batches, 61% of low quality |

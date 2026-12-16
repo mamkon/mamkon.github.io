@@ -92,6 +92,11 @@
           <div class="box" style="height:300px"><canvas id="c_alc" role="img" aria-label="Average alcohol by category"></canvas></div>
           <div class="box" style="height:300px"><canvas id="c_va" role="img" aria-label="Average volatile acidity by category"></canvas></div></div></div>
       </div>
+      <div class="grid">
+        <div class="card"><h3>Unusual Readings (Outliers): Low-Quality Rate</h3><div class="box" style="height:300px"><canvas id="c_out" role="img" aria-label="Low-quality rate among batches with an unusual reading, by lab reading, against the 3.8% baseline"></canvas></div>
+          <p class="note" id="outNote"></p></div>
+        <div class="card"><h3>Production Mix: Type × Quality Category</h3><div class="box" style="height:300px"><canvas id="c_mix" role="img" aria-label="Number of batches by product type and quality category"></canvas></div></div>
+      </div>
       <div class="insight">Alcohol has the strongest positive link with quality; density, chlorides and volatile acidity the strongest negative links. These are <b>associations, not causes</b>: screening signals, not production targets.</div>
     </section>
 
@@ -195,6 +200,15 @@ fetch('data.json').then(r => r.json()).then(D => {
   const catBar = (id, r, dec, title) => draw(id, { type: 'bar', data: { labels: ['Low', 'Standard', 'High'], datasets: [{ data: CATS.map(c => +P[r][c].toFixed(dec)), backgroundColor: CAT, borderRadius: 5, maxBarThickness: 40 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false }, title: { display: true, text: title }, lbl: { on: true, fmt: v => v.toFixed(dec) } }, scales: { y: { grid, beginAtZero: r !== 'alcohol', grace: '8%' }, x: { grid: noGrid } } } });
   catBar('c_alc', 'alcohol', 2, 'Alcohol (%)'); catBar('c_va', 'volatile acidity', 3, 'Volatile acidity (g/L)');
+  const O = D.outliers, ob = O.by_reading.filter(r => r.n >= 20);
+  draw('c_out', { type: 'bar', data: { labels: ob.map(r => `${r.reading} (n=${r.n})`), datasets: [{ data: ob.map(r => +(r.low_rate * 100).toFixed(1)), backgroundColor: ob.map(r => r.low_rate > O.baseline * 2 ? WINE : MAUVE), borderRadius: 4, maxBarThickness: 16 }] },
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false }, lbl: { on: true, fmt: v => v.toFixed(1) + '%' },
+      tooltip: { callbacks: { label: c => `${c.raw}% low quality (average ${(O.baseline * 100).toFixed(1)}%)` } } },
+      scales: { x: { grid, max: 30, title: { display: true, text: `% low quality among outlier batches (average ${(O.baseline * 100).toFixed(1)}%)` } }, y: { grid: noGrid } } } });
+  outNote.textContent = `${fmt(O.any_n)} batches have at least one unusual reading (1.5 × IQR, within wine type). Their low-quality rate is ${pct(O.any_low_rate)} vs ${pct(O.none_low_rate)} for the rest, and they hold ${pct(O.any_share_low, 0)} of all low-quality batches. Dark bars: more than twice the average.`;
+  const MC = { Low: WINE, Standard: ROSE, High: GREEN };
+  draw('c_mix', { type: 'bar', data: { labels: ['White', 'Red'], datasets: ['Low', 'Standard', 'High'].map(c => ({ label: c + ' Quality', data: ['White', 'Red'].map(t => D.mix.find(m => m.t === t && m.c === c).n), backgroundColor: MC[c], maxBarThickness: 70 })) },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, lbl: { on: true, fmt } }, scales: { y: { grid, title: { display: true, text: 'Batches' } }, x: { grid: noGrid } } } });
 
   // Page 3
   const S = Object.fromEntries(D.segments.map(s => [s.g, s]));
