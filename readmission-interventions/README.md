@@ -64,6 +64,20 @@ The model is **not materially better** than the simple sorting rule: across 1,00
 
 CIHI reports a 9.7% national readmission rate for 2025–2026. In CIHI's data, men are readmitted more often than women (11.5% vs 8.4%); in the diabetes data the gap almost disappears (8.9% vs 9.0%). The two do not conflict: CIHI's rate covers all Canadian hospital patients in 2025–2026 and is a crude rate (not adjusted for age or health), while this analysis covers US patients with diabetes from 1999–2008 and ranks individual risk. Different patients, different years, different measure.
 
+## Try it yourself
+
+Want to work through this analysis yourself? It takes about 45 minutes, runs free in Google Colab and needs nothing installed.
+
+1. [Open the notebook in Google Colab](https://colab.research.google.com/github/mamkon/mamkon.github.io/blob/main/readmission-interventions/notebook/readmission_interventions.ipynb), then choose **Runtime → Run all**.
+2. **Checkpoint:** the overall 30-day readmission rate should come out at **8.98%**.
+3. Scroll to *Does the Model Beat a Simple Hospital Rule?* **Checkpoint:** with 1,400 calls, the rule reaches **237** readmissions and the model **243**.
+4. **Your turn:** change `round(0.10 * len(t))` to `round(0.05 * len(t))` (call only 5% of patients) and run it again. Which wins now, the rule or the model?
+5. **Challenge:** write your own rule using other columns, such as age or length of stay. Can you beat 237?
+
+**The lesson to keep:** before you trust a model, test it against the simplest rule a team could use tomorrow.
+
+Stuck, or want guidance applying this to your own data? Email [contact@davaya.ca](mailto:contact@davaya.ca).
+
 ## Repository contents
 
 | Path | What it is |
